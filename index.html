@@ -9,7 +9,7 @@
 </style>
 </head>
 <body>
-<header><a class="brand" href="/">PhD<span>Steps</span></a><nav><a href="#plan:campus">同校交流</a><a href="/apply.html">博士申请</a><a href="#plan:overview">在读规划</a><a href="#forum">博士论坛</a><a href="#account">注册 / 登录</a><a href="#news" id="badge" hidden>消息</a></nav></header>
+<header><a class="brand" href="/">PhD<span>Steps</span></a><nav><a href="#plan:campus">同校交流</a><a href="/apply.html">博士申请</a><a href="/apply.html#lab">选校与资助</a><a href="#plan:overview">在读规划</a><a href="#forum">博士论坛</a><a href="#account">注册 / 登录</a><a href="#news" id="badge" hidden>消息</a></nav></header>
 <main>
 <section class="hero">
   <div class="eyebrow">YOUR PERSONAL PHD JOURNEY GUIDE</div>
@@ -56,4 +56,4 @@ window.addEventListener('message',e=>{
 document.getElementById('back').onclick=()=>location.hash=''
 window.onhashchange=route
 route()
-</script></body></html>
+</script></body><script>fetch('https://phdsteps-hub.pages.dev/metric/home',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true}).catch(()=>{})</script></html>
