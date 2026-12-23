@@ -180,10 +180,12 @@
   "ok": true
  },
  "kau.edu.sa/en/programs/phd-in-chemistry": {
+  "changed": "2026-12-23",
   "checked": "2026-12-23",
   "excerpt": null,
-  "hash": "8668dbfaed59b8a42e40d1d6367b3f3454927af94cecb0c4b6e235eb4b81a9d3",
-  "ok": true
+  "hash": "a222c2a55a261fc093e642a52b1b72854206eb9117fea1c2def66c7662dbed9e",
+  "ok": true,
+  "previous": null
  },
  "keck.usc.edu/research/graduate-research-education/": {
   "checked": "2026-12-23",
@@ -323,10 +325,12 @@
   "ok": true
  },
  "trinity.duke.edu/departments": {
+  "changed": "2026-12-23",
   "checked": "2026-12-23",
   "excerpt": null,
-  "hash": "7ecbd66797611a16c6bb9af7efa1129a02d4862dc098ab591e9dfd1df9503265",
-  "ok": true
+  "hash": "fa7c189d3a580702f5b915e4a54269fcbe2b4a1c80e3bff912c066a35acab247",
+  "ok": true,
+  "previous": null
  },
  "uwaterloo.ca/future-graduate-students/programs": {
   "checked": "2026-12-23",
@@ -451,10 +455,12 @@
   "ok": false
  },
  "www.epfl.ch/education/phd/edme-mechanics/en/edme-mechanics/": {
+  "changed": "2026-12-23",
   "checked": "2026-12-23",
   "excerpt": null,
-  "hash": "9c7400855f367f71b41f4d22751d9bbc27378c46564480df677682fbe770bba5",
-  "ok": true
+  "hash": "6a51efa6e39b51dd2b59a78643bc6bf9763f9c47f39b51aa0c8ef215eba51e12",
+  "ok": true,
+  "previous": null
  },
  "www.gatescambridge.org/apply/eligibility/": {
   "checked": "2026-12-23",
@@ -695,10 +701,12 @@
   "ok": true
  },
  "www.postgradofen.uchile.cl/doctorado-en-economia": {
+  "changed": "2026-12-23",
   "checked": "2026-12-23",
   "excerpt": null,
-  "hash": "ae1bca0b7c92ea1e00db801d26abcdc18608cd1b96b5cbf1be24b92ab8adafcc",
-  "ok": true
+  "hash": "37b94b41fd51196b1af77494a7646d19fc6a1871160790aec247dc7b9efd3011",
+  "ok": true,
+  "previous": null
  },
  "www.qu.edu.qa/ar/Colleges/sharia/academic-program/Graduate-Program/sharia-doctorate-program": {
   "checked": "2026-12-23",
