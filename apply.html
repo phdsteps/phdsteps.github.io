@@ -431,4 +431,26 @@ for(let k of ['alert','confirm','prompt']){let fn=window[k].bind(window);window[
 ob.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:tags})
 update()
 })()
+</script><script>;(()=>{
+let state={}
+function paint(){
+ const en=document.documentElement.classList.contains('english')
+ for(const a of document.querySelectorAll('#records a.src,#hits a.src')){
+ const u=a.getAttribute('href').replace(/^https:\/\//,'').split('#')[0],r=state[u],card=a.closest('article')
+ if(!card||!r&&!card.querySelector('.steps')&&!(a.closest('#hits')&&typeof tool!='undefined'&&tool===2))continue
+ let b=card.querySelector('.monitor')
+ if(!b){b=document.createElement('div');b.className='monitor literal';b.style.cssText='background:#f2f6f9;padding:10px;border-radius:9px;margin:10px 0;font-size:13px;line-height:1.6;color:#173956;white-space:pre-line';card.append(b)}
+ const stale=r&&Date.now()-Date.parse(r.checked)>86400000*(a.closest('#hits')&&tool===2?3:9)
+ const msg=!r?(en?'Awaiting source check':'官网待检查'):!r.ok?(en?'Check failed · verify manually ':'未能读取官网，请人工核对 ')+r.attempt:stale?(en?'Check overdue · last read ':'检查已过期，上次读取 ')+r.checked:(en?'Source read ':'官网读取 ')+r.checked+(r.changed?(en?' · Change detected ':' · 页面变动 ')+r.changed:'')+(r.excerpt?'\n'+(en?'Page excerpt · ':'网页摘录 · ')+r.excerpt:'')
+ const txt=msg+'\n'+(en?'Confirm the programme and intake on the official page.':'请在官网核对适用项目及入学年份。')
+ if(b.textContent!==txt)b.textContent=txt
+ }
+}
+for(const id of ['records','hits'])new MutationObserver(paint).observe(document.getElementById(id),{childList:true})
+new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['class']})
+paint()
+;(async()=>{for(const url of ['updates.json','https://raw.githubusercontent.com/phdsteps/phdsteps.github.io/main/updates.json']){
+ try{const res=await fetch(url,{cache:'no-cache'});if(res.ok){state=await res.json();paint()}}catch{}
+}})()
+})()
 </script></html>
