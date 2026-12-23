@@ -1,14 +1,116 @@
 {
+ "admission.umontreal.ca/en/?cHash=85d35b40eb2a464968b57cc11cf6cb7c&chash=3f43efcbb2421e54f61a3a2fdd1a30c7&speed=1&tx_lboudemprogrammes_affichageprogrammes%5Bprogramme%5D=601&tx_lboudemprogrammes_affichageprogrammes%5Btab%5D=80": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "dc13415913ad8f1dcd3755693ad81f6daa3c169a0544f51866619828a169f73c",
+  "ok": true
+ },
+ "admission.umontreal.ca/en/programs/phd-in-biochemistry/recherche/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "22f36d5c59e380e8755769a6ee406b283564165d0acc98a3ec7b3f6d7255b0d6",
+  "ok": true
+ },
+ "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=218%3Aphd-healthcare-biotechnology-malaysian-institute-of-pharmaceuticals-and-nutraceuticals&view=article": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "c5df1c498d36dff22bd5c0d58d8739a09a7bd2e919906f5a989663e539afe6ed",
+  "ok": true
+ },
+ "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=238&view=article": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "c5df1c498d36dff22bd5c0d58d8739a09a7bd2e919906f5a989663e539afe6ed",
+  "ok": true
+ },
+ "apply.nursing.yale.edu/portal/admissions?cmd=main": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "9615bbec3fb46f6e362d3abc9dab1c935731a8f307a620ca00ccba2962ff03ce",
+  "ok": true
+ },
  "bcs.mit.edu/academic-program/brain-and-cognitive-sciences-phd-program/how-apply": {
   "checked": "2026-12-23",
   "excerpt": null,
   "hash": "c40425fdac3adc67a47c6583d3e8c6d36036a11b4c68586bc1d65460774a26b2",
   "ok": true
  },
+ "bulletin.wustl.edu/grad/artsci/statisticsanddatascience/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "bd5c873f47920580fd624aa2025752d87e8f80540c58552c37f8a08bf80b745c",
+  "ok": true
+ },
+ "catalog.illinois.edu/graduate/engineering/computer-science-phd/": {
+  "attempt": "2026-12-23",
+  "ok": false
+ },
+ "catalog.illinois.edu/graduate/las/biochemistry-phd/": {
+  "attempt": "2026-12-23",
+  "ok": false
+ },
+ "catalog.illinois.edu/graduate/las/philosophy-phd/": {
+  "attempt": "2026-12-23",
+  "ok": false
+ },
  "catalog.mit.edu/degree-charts/phd-mathematics/": {
   "checked": "2026-12-23",
   "excerpt": null,
   "hash": "ab5af4edabef3bd1346bb0105290462091429d2dc6263fc6371aae6462dee8fe",
+  "ok": true
+ },
+ "catalog.upenn.edu/graduate/programs/biology-phd/": {
+  "attempt": "2026-12-23",
+  "ok": false
+ },
+ "catalog.upenn.edu/graduate/programs/genomics-computational-biology-phd/": {
+  "attempt": "2026-12-23",
+  "ok": false
+ },
+ "catalog.utexas.edu/graduate/programs/neuroscience-phd/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "5237011ff921be40c58b8848d79fb51e059d0b723e658a6d5535226b299f41b7",
+  "ok": true
+ },
+ "cbe.anu.edu.au/study/phd-and-mphil-degrees/phd-statistics": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "47eb0bb04ba13eae8d4554b2761c4492c48d1af8b68ded7b290c96176edd347c",
+  "ok": true
+ },
+ "communication-arts.uq.edu.au/doctor-philosophy-creative-writing": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "dfa9dfa5cad2d8f96bee96c28ba04843b2e5d795150edc07588a8e074d91a59b",
+  "ok": true
+ },
+ "cs.sjtu.edu.cn/cse/en/Study.aspx": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "64cf0bd22bd300446558203edd1b054988cdcbb5cd4012e439d9824c53138236",
+  "ok": true
+ },
+ "datasciences.utoronto.ca/search-ds-programs/": {
+  "attempt": "2026-12-23",
+  "ok": false
+ },
+ "degrees.asu.edu/masters-phd/major/ASU00/ESCENCPHD/computer-engineering-computer-systems-phd": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "cf8503dba00da29c7d15830663f0e07ade7178a1388d49dad8b6701ceb0033be",
+  "ok": true
+ },
+ "degrees.asu.edu/masters-phd/major/ASU00/LAENLITPHD/english-literature-phd%3Bjsessionid%3D505A0E8F418374C9EDD113726EDC9DBB": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "440e0f41873c4aaeafa060508af4b17a008fd653cbfaaa295616dcb8d84995f7",
+  "ok": true
+ },
+ "dlcl.stanford.edu/graduates/graduate-programs": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "c1b94b9384c8a03145f72769743b8ce47bc89958d2e48c0bd12dca8478717303",
   "ok": true
  },
  "dusp.mit.edu/doctoral": {
@@ -17,16 +119,76 @@
   "hash": "f071b640929874c57ab3a603f6e96607bf7bfa1e60c48a364f9e79f7f4fc0798",
   "ok": true
  },
+ "eahr.tamu.edu/academics/higher-education/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "0e1023e2d599c6f5acb081d0db4be193e255bf34b0646ae35066169c845f447c",
+  "ok": true
+ },
+ "epsy.tamu.edu/academics/developmental-sciences/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "d7d7b07e0db3063ab2a89ff11dc3e7408e7ef29985d3b5a2f12f0fee3e13c87b",
+  "ok": true
+ },
+ "epsy.tamu.edu/academics/special-education-doctoral/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "c9f4b8240ed4786eb2b02e3f263326275482ebd7032a65cf0ac79045241d849e",
+  "ok": true
+ },
+ "ethz.ch/en/doktorat/programme.html": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "b283193c0940b9fbaf1644cebd1f248d333ff76dc7ce03ce5f92f4792141d484",
+  "ok": true
+ },
+ "ftsm.ukm.my/v6/doctoral-programme": {
+  "attempt": "2026-12-23",
+  "ok": false
+ },
  "gradsch.hku.hk/prospective_students/fees_scholarships_and_financial_support/hong_kong_phd_fellowship_scheme": {
   "checked": "2026-12-23",
   "excerpt": null,
   "hash": "1dc18d22114adc68abbedfbb01a342c09ed69986f2d6b15b97258ae9f31c9862",
   "ok": true
  },
+ "greekandromanstudies.humanities.mcmaster.ca/graduate-programs/phd-in-greek-and-roman-studies/": {
+  "attempt": "2026-12-23",
+  "ok": false
+ },
  "gsb.usm.my/programme/doctorate/phd/": {
   "checked": "2026-12-23",
   "excerpt": null,
   "hash": "cd043e10820c2a777324dadeae8bf2555b96f08808915f70b9ffcb348e457809",
+  "ok": true
+ },
+ "hdfs.illinois.edu/academics/graduate-degree": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "3cd7e229547987983622e1a2979f89d8177eabc913ba3b7c8c3da202cd7310c5",
+  "ok": true
+ },
+ "healthagingandsociety.mcmaster.ca/graduate-programs/phd-in-health-society/": {
+  "attempt": "2026-12-23",
+  "ok": false
+ },
+ "humanities.uct.ac.za/sociology/overview": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "872f7dc28848b5f8d79bd96d8415b27cddac49b3ed9b476f86832b2491241a5d",
+  "ok": true
+ },
+ "kau.edu.sa/en/programs/phd-in-chemistry": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "8668dbfaed59b8a42e40d1d6367b3f3454927af94cecb0c4b6e235eb4b81a9d3",
+  "ok": true
+ },
+ "keck.usc.edu/research/graduate-research-education/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "d75d6e2b2656547b3cc849e1c9e03ab37e115756880144e887c70e57968206ac",
   "ok": true
  },
  "knight-hennessy.stanford.edu/admission/before-you-apply": {
@@ -35,22 +197,73 @@
   "hash": "67634f4cf19e9f0a194eebf0f856beda72fb3482626be26f8f862b68e3ef9626",
   "ok": true
  },
+ "languages-cultures.uq.edu.au/node/1854": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "59684abd1880cd9ee31782fc958d6983d7fb79fbc3599aa752fb9955ab994f0b",
+  "ok": true
+ },
  "nusgs.nus.edu.sg/scholarships/commonwealth-scholarship": {
   "attempt": "2026-12-23",
-  "ok": false
+  "checked": "2026-12-23",
+  "excerpt": "The above stipend rates will take effect from 1 January 2026. Subsidy for full tuition fees at the University.",
+  "hash": "0be70bee51f8ca5b280be7ffd40ecc0c18628a20d5f79fb9ce55cf3704476417",
+  "ok": true
  },
  "nusgs.nus.edu.sg/scholarships/nus-research-scholarship": {
   "attempt": "2026-12-23",
-  "ok": false
+  "checked": "2026-12-23",
+  "excerpt": "The above stipend rates will take effect from 1 January 2026.",
+  "hash": "67f2510249822cadc57f0adb3707de45f72bc4a042e430bd8d0d7e895786deea",
+  "ok": true
  },
  "nusgs.nus.edu.sg/scholarships/presidents-graduate-fellowship/": {
   "attempt": "2026-12-23",
-  "ok": false
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "86621d4d1b9bc80d6a90955c597cee71f020225d62dee500f5b517da81315ee4",
+  "ok": true
+ },
+ "ph.ucsd.edu/phd/index.html": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "cda053dd11cde38671ad172f886e883e258669e2cf7793a188c4e452e5c0b879",
+  "ok": true
  },
  "physics.hkust.edu.hk/programs/postgraduate-programs/pg-research-awards": {
   "checked": "2026-12-23",
   "excerpt": null,
   "hash": "79a26fd76f746e45af85ec0b9217f6b82f57007607bc72e568f848bfabb549aa",
+  "ok": true
+ },
+ "postech.ac.kr/eng/academics/graduate.do": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "40f241d48bc665044a7213ae494062003df5e612afb86252f3a1dee63842c85b",
+  "ok": true
+ },
+ "priceschool.usc.edu/academics/dual-degree/doctor-of-philosophy-in-education-master-of-public-policy/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "c354b852327ca5950d45fe60df631ab6aeee49ef62a9b2c053a9b3d0e59e41a5",
+  "ok": true
+ },
+ "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-huma": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "4d0749f2b7f596f7d40f9659e1a8f66b90bed903a732506ee124d0d1dc033b6d",
+  "ok": true
+ },
+ "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-is": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "15ad550d7968669d1605ee0e2b48369dd55697e9084cf6a28d2cd0ac7e5b3697",
+  "ok": true
+ },
+ "psychology.clas.asu.edu/admissions/doctoral-admissions/requirements": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "446e318a63fac1cdfce5bac6dfdcca1395bd0ecd44b0cf4a649168c2a585db0c",
   "ok": true
  },
  "registryservices.ed.ac.uk/student-funding/postgraduate/international/doctoral-college": {
@@ -59,22 +272,42 @@
   "hash": "79300ea1a180e9988377d0316a4fc471d91966dd7bda25486c4763aef29c2f7b",
   "ok": true
  },
+ "risk.fbv.kit.edu/2753.php": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "a3ea02cb365a9bc4ca197e38d957ff2e7031d58d316230c2d210638868edc86a",
+  "ok": true
+ },
  "scholarships.unimelb.edu.au/awards/graduate-research-scholarships": {
+  "attempt": "2026-12-23",
   "checked": "2026-12-23",
   "excerpt": null,
   "hash": "e69a24966b52ff4b112b1abf3dac080b641ab2d3575f4afa1b5c0fab5d0a4ff7",
-  "ok": true
+  "ok": false
  },
  "scholarships.unimelb.edu.au/awards/melbourne-research-scholarship": {
+  "attempt": "2026-12-23",
   "checked": "2026-12-23",
   "excerpt": null,
   "hash": "066baa860d42c7a7d176bfbbe637250e4b8d4be27c366d819ecaab20723f1827",
-  "ok": true
+  "ok": false
  },
  "scholarships.uq.edu.au/scholarship/graduate-school-scholarships-uqgss-%E2%80%93-includes-rtp": {
   "checked": "2026-12-23",
   "excerpt": "Living stipend of $40,600 per annum tax free (2027 rate), indexed annually, Single Overseas Student Health Cover (OSHC)",
   "hash": "f7dbcf6047649d3edece7e8480d636195526736d242d959887ef66e0b18217ca",
+  "ok": true
+ },
+ "spp.iitd.ac.in/academic": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "7486d88bf83c62acee7348764ebd4291907d709cb49fed386f31b7b342409328",
+  "ok": true
+ },
+ "steinhardt.nyu.edu/degree/phd-teaching-and-learning/how-apply": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "bb0c72c05cb8d75ab0977ace7ceff977fed89d90b65039a32c281e6fa349280f",
   "ok": true
  },
  "study.anu.edu.au/scholarships/find-scholarship/anu-university-research-scholarships": {
@@ -83,16 +316,144 @@
   "hash": "91d4694bb6dbe5a53dcd52996ecba9eab4ed0d26dfaedc65df160c2517038f30",
   "ok": true
  },
+ "study.ed.ac.uk/programmes/postgraduate-research-a-z": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "e762d6064a29f4382589d228b395c9bcdcaf30720e019dea6305929188ae96e0",
+  "ok": true
+ },
+ "trinity.duke.edu/departments": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "7ecbd66797611a16c6bb9af7efa1129a02d4862dc098ab591e9dfd1df9503265",
+  "ok": true
+ },
+ "uwaterloo.ca/future-graduate-students/programs": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "23feef4b7b3f7ff056fe2b7e36ead33959f3758bc3953111400d6278160a8349",
+  "ok": true
+ },
+ "www.arch.columbia.edu/programs/11-ph-d-in-urban-planning": {
+  "checked": "2026-12-23",
+  "excerpt": "The application deadline for 2027 admissions is December 10, 2026.",
+  "hash": "94f478878becbeab3a97f81c2f33ce8ba4960528c41ba82edc75df017f643df4",
+  "ok": true
+ },
  "www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/scholarships-for-international-students/doctoral-scholarships-for-international-students.html": {
   "checked": "2026-12-23",
   "excerpt": null,
   "hash": "8ccdf8315341b04b939d5f0ab81bf0e031eee1125e1efa30f05d19e9d3e953cb",
   "ok": true
  },
+ "www.aud.ucla.edu/academics/m-a-ph-d-in-architecture": {
+  "attempt": "2026-12-23",
+  "ok": false
+ },
+ "www.bath.ac.uk/campaigns/opportunities-to-work-with-the-history-conservation-management-cluster/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "50d5982e346161908de5bfd26e48ddd4bd86e0b0ae5e1a4128e2a06beaecaa45",
+  "ok": true
+ },
+ "www.bath.ac.uk/courses/postgraduate-research/phd-integrated-phd-in-statistical-applied-mathematics-full-time/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "76c0b93c8b184dbf3ac9cb8228613cc54ce10a4f9dbe1853411a99d1fd70e071",
+  "ok": true
+ },
+ "www.bath.ac.uk/courses/postgraduate-research/phd-pharmacy-and-pharmacology-full-time/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "bdb92c8b1fd7c99a90620774602750ef82076fd7b4d6bbcb247b272d1c81e4dd",
+  "ok": true
+ },
+ "www.bath.ac.uk/courses/postgraduate-research/phd-social-and-policy-sciences-full-time/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "bdb92c8b1fd7c99a90620774602750ef82076fd7b4d6bbcb247b272d1c81e4dd",
+  "ok": true
+ },
+ "www.birmingham.ac.uk/study/postgraduate/subjects/biosciences-courses/biosciences-phd": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "1adb33188bc1c8ded6320f43276b1dfdf1e12eb5ff769bb655857d5bc6983116",
+  "ok": true
+ },
+ "www.birmingham.ac.uk/study/postgraduate/subjects/mathematics-courses/management-mathematics-phd": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "dfe3b39b35e4c43b850c0203f58c6bda1844e679dd27f2135e915f7da73904cf",
+  "ok": true
+ },
+ "www.bristol.ac.uk/international/global-transfer-programme/apply-law/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "8fe7a6e2ac92c8636d7a2615e68ae2a044a2943e6a46128868b3ca703c1f2f7d",
+  "ok": true
+ },
+ "www.bu.edu/academics/cfa/programs/school-of-music/musicology/phd/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "921e6f65c42a2c400fbc296ac0a60323bbcf47086c183b59cee63c0c75feae84",
+  "ok": true
+ },
+ "www.bu.edu/academics/sth/programs/theological-studies-phd/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "e945b26d6b0c3f1dcead91a4af0b49dedbd1097bd71a2ebda5acc02e7031536f",
+  "ok": true
+ },
  "www.cambridgetrust.org/scholarship/cambridge-international-scholarship/": {
   "checked": "2026-12-23",
   "excerpt": null,
   "hash": "2ed113b15ead13f29347e6a98c7ad54283987ad096de8479cacefb3b1517a6dd",
+  "ok": true
+ },
+ "www.cl.cam.ac.uk/admissions/phd/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "50944e5d5099d3d34ab3e3f97760d18f965d9f4e037baac298fc5a463af418e5",
+  "ok": true
+ },
+ "www.cms.caltech.edu/academics/grad": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "9c3edada1f63abaed3d42e353606666e27e7bb988b1e12a811a087a06b975fa5",
+  "ok": true
+ },
+ "www.cmu.edu/math/grad/phd/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "0f32aae2ba87e7c94aa7e2881bf04f3d6b60c7868cb28cf48dfe8ce955178384",
+  "ok": true
+ },
+ "www.compute.dtu.dk/education/phd-school": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "a1398c3f4b631426e7f3a5d3505fb2f304391b787b7d3c4c181c91255545ef0c",
+  "ok": true
+ },
+ "www.comsys.rwth-aachen.de/teaching/phd-process/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "45b6a173e0273baf20092bfd86d06ea413346988fae8b8d194adb322cc65af55",
+  "ok": true
+ },
+ "www.daniels.utoronto.ca/programs/phd/phd-architecture-landscape-and-design": {
+  "checked": "2026-12-23",
+  "excerpt": "October 1, 2026 : Applications open",
+  "hash": "afcabf25a4e1ed3d93aad371519312932bbed60904ad360a5796a891d9920f98",
+  "ok": true
+ },
+ "www.egr.msu.edu/~jmendoza/join.html": {
+  "attempt": "2026-12-23",
+  "ok": false
+ },
+ "www.epfl.ch/education/phd/edme-mechanics/en/edme-mechanics/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "9c7400855f367f71b41f4d22751d9bbc27378c46564480df677682fbe770bba5",
   "ok": true
  },
  "www.gatescambridge.org/apply/eligibility/": {
@@ -125,10 +486,112 @@
   "hash": "d2041452bca84779aac04255ef825c06c1ee490da2f51582b2acf6a1192fad84",
   "ok": true
  },
+ "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-anthropology": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "2b1d8aa9598e7667c133034972ae50e92143c5392bea43fa8781a869ce37e5a2",
+  "ok": true
+ },
+ "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biomedical-engineering": {
+  "checked": "2026-12-23",
+  "excerpt": "Application Open Date 15 October 2026",
+  "hash": "8e493f7e33f525c6ad5711ec31fde8e7d9d0dc4aa73bbf5d5b9830a6acd6dc3b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-classics": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "71a641254031e045248406163f6c8214cdb573705e299ad94fea09cfcb5c8720",
+  "ok": true
+ },
+ "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science": {
+  "checked": "2026-12-23",
+  "excerpt": "Application Open Date 29 October 2026",
+  "hash": "7bebd4539ac106ae4cc6479c72bd0997ece533047055bb92379416c1c615c879",
+  "ok": true
+ },
+ "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-design-technology-society": {
+  "checked": "2026-12-23",
+  "excerpt": "Application Open Date 1 October 2026",
+  "hash": "b5e0eca7c148128d53c2120ff1ad46825643b25bccfce44b40c41e0e21b313f2",
+  "ok": true
+ },
+ "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-experimental-medicine": {
+  "checked": "2026-12-23",
+  "excerpt": "Application Open Date 1 May 2026",
+  "hash": "0b5be2d7b79b0b2da24f5e78227aa120833dcceb1b54bc24d0929716faea9fef",
+  "ok": true
+ },
+ "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geophysics": {
+  "checked": "2026-12-23",
+  "excerpt": "Application Open Date 1 October 2026",
+  "hash": "2e9d89105424f24b0222818d4ecfcbbc0156b4beeccff2058e00e941689d3397",
+  "ok": true
+ },
+ "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-nutrition": {
+  "checked": "2026-12-23",
+  "excerpt": "Application Open Date 15 September 2026",
+  "hash": "decd6c065d10cab3652f5108aa74b94e7ba10b0edb346d0f0efbb04c47adcd8b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mathematics": {
+  "checked": "2026-12-23",
+  "excerpt": "Application Open Date 1 October 2026",
+  "hash": "a46d4b3191f0714f2434cc5252d39a4c0b6e7c1092067501833c2cf412a4c1f6",
+  "ok": true
+ },
+ "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics": {
+  "checked": "2026-12-23",
+  "excerpt": "Application Open Date 15 November 2026",
+  "hash": "a276222cd89df41d5cf6070aec8891d8dd67e9014941b9fe20572a895acc2225",
+  "ok": true
+ },
+ "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-physics": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "867a4fbd9d4c27aaf49bda4b487d9fdbc6cb3f94fbfebe6dbe85e15f62c2c13b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-music-ethnomusicology": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "32abfc647b81eae6cac64529206a8712f032365dc26172aa37c568c166071163",
+  "ok": true
+ },
+ "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-rehabilitation-sciences": {
+  "checked": "2026-12-23",
+  "excerpt": "Application Open Date 16 June 2026",
+  "hash": "9e6dc8f7ddc5b4e93d8e12683fb550e785d3baa148ac4f43690fe06a998f614e",
+  "ok": true
+ },
+ "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-theatre": {
+  "checked": "2026-12-23",
+  "excerpt": "Application Open Date 25 September 2026",
+  "hash": "8bc10d6a2b7f5a6f3fe4f5884a80080497f0c3c301ed1c268d6dfd7c9feb4c76",
+  "ok": true
+ },
+ "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-zoology": {
+  "checked": "2026-12-23",
+  "excerpt": "Application Open Date 1 September 2026",
+  "hash": "5b822b31e44897eabb3c099f2574325e6698e154f28292ebcd1e810b350cc85d",
+  "ok": true
+ },
  "www.gs.cuhk.edu.hk/admissions/scholarships-fees/VCPHD": {
   "checked": "2026-12-23",
   "excerpt": null,
   "hash": "d122b47cfe0167bdd08b7dda41af4d79b163a2bd9b63a827639620c7892ee448",
+  "ok": true
+ },
+ "www.gs.cuhk.edu.hk/programmes/medicine/phd-chemical-pathology": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "d6a31a744d266b4ca73a23409f79c07f1c24a0872c768a7b2dcf0b3382a1a53d",
+  "ok": true
+ },
+ "www.gse.harvard.edu/degrees/phd": {
+  "checked": "2026-12-23",
+  "excerpt": "The deadline to apply is December 1, 2026.",
+  "hash": "df4721b86af1b6248d9a2e77cc939abbb005d12b537b6dd9933c24e55c591aac",
   "ok": true
  },
  "www.imperial.ac.uk/study/fees-and-funding/scholarships-search/presidents-phd-scholarships-20272028.php": {
@@ -137,9 +600,45 @@
   "hash": "d9e504c3824a0a8f136b9bdf61d3834f0bb7b137d3af3841b22e5fc95685cb2f",
   "ok": true
  },
+ "www.ip-paris.fr/education/phd-track/phd-track-informatique": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "7689afd4204ccfaf4e29cad1e3a8c0bfd05553d0f56ded0e818d84e1443dba78",
+  "ok": true
+ },
+ "www.kcl.ac.uk/dentistry/postgraduate/postgraduate-research": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "83ca46cf883c64a5b18a33f99ec6dfac39a0cc8b5df52e6cc6637973b6ec84ad",
+  "ok": true
+ },
+ "www.kellogg.northwestern.edu/doctoral.aspx": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "4d164f6db8157d8e927901c38507c67035f4479fd81222fe4efb20b5b5c1122e",
+  "ok": true
+ },
+ "www.mcgill.ca/edu-ecp/programs/learningsciences/phd": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "2b8f41ad32298a614a734603405d9303f04fe0b2b1c37e16616f0e8fa62f0b27",
+  "ok": true
+ },
+ "www.mcgill.ca/gradapplicants/program/philosophy-phd": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "e927a075e1dc9277bb2556756fab39e57e85e9f05e080eb2fcf4bc40dfd72764",
+  "ok": true
+ },
  "www.mgmt.ucl.ac.uk/node/2285": {
   "attempt": "2026-12-23",
   "ok": false
+ },
+ "www.min.uni-hamburg.de/en/internationales/guide-for-international-doctoral-students.html": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "ab2fe4a8fe3b069088ee51a91a756718982c06a25b2173e2788c29354a940c1c",
+  "ok": true
  },
  "www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/international-tuition-scholarship": {
   "attempt": "2026-12-23",
@@ -148,6 +647,12 @@
  "www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/monash-graduate-scholarship-mgs": {
   "attempt": "2026-12-23",
   "ok": false
+ },
+ "www.mq.edu.au/research/phd-and-research-degrees/how-to-apply/fees-and-costs": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "571d9f2c15787e8bd42d3871254203b33fdd456056f7751ee18dd75dd27e3935",
+  "ok": true
  },
  "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/npgs": {
   "checked": "2026-12-23",
@@ -167,6 +672,14 @@
   "hash": "c825f2d8201e0c18394df2403fcb76d0087d19671a468dabaff4d68078983483",
   "ok": true
  },
+ "www.ox.ac.uk/admissions/graduate/courses/dphil-education": {
+  "attempt": "2026-12-23",
+  "ok": false
+ },
+ "www.ox.ac.uk/admissions/graduate/courses/dphil-international-relations": {
+  "attempt": "2026-12-23",
+  "ok": false
+ },
  "www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing": {
   "attempt": "2026-12-23",
   "ok": false
@@ -175,20 +688,195 @@
   "attempt": "2026-12-23",
   "ok": false
  },
+ "www.polyu.edu.hk/comp/study/research-postgraduate-programme/phd-and-mphil-in-computing/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "e01bd70573765100cc7204dc9f3cf6b4650fb59dc0d8e4ca9e3e63ea053a510a",
+  "ok": true
+ },
+ "www.postgradofen.uchile.cl/doctorado-en-economia": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "ae1bca0b7c92ea1e00db801d26abcdc18608cd1b96b5cbf1be24b92ab8adafcc",
+  "ok": true
+ },
+ "www.qu.edu.qa/ar/Colleges/sharia/academic-program/Graduate-Program/sharia-doctorate-program": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "e7c3f0194a00ecc587a9974b83560cabac0e91df7db18011adebf27ace17f01c",
+  "ok": true
+ },
+ "www.saks.unibe.ch/studies/index_eng.html": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "d5b11b0c5d20335c7200968a6e31ed017f17d9aaec5a9b9e415e9b0ba63e8d49",
+  "ok": true
+ },
+ "www.sgs.utoronto.ca/programs/english/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "e9b2f78bd58e0ea492d6ba02f7b24235d9d0574a5359261804c866df49ce16ef",
+  "ok": true
+ },
+ "www.sgs.utoronto.ca/programs/physiology/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "edc1f26a22b91a62024c3bb4bbd48073837415e198719380c2d9fdbba5dea928",
+  "ok": true
+ },
+ "www.su.se/english/divisions/department-of-computer-and-systems-sciences/education/courses-and-programmes/doctoral-studies---third-cycle-programmes?eventopenforinternationalstudents=true&notforcedreason=0&q=&xpanded=": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "aa0fc37a4c4d3f57dc208fd50743edccb7e1a2188a730b77fa3d3997e3d0ef29",
+  "ok": true
+ },
+ "www.sydney.edu.au/courses/courses/pr/doctor-of-philosophy-business0.html": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "cc8b8c29bebf3f0c3302dea4a05fd09d914dab236d01d2889abf2a4257799e73",
+  "ok": true
+ },
  "www.sydney.edu.au/scholarships/australian-government-research-training-program/rtp-international.html": {
   "checked": "2026-12-23",
   "excerpt": "$44,293 p.a. stipend (2027 rate)",
   "hash": "304fcbd47205f576c0c9cc0cc90f6768a7cdf69fa2d9177e5724dda3eee545cc",
   "ok": true
  },
- "www.ucl.ac.uk/prospective-students/scholarships/research-excellence-scholarship": {
+ "www.tc.columbia.edu/education-policy-and-social-analysis/economics-and-education/degrees--requirements/economics-and-education-phd/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "bf6444fa23dbc6a19ea510b9ffa41acbc8d37998be238d53af516e34e70125df",
+  "ok": true
+ },
+ "www.tc.columbia.edu/human-development/cognitive-studies-in-education/degrees--requirements/cognitive-science-in-education-phd/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "bf6444fa23dbc6a19ea510b9ffa41acbc8d37998be238d53af516e34e70125df",
+  "ok": true
+ },
+ "www.tc.columbia.edu/organization-and-leadership/education-leadership/degrees--requirements/education-leadership-phd/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "bf6444fa23dbc6a19ea510b9ffa41acbc8d37998be238d53af516e34e70125df",
+  "ok": true
+ },
+ "www.tc.columbia.edu/organization-and-leadership/higher-and-postsecondary-education/degrees--requirements/higher-and-postsecondary-education-phd/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "bf6444fa23dbc6a19ea510b9ffa41acbc8d37998be238d53af516e34e70125df",
+  "ok": true
+ },
+ "www.tudelft.nl/en/eemcs/study/eemcs-graduate-school/doctoral-education-programme": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "0452859bc5ad81abe91715710faf0c74f569623775d2701a00378d5862a0e310",
+  "ok": true
+ },
+ "www.ualberta.ca/en/graduate-programs/doctor-of-philosophy-in-rehabilitation-science-rehabilitation-medicine.html": {
   "attempt": "2026-12-23",
   "ok": false
+ },
+ "www.ucl.ac.uk/prospective-students/scholarships/research-excellence-scholarship": {
+  "attempt": "2026-12-23",
+  "checked": "2026-12-23",
+  "excerpt": "Deadline: Friday, 8th January 2027",
+  "hash": "b8704c52b7018a6aa14da916a9a69bdbeb803d8bbde4f2aab6a49992b38d4ddb",
+  "ok": true
+ },
+ "www.ucm.es/economicsandbusiness/phd": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "c829d5fa93c6122a2a1093faf9ac716f40962d0e49cf71bddc17042874ff11db",
+  "ok": true
+ },
+ "www.uniroma1.it/en/offerta-formativa/dottorato/2026/astronomy": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "b609b85744e65983eca1c59efe2d066e99bae2d6febbecfe7d0ab038998d1328",
+  "ok": true
+ },
+ "www.uniroma1.it/en/offerta-formativa/dottorato/2026/biochemistry": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "a61b868227aa77f1b8c519af927a49ee39bee9fa7e77be280e688833fb2b7f3a",
+  "ok": true
+ },
+ "www.uniroma1.it/en/offerta-formativa/dottorato/2026/cybersecurity": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "2affe9c43fe786ae9303cc502a9916851245049135488cb35184a00322a75cb6",
+  "ok": true
+ },
+ "www.uniroma1.it/en/offerta-formativa/dottorato/2026/data-science": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "f3bd6a0a61750f3dc646fa5ede9bf2d2945c7e0c043c086904c7fb7fc3a60de6",
+  "ok": true
+ },
+ "www.uniroma1.it/en/offerta-formativa/dottorato/2026/energy-and-environment": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "6fb47ef984c3f3877ad98bae487f79516cfdea17625e281506a3661d9d101913",
+  "ok": true
+ },
+ "www.uniroma1.it/en/offerta-formativa/dottorato/2026/european-phd-socio-economic-and-statistical-studies": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "7d5b510f07045cca124f3cf3543075b84fc2ae11f23267a986af83b9a730ae69",
+  "ok": true
+ },
+ "www.uniroma1.it/en/offerta-formativa/dottorato/2026/heritage-science": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "ed8b9883e5f88ca133ea572aa8347afd0b0378d9a4af28398cbf646225b75136",
+  "ok": true
+ },
+ "www.uniroma1.it/en/offerta-formativa/dottorato/2026/iinnovation-immuno-mediated-and-hematological-disorders": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "ba76160d84c30e88751903b40986e84472034de2afb488aae52e506cdd5c7301",
+  "ok": true
+ },
+ "www.uniroma1.it/en/offerta-formativa/dottorato/2026/management-banking-and-commodity-sciences": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "d24da7b1b4084d345339e136162810fc67ef13ebe0b8014532327fdd0d95d296",
+  "ok": true
+ },
+ "www.uniroma1.it/en/offerta-formativa/dottorato/2026/mathematics": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "be36b06fbcbf0798d1f1b00d2b75699a44fc9d116c09b8da3cedbd7c4913a1d7",
+  "ok": true
+ },
+ "www.uniroma1.it/en/offerta-formativa/dottorato/2026/physics": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "c09d5d5bdb209c4b2ad31346302dcac499a13cfeb4c4b2188ee59e24273f1e1a",
+  "ok": true
+ },
+ "www.unsw.edu.au/canberra/about-us/our-schools/science/study-with-us/postgraduate-study": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "81ed9e148f5017bcf260e84f1a7fa4569568ed228b7099022999a065c59779bb",
+  "ok": true
  },
  "www.unsw.edu.au/research/hdr/scholarships/main-funding-schemes": {
   "checked": "2026-12-23",
   "excerpt": null,
   "hash": "e87c11b78cd5f16ad435aa5722abd2b4cddf76861649426d6ad52f3a2dd58346",
+  "ok": true
+ },
+ "www.uow.edu.au/study/courses/doctor-of-philosophy-integrated/?addCourse=361428": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "4e187e7c68efb8ec2fd4736917b03e7f2c867c3d043f0259eb7a38ef76b56855",
+  "ok": true
+ },
+ "www.york.ac.uk/education/postgraduate/phd/phd-education/": {
+  "checked": "2026-12-23",
+  "excerpt": null,
+  "hash": "acaf37d63fa58bced0b74132c849af5bf15d55c62a2d5e61be2332b4d951d2c0",
   "ok": true
  }
 }
