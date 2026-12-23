@@ -13,7 +13,7 @@ $('header').innerHTML='<a href="/" style="font:bold 24px Georgia">PhDSteps</a><n
 $('main').innerHTML='<div class=wrap><h1>'+L('博士成长中心','PhDSteps Academy')+'</h1><p>'+L('文献综述 · 研究设计 · 数据分析','Literature review · Research design · Data analysis')+'</p></div>'
 $('main').className='inner'
 $('section').innerHTML=academy('<div class=panel><a class=gold href="/#plan:overview">'+L('打开我的博士规划','Open my PhD plan')+' →</a></div>')
-$('footer').textContent=L('学习笔记保存在当前浏览器。共享设备请勿填写敏感资料。文稿仅在当前页面处理，离开前请导出。','Notes stay in this browser. Avoid sensitive data on shared devices. Export your review before leaving.')
+$('footer').textContent=L('学习笔记保存在当前浏览器。共享设备请勿填写敏感资料。本地检查不上传。联网评阅须另行同意，请先匿名化并在离开前导出。','Notes stay in this browser. Avoid sensitive data on shared devices. Local checks stay here. Online reviews require consent. Anonymise and export before leaving.')
 }
 const lessons=[
 ['文献综述|Literature review','从两篇论文写出一个论点|Build a claim from two studies','先按同一个问题比较研究对象、测量、结果和局限。再用一句话概括共同发现，接着解释差异，最后指出需要什么证据才能检验你的解释。|Compare populations, measures, results and limitations against one question. State the shared finding, explain differences and specify evidence that could test your explanation.',
@@ -147,7 +147,7 @@ function runPro(){
 let [major,notes]=simulate()
 $('#proout').innerHTML='<h3>'+L('模拟审稿 · 当前修改稿','Simulated review · revised text')+'</h3><p>'+esc(L('通用复核','General checks'))+' · '+esc(kinds()[kind])+'</p><small>'+L('专刊意见见上方目标期刊审稿。按通用标准列复核任务，不代表真实审稿或录用判断。','See journal report above. General prompts, not a publication decision.')+'</small>'+links([11,5])+'<h3>'+L('主要意见 · 问题、理论与综合','Major · scope, theory and synthesis')+'</h3>'+major.map(feedback).join('')+'<h3>'+L('引文和行文复核','References and language')+'</h3>'+(notes.map(feedback).join('')||L('没有可显示的引文或行文提示。','No reference or language flags.'))+'<p>'+L('回复示范：感谢指出[问题]。我们在 P[段号] 将[原句]改为[新句]，依据是[原文位置]，仍保留[限制]。','Response model: We revised [old] to [new] at P[number] based on [source location], retaining [limit].')+'</p>'}
 let liveProfile=null,jnotes=[],epoch=0,jmsg=''
-const jserver=()=>location.protocol==='http:'&&location.hostname==='127.0.0.1'
+const jserver=()=>location.origin==='https://phdsteps.github.io'
 const catalogue=[
 ['Journal of Educational Change','JEC','10833','教育变革的过程、阻力，以及不同参与者的体验。|Processes of educational change, resistance and varied stakeholder experiences.','变革|改革|实施|延续|阻力|领导|reform|change|leadership|implementation|sustain','从[政策或组织变化]切入，比较[参与者]在[条件]下如何延续、调整或中断[实践]。|Compare how [actors] sustain, adapt or stop [practice] under [conditions] following [change].',
 ['09565-4','2026-07-22','Workforce redesign at a Teacher Academy School','比较两种人员配置，结合问卷、访谈与焦点小组。|Contrasts staffing models through survey, interview and focus-group data.','在[组织模式 A/B]下，[教师体验]分别呈现[证据]，不同资料来源在[方面]相互印证或冲突。|Across [staffing models], evidence on [teacher experience] converges or diverges on [dimension].'],
@@ -185,7 +185,7 @@ return `<details open class=tutor><summary>${L('目标期刊审稿','Target jour
 <datalist id=jlist>${catalogue.map(c=>'<option value="'+c[0]+'">').join('')}</datalist>
 <label>${L('英文摘要','English abstract')}<textarea rows=3 oninput="desk.jfield('abstract',this.value)">${esc(inputs.abstract||'')}</textarea></label>
 <label>${L('关键词（逗号或分号分隔）','Keywords (comma or semicolon)')}<textarea rows=1 oninput="desk.jfield('kw',this.value)">${esc(inputs.kw||'')}</textarea></label>
-${jserver()?`<small>${L('步骤 1 仅将刊名、稿型发送给 OpenAI 并联网检索，可能收费。步骤 2 不联网检索，向 API 提交当前修改稿，不包含进阶表格。','Step 1 sends journal and type for paid web research. Step 2 sends revised text to the API without web search or advanced forms.')}</small><button onclick="desk.remoteJ(false)">1 · ${L('查官网与近两年论文','Find guidelines and recent papers')}</button><label><input id=okj type=checkbox> ${L('已核实来源，授权发送匿名修改稿、摘要、关键词、研究问题及刊物资料并承担 API 费用','Sources verified. I authorise paid processing of anonymised revisions, abstract, keywords, question and journal evidence.')}</label><button onclick="desk.remoteJ(true)">2 · ${L('生成目标期刊 AI 评阅','Targeted AI review')}</button>`:'<small>'+L('目前仅提供 JEC 与 EAIT 的离线快照，联网查刊暂未上线。','Start the companion server for live lookup and AI.')+'</small>'}
+${jserver()?`<small>${L('步骤 1 将刊名或 ISSN 发往 Crossref，返回近两年最多四篇论文题录。仅 JEC、EAIT 附投稿指南与范围快照，请打开官网核实。步骤 2 由 Cloudflare Workers AI 比较修改稿与资料，未读取论文全文。每次 1–5 段，含资料共 9500 字节以内。访客每个 IP 每天限一次期刊评阅，全站共享额度。','Step 1 sends the title or ISSN to Crossref for up to four records from the past two years. Only JEC and EAIT have scope and guideline snapshots. Verify on publisher sites. Step 2 compares revisions with metadata using Cloudflare Workers AI. No full texts. 1–5 paragraphs, 9500 bytes including sources. One guest journal review per IP daily, subject to shared limits.')}</small><button onclick="desk.remoteJ(false)">1 · ${L('查近两年论文题录','Find recent records')}</button><label><input id=okj type=checkbox> ${L('已核实来源，授权发送匿名修改稿、摘要、关键词、研究问题及刊物资料给 Cloudflare Workers AI','Sources verified. I authorise Cloudflare Workers AI processing of anonymised revisions, abstract, keywords, question and journal evidence.')}</label><button onclick="desk.remoteJ(true)">2 · ${L('生成目标期刊 AI 评阅','Targeted AI review')}</button>`:'<small>'+L('目前仅提供 JEC 与 EAIT 的离线快照，联网查刊暂未上线。','Start the companion server for live lookup and AI.')+'</small>'}
 <button onclick="desk.jout()">↓ ${L('导出期刊报告','Export journal report')}</button><p id=jm role=status>${esc(jmsg)}</p><div id=jr>${journalReport()}</div></details>`}
 async function remoteJ(review){
 let journal=inputs.journal?.trim()
@@ -193,7 +193,7 @@ if(!journal||review&&(!liveProfile||!$('#okj').checked)){jmsg=L('请填刊名，
 let n=++epoch;if(!review)liveProfile=null;jnotes=[];jmsg=L('处理中，请勿重复点击…','Working. Do not resubmit.');rerun()
 let payload={journal,lang:en,kind:kinds()[kind],consent:true,...review?{parts:edited,focus,abstract:inputs.abstract||'',kw:inputs.kw||'',profile:liveProfile}:{}}
 $('#okj').checked=false
-try{let r=await fetch(review?'/referee':'/journal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}),o=await r.json()
+try{let r=await fetch('https://phdsteps.phdguide.workers.dev/api/academy/'+(review?'referee':'journal'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}),o=await r.json()
 if(n!==epoch)return
 if(!r.ok)throw Error(o.error)
 if(review)jnotes=o.notes;else liveProfile=o
@@ -283,7 +283,7 @@ return `<small>${L('本机读取 DOCX、UTF-8 TXT 或 MD，最大 8 MB。每段�
 <p id=reviewmsg role=status>${esc(msg)}</p>
 <div id=results>${!parts.length?'':`<b>${parts.length} ${L('段 · 本地规则提示，可能误报，不作评分。方括号须凭原文补齐。','paragraphs · Heuristics, not grades. Fill brackets from sources.')}</b>
 <details><summary>${L('五维复核与依据','Five dimensions and sources')}</summary>${dims().map((x,i)=>'<p><b>'+x+'</b> '+prompts[i][en]+'</p>'+links([[1],[0,2],[2],[0,4],[3,5]][i])).join('')}</details>
-${location.protocol==='http:'&&location.hostname==='127.0.0.1'?`<details open><summary>${L('可选 AI 语义评阅','Optional AI review')}</summary><label><input type=checkbox id=accept> ${L('我有权分享匿名稿件，同意将研究问题及原稿全文通过本机服务发给 OpenAI API，可能产生费用。AI 不核验引用。','I have permission to send the anonymised question and original text via this local service to OpenAI API. Charges may apply. No citation verification.')}</label><button onclick="desk.analyse()" ${busy?'disabled':''}>${L('发送原稿进行 AI 评阅','Send original for AI review')}</button></details>`:'<small>'+L('本站提供本地规则检查。AI 全文评阅暂未上线。','Offline. Start the companion service for AI review.')+'</small>'}
+${location.origin==='https://phdsteps.github.io'?`<details open><summary>${L('可选 AI 语义评阅','Optional AI review')}</summary><label><input type=checkbox id=accept> ${L('我有权分享匿名稿件，同意将原稿、研究问题和综述类型交给 Cloudflare Workers AI 处理。AI 不核验引文。每次 1–5 段，共 9500 字节以内。访客每个 IP 每天限一次原稿评阅，全站共享额度，失败也可能计次。','I authorise Cloudflare Workers AI to process my anonymised original, question and review type. Citations are unchecked. 1–5 paragraphs, 9500 bytes total. One guest original review per IP daily, subject to shared limits. Failed attempts may count.')}</label><button onclick="desk.analyse()" ${busy?'disabled':''}>${L('发送原稿进行 AI 评阅','Send original for AI review')}</button></details>`:'<small>'+L('本站提供本地规则检查。AI 全文评阅暂未上线。','Offline. Start the companion service for AI review.')+'</small>'}
 ${global.length?'<h3>'+L("AI 模拟审稿 · 原稿","AI referee · original")+'</h3>'+global.map(feedback).join(""):""}
 <button onclick="desk.exportAll()">↓ ${L('导出评阅和修改对照','Export review and revisions')}</button> <button onclick="desk.clean()">↓ ${L('导出修改稿','Export revised manuscript')}</button>
 ${jPanel()}${proPanel()}<div id=paragraph>${view()}</div>`}</div>` }
@@ -294,9 +294,9 @@ if(id!==rev)return;reset();draft=x;msg=L('请核对正文后点击本地检查�
 function exportAll(){let line=r=>[dims()[r.d],r.quote,r.issue,r.action,r.rewrite,...r.refs.map(i=>sources[i].join(' '))].join('\n')
 txtOut('PhDSteps-review',[kinds()[kind],focus,L('AI 评原稿。规则仅供核对，不能验证引用。','AI reviews original. Heuristics cannot verify citations.'),...global.map(line),...parts.map((t,i)=>['P'+(i+1),t,...scan(t,i).map(line),...(ai[i]||[]).map(r=>'AI '+line(r)),L('修订','Revision'),edited[i],...scan(edited[i],i).map(line)].join('\n'))].join('\n\n'))}
 async function analyse(){
-if(busy||!$('#accept').checked)return
+if(busy)return;if(!$('#accept').checked)return alert(L('请先阅读并勾选授权。','Please confirm consent first.'))
 let id=rev;busy=true;let lang=en;msg=L('评阅中…','Reviewing…');paint()
-try{let res=await fetch('/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,parts,focus,kind:kinds()[kind],lang})})
+try{let res=await fetch('https://phdsteps.phdguide.workers.dev/api/academy/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,parts,focus,kind:kinds()[kind],lang})})
 let obj=await res.json();if(id!==rev)return
 if(!res.ok)throw Error(obj.error)
 global=obj.global;ai=obj.rows;msg=L('AI 建议仅针对原稿，请逐条回查引用。','AI reviewed the original. Verify each reference.')}catch(e){if(id===rev)msg=L('未完成 AI 评阅。','AI review incomplete. ')+e.message}finally{if(id===rev){busy=false;paint()}}}
