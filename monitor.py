@@ -12,6 +12,13 @@ def sources():
  funds=ast.literal_eval(s.split('const funds=')[1].split('funds.push')[0].strip())+json.JSONDecoder().raw_decode(s.split('funds.push(...')[1])[0]
  d=collections.Counter(u.split('#')[0] for i,t,u,k,*_ in cat if k)
  for r in funds:d[r[3].split('#')[0]]=0
+ faculty=json.JSONDecoder().raw_decode(s.split('const [criteria,faculty,profiles]=',1)[1])[0][1]
+ extras=ast.literal_eval('['+s.split('mentors.unshift(',1)[1].split('\n')[0].rstrip(' ;\r')[:-1]+']')
+ for rows,col in ((faculty,2),(extras,3)):
+  for row in rows:
+   d.setdefault(row[col].split('#')[0],2)
+ if not cat or not funds or not faculty:raise ValueError('Empty catalogue')
+ print('Records:',len(cat),'catalogue,',len(funds),'funding,',len(faculty)+len(extras),'supervisors;',len(d),'unique monitored sources')
  return d
 class Limit(HTTPRedirectHandler):
  def redirect_request(self,r,fp,code,msg,h,u):
@@ -23,25 +30,54 @@ def read(u):
   b=f.read(3000001)
   if len(b)>3000000:raise ValueError()
   return b.decode(f.headers.get_content_charset() or 'utf8','replace')
-def update(old,html,count):
+def update(old,html,count,mentor=False):
  s=re.sub(r'(?is)<!--.*?-->|<(script|style|nav|footer|noscript|svg|template)\b.*?</\1>',' ',html)
  s=re.sub(r'(?i)</?(?:p|li|div|h[1-6]|br|tr|section)\b[^>]*>','\n',s)
  s=unescape(re.sub('<[^>]+>',' ',s))
  if len(' '.join(s.split()))<600 or re.search('just a moment|captcha|access denied|page not found|verify you are human|404 not found',s.strip()[:600],re.I):raise ValueError()
  lines=[' '.join(l.split()) for l in s.splitlines() if re.search('deadline|applications? (open|close|due)|stipend|tuition|admission requirements|eligibility|截止|学费',l,re.I)]
+ if mentor:
+  lines=[l for l in s.splitlines() if re.search('accepting|supervising|research interests|seeking students|available to supervise|recruiting',l,re.I)]
  h=hashlib.sha256((' '.join(lines) or ' '.join(s.split())).encode()).hexdigest()
  v=dict(old,checked=str(today),ok=True,hash=h)
  if old.get('hash',h)!=h:v.update(changed=str(today),previous=old.get('excerpt'))
  v['excerpt']=next((l for l in lines if 18<len(l)<180 and len(l.split())<=22 and re.search(r'\b20[2-9]\d\b',l) and re.search('deadline|applications? (open|close|due)|stipend|截止',l,re.I)),None) if count<=1 else None
+ v.pop('error',None)
+ v.pop('attempt',None)
+ if old.get('hash',h)!=h:
+  v['history']=(old.get('history',[])+[dict(date=str(today),before=old.get('excerpt'),after=v['excerpt'],prior_hash=old['hash'])])[-5:]
  return v
 def run():
  d=sources();path=Path('updates.json');data=json.loads(path.read_text()) if path.exists() else {}
  groups=collections.defaultdict(list)
- for i,(u,n) in enumerate(d.items()):
-  if n and (i>=5 if '--sample' in sys.argv else int(hashlib.sha256(u.encode()).hexdigest(),16)%7!=today.weekday()):continue
+ # Exercise change detection before any live reads.
+ sample='<p>'+('Academic programme details '*32)+'</p><p>Application deadline 2027-01-01</p>'
+ baseline=update({},sample,1)
+ assert 'changed' not in update(baseline,sample,1)
+ revised=update(baseline,sample.replace('2027','2028'),1)
+ assert revised['history'][0]['before']==baseline['excerpt'] and '2028' in revised['excerpt']
+ try:update(baseline,'<p>Access denied</p>',1)
+ except ValueError:pass
+ else:raise AssertionError('invalid response accepted')
+ print('Regression checks passed',flush=True)
+ pilot=not any('/researcher/' in key for key in data)
+ start=time.monotonic()
+ def priority(u):
+  r=data.get(u,{})
+  return (d[u]!=0,r.get('attempt') or r.get('checked') or '',u)
+ for u in sorted(d,key=priority):
   host=u.split('/')[0]
-  if re.fullmatch('[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}',host):groups[host].append(u)
+  r=data.get(u,{})
+  if not re.fullmatch('[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}',host) or host.endswith(('.internal','.local','.localhost')):continue
+  days=1 if not d[u] or not r.get('ok') else 7
+  if r.get('ok') and r.get('checked','')>str(today-datetime.timedelta(days=days)):continue
+  if '--sample' in sys.argv and sum(map(len,groups.values()))>=5:break
+  if pilot and len(groups[host])>=12:continue
+  groups[host].append(u)
+ print('Due:',sum(map(len,groups.values())),flush=True)
+ if '--validate' in sys.argv:return
  def scan(pair):
+  if time.monotonic()-start>1050:return
   host,urls=pair;rp=RobotFileParser()
   try:
    try:rp.parse(read(host+'/robots.txt').splitlines())
@@ -52,12 +88,20 @@ def run():
    if delay>30:raise ValueError()
   except Exception:rp=None
   for u in urls:
+   if time.monotonic()-start>1050:break
    old=data.get(u,{})
    try:
     if not rp or not rp.can_fetch('PhDStepsMonitor','https://'+u):raise ValueError()
-    time.sleep(delay);data[u]=update(old,read(u),d[u])
-   except Exception:data[u]=dict(old,ok=False,attempt=str(today))
+    time.sleep(delay);data[u]=update(old,read(u),d[u],'/researcher/' in u)
+   except Exception as e:data[u]=dict(old,ok=False,attempt=str(today),error=type(e).__name__)
  with concurrent.futures.ThreadPoolExecutor(8) as pool:list(pool.map(scan,groups.items()))
+ import os
+ if os.getenv('GITHUB_STEP_SUMMARY'):
+  with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+   print('## PhDSteps · Official sources',file=out)
+   for label,urls in [('Review changes',[u for u in d if data.get(u,{}).get('changed')==str(today)]),('Failed checks',[u for u in d if data.get(u,{}).get('attempt')==str(today)]),('Queued',[u for u in d if u not in data])]:
+    print('###',label,len(urls),file=out)
+    for u in urls[:30]:print('- <https://'+re.sub(r'[^a-zA-Z0-9./_?&=%+-]','',u)+'>',file=out)
  path.write_text(json.dumps(data,sort_keys=True,ensure_ascii=False,indent=1)+'\n')
  print(len(data),sum(bool(r['ok']) for r in data.values()),'accessible')
 if __name__=='__main__':run()
