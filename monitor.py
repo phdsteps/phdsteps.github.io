@@ -47,7 +47,47 @@ def update(old,html,count,mentor=False):
  if old.get('hash',h)!=h:
   v['history']=(old.get('history',[])+[dict(date=str(today),before=old.get('excerpt'),after=v['excerpt'],prior_hash=old['hash'])])[-5:]
  return v
+
+from urllib.parse import urljoin
+from html.parser import HTMLParser
+class Links(HTMLParser):
+ def __init__(self):
+  super().__init__();self.items=[];self.href=None
+ def handle_starttag(self,tag,attrs):
+  if tag=='a':self.href=dict(attrs).get('href');self.words=[]
+ def handle_data(self,x):
+  if self.href:self.words.append(x)
+ def handle_endtag(self,tag):
+  if tag=='a' and self.href:
+   self.items.append((self.href,' '.join(' '.join(self.words).split())))
+   self.href=None
+
+def candidates(u,page,known):
+ clean=re.sub(r'(?is)<!--.*?-->|<(script|style|footer|noscript|svg|template)\b.*?</\1>',' ',page)
+ p=Links();p.feed(clean)
+ result=[];host=u.split('/')[0]
+ for href,title in p.items:
+  if not 7<len(title)<135 or not re.search(r'\b(?:ph\.?d|dphil|doctor of philosophy)\b|博士学位',title,re.I):continue
+  try:q=urlsplit(urljoin('https://'+u,href))
+  except ValueError:continue
+  key=host+q.path
+  if q.scheme=='https' and q.netloc==host and not q.query and re.fullmatch(r'/[\w./%-]{3,260}',q.path) and key.rstrip('/') not in known and not key.endswith('.pdf'):
+   result.append(['programme',title,key])
+ blocks=re.sub(r'(?i)</?(?:p|li|div|h[1-6]|br|tr|section)\b[^>]*>','\n',clean)
+ rules={'deadline':r'deadline|applications? (?:close|due)|截止','language':r'IELTS|TOEFL|雅思|托福','grades':r'GPA|grade point|second.class|均分','funding':r'tuition|stipend|学费','degree':r"master.s degree|bachelor.s degree|硕士学位",'proposal':r'research proposal|研究计划'}
+ fields=[]
+ for ln in unescape(re.sub('<[^>]+>',' ',blocks)).splitlines():
+  ln=' '.join(ln.split())
+  if not 9<len(ln)<=240:continue
+  for kind,pattern in rules.items():
+   if re.search(pattern,ln,re.I) and (kind in ('degree','proposal') or re.search(r'\d',ln)):
+    fields.append([kind,ln,u]);break
+ return [list(x) for x in dict.fromkeys(map(tuple,fields[:12]+result[:30]))]
+
 def run():
+ test=candidates('a.edu/list','<p>IELTS 7.0 overall</p><a href="/science">Science PhD</a><a href="https://evil.org/phd">History PhD</a>',set())
+ assert test==[['language','IELTS 7.0 overall','a.edu/list'],['programme','Science PhD','a.edu/science']]
+ assert not candidates('a.edu/list','<a href="/science">Science PhD</a>',{'a.edu/science'})
  d=sources();path=Path('updates.json');data=json.loads(path.read_text()) if path.exists() else {}
  groups=collections.defaultdict(list)
  # Exercise change detection before any live reads.
@@ -60,7 +100,8 @@ def run():
  except ValueError:pass
  else:raise AssertionError('invalid response accepted')
  print('Regression checks passed',flush=True)
- pilot=not any('/researcher/' in key for key in data)
+ known={k.rstrip('/') for k in d}
+ pilot=not any('review' in v for v in data.values())
  start=time.monotonic()
  def priority(u):
   r=data.get(u,{})
@@ -70,9 +111,9 @@ def run():
   r=data.get(u,{})
   if not re.fullmatch('[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}',host) or host.endswith(('.internal','.local','.localhost')):continue
   days=1 if not d[u] or not r.get('ok') else 7
-  if r.get('ok') and r.get('checked','')>str(today-datetime.timedelta(days=days)):continue
+  if ('/researcher/' in u or 'review' in r) and r.get('ok') and r.get('checked','')>str(today-datetime.timedelta(days=days)):continue
   if '--sample' in sys.argv and sum(map(len,groups.values()))>=5:break
-  if pilot and len(groups[host])>=12:continue
+  if pilot and ('/researcher/' in u or len(groups[host])>=3 or sum(map(len,groups.values()))>=80):continue
   groups[host].append(u)
  print('Due:',sum(map(len,groups.values())),flush=True)
  if '--validate' in sys.argv:return
@@ -92,9 +133,13 @@ def run():
    old=data.get(u,{})
    try:
     if not rp or not rp.can_fetch('PhDStepsMonitor','https://'+u):raise ValueError()
-    time.sleep(delay);data[u]=update(old,read(u),d[u],'/researcher/' in u)
+    time.sleep(delay);page=read(u);mentor='/researcher/' in u
+    record=update(old,page,d[u],mentor)
+    if not mentor:record['review']=candidates(u,page,known)
+    data[u]=record
    except Exception as e:data[u]=dict(old,ok=False,attempt=str(today),error=type(e).__name__)
  with concurrent.futures.ThreadPoolExecutor(8) as pool:list(pool.map(scan,groups.items()))
+ print('Candidate rows',sum(len(v.get('review',[])) for v in data.values()))
  import os
  if os.getenv('GITHUB_STEP_SUMMARY'):
   with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
