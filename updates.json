@@ -31,16 +31,35 @@
   "ok": false
  },
  "admission.umontreal.ca/en/?cHash=85d35b40eb2a464968b57cc11cf6cb7c&chash=3f43efcbb2421e54f61a3a2fdd1a30c7&speed=1&tx_lboudemprogrammes_affichageprogrammes%5Bprogramme%5D=601&tx_lboudemprogrammes_affichageprogrammes%5Btab%5D=80": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "dc13415913ad8f1dcd3755693ad81f6daa3c169a0544f51866619828a169f73c",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "Master's Degree",
+    "admission.umontreal.ca/en/?cHash=85d35b40eb2a464968b57cc11cf6cb7c&chash=3f43efcbb2421e54f61a3a2fdd1a30c7&speed=1&tx_lboudemprogrammes_affichageprogrammes%5Bprogramme%5D=601&tx_lboudemprogrammes_affichageprogrammes%5Btab%5D=80"
+   ],
+   [
+    "degree",
+    "All about the Cumulative Bachelor’s degree",
+    "admission.umontreal.ca/en/?cHash=85d35b40eb2a464968b57cc11cf6cb7c&chash=3f43efcbb2421e54f61a3a2fdd1a30c7&speed=1&tx_lboudemprogrammes_affichageprogrammes%5Bprogramme%5D=601&tx_lboudemprogrammes_affichageprogrammes%5Btab%5D=80"
+   ]
+  ]
  },
  "admission.umontreal.ca/en/programs/phd-in-biochemistry/recherche/": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "22f36d5c59e380e8755769a6ee406b283564165d0acc98a3ec7b3f6d7255b0d6",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "International bachelor's degree",
+    "admission.umontreal.ca/en/programs/phd-in-biochemistry/recherche/"
+   ]
+  ]
  },
  "admission.umontreal.ca/en/programs/phd-in-biological-sciences/": {
   "checked": "2026-12-26",
@@ -103,16 +122,125 @@
   "ok": true
  },
  "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=218%3Aphd-healthcare-biotechnology-malaysian-institute-of-pharmaceuticals-and-nutraceuticals&view=article": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "c5df1c498d36dff22bd5c0d58d8739a09a7bd2e919906f5a989663e539afe6ed",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "A Master's degree in research mode; or",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=218%3Aphd-healthcare-biotechnology-malaysian-institute-of-pharmaceuticals-and-nutraceuticals&view=article"
+   ],
+   [
+    "grades",
+    "A Master’s degree in related area with CGPA 3.00/4; or",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=218%3Aphd-healthcare-biotechnology-malaysian-institute-of-pharmaceuticals-and-nutraceuticals&view=article"
+   ],
+   [
+    "grades",
+    "A Master’s degree in related area with CGPA 2.50-2.99/4 with additional requirements; or",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=218%3Aphd-healthcare-biotechnology-malaysian-institute-of-pharmaceuticals-and-nutraceuticals&view=article"
+   ],
+   [
+    "grades",
+    "Bachelor’s degree in related area with minimum CGPA 3.67/4 (fast-track to PhD)",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=218%3Aphd-healthcare-biotechnology-malaysian-institute-of-pharmaceuticals-and-nutraceuticals&view=article"
+   ],
+   [
+    "language",
+    "A minimum of Band 5 for IELTS; or",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=218%3Aphd-healthcare-biotechnology-malaysian-institute-of-pharmaceuticals-and-nutraceuticals&view=article"
+   ],
+   [
+    "language",
+    "A minimum score of 40 for TOEFL (Internet-based); or",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=218%3Aphd-healthcare-biotechnology-malaysian-institute-of-pharmaceuticals-and-nutraceuticals&view=article"
+   ],
+   [
+    "language",
+    "A minimum of Band 7.5 for TOEFL Essentials (Online); or",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=218%3Aphd-healthcare-biotechnology-malaysian-institute-of-pharmaceuticals-and-nutraceuticals&view=article"
+   ],
+   [
+    "funding",
+    "Tuition Fee (Semester) : 4,150.00",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=218%3Aphd-healthcare-biotechnology-malaysian-institute-of-pharmaceuticals-and-nutraceuticals&view=article"
+   ],
+   [
+    "funding",
+    "Tuition Fee (Semester) : 3,535.00",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=218%3Aphd-healthcare-biotechnology-malaysian-institute-of-pharmaceuticals-and-nutraceuticals&view=article"
+   ],
+   [
+    "funding",
+    "Tuition Fee (Semester) : 2,500.00",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=218%3Aphd-healthcare-biotechnology-malaysian-institute-of-pharmaceuticals-and-nutraceuticals&view=article"
+   ],
+   [
+    "funding",
+    "Tuition Fee (Semester) : 2,130.00",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=218%3Aphd-healthcare-biotechnology-malaysian-institute-of-pharmaceuticals-and-nutraceuticals&view=article"
+   ]
+  ]
  },
  "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=238&view=article": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "c5df1c498d36dff22bd5c0d58d8739a09a7bd2e919906f5a989663e539afe6ed",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "A Master's degree in research mode; or",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=238&view=article"
+   ],
+   [
+    "grades",
+    "A Master’s degree in related area with CGPA 3.00/4; or",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=238&view=article"
+   ],
+   [
+    "grades",
+    "A Master’s degree in related area with CGPA 2.50-2.99/4 with additional requirements; or",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=238&view=article"
+   ],
+   [
+    "grades",
+    "Bachelor’s degree in related area with minimum CGPA 3.67/4 (fast-track to PhD)",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=238&view=article"
+   ],
+   [
+    "language",
+    "A minimum score of 70 in Internet- Based TOEFL (Test of English as a Foreign Language); or",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=238&view=article"
+   ],
+   [
+    "language",
+    "A minimum score of Band 6.0 in IELTS (International English Language Testing System); or",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=238&view=article"
+   ],
+   [
+    "funding",
+    "Tuition Fee (Semester) : 4,150.00",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=238&view=article"
+   ],
+   [
+    "funding",
+    "Tuition Fee (Semester) : 3,535.00",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=238&view=article"
+   ],
+   [
+    "funding",
+    "Tuition Fee (Semester) : 2,500.00",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=238&view=article"
+   ],
+   [
+    "funding",
+    "Tuition Fee (Semester) : 2,130.00",
+    "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=238&view=article"
+   ]
+  ]
  },
  "admission.usm.my/index.php/postgraduate/programmes?catid=51&id=241&view=article": {
   "checked": "2026-12-26",
@@ -193,10 +321,32 @@
   "ok": true
  },
  "apply.nursing.yale.edu/portal/admissions?cmd=main": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "9615bbec3fb46f6e362d3abc9dab1c935731a8f307a620ca00ccba2962ff03ce",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "Holding a bachelor's degree, with no prior nursing experience required",
+    "apply.nursing.yale.edu/portal/admissions?cmd=main"
+   ],
+   [
+    "degree",
+    "Applicants who hold a bachelor’s degree in any field.",
+    "apply.nursing.yale.edu/portal/admissions?cmd=main"
+   ],
+   [
+    "degree",
+    "Registered nurses who hold a bachelor’s degree in any field.",
+    "apply.nursing.yale.edu/portal/admissions?cmd=main"
+   ],
+   [
+    "degree",
+    "Nurses who hold a master’s degree in nursing and are practicing in an advanced practice role.",
+    "apply.nursing.yale.edu/portal/admissions?cmd=main"
+   ]
+  ]
  },
  "arch.nycu.edu.tw/en/academics/phd/": {
   "checked": "2026-12-26",
@@ -244,10 +394,27 @@
   "ok": true
  },
  "bcs.mit.edu/academic-program/brain-and-cognitive-sciences-phd-program/how-apply": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "c40425fdac3adc67a47c6583d3e8c6d36036a11b4c68586bc1d65460774a26b2",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "deadline",
+    "Applicants may sign up for the AAP here starting Sept 1, 2026. Enrollment to the AAP closes on Nov 20, 2026 (i.e. a few days before the PhD program’s application deadline).",
+    "bcs.mit.edu/academic-program/brain-and-cognitive-sciences-phd-program/how-apply"
+   ],
+   [
+    "programme",
+    "Brain and Cognitive Sciences PhD",
+    "bcs.mit.edu/academic-program/brain-and-cognitive-sciences-phd-program"
+   ],
+   [
+    "programme",
+    "Brain and Cognitive Sciences PhD Program",
+    "bcs.mit.edu/academic-program/brain-and-cognitive-sciences-phd-program"
+   ]
+  ]
  },
  "bss.au.dk/forskning/phd/phd-programmer/virksomhedsledelse": {
   "checked": "2026-12-26",
@@ -292,10 +459,37 @@
   "ok": true
  },
  "bulletin.wustl.edu/grad/artsci/statisticsanddatascience/": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "bd5c873f47920580fd624aa2025752d87e8f80540c58552c37f8a08bf80b745c",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "Master's Degrees",
+    "bulletin.wustl.edu/grad/artsci/statisticsanddatascience/"
+   ],
+   [
+    "programme",
+    "University PhD Policies &​ Requirements",
+    "bulletin.wustl.edu/grad/phd-policies-requirements/"
+   ],
+   [
+    "programme",
+    "Cross-​School Interdisciplinary PhD Programs",
+    "bulletin.wustl.edu/grad/cross-school-phd-programs/"
+   ],
+   [
+    "programme",
+    "Statistics and Data Science, MA, Statistics for Political Science PhD Students Concentration",
+    "bulletin.wustl.edu/grad/artsci/degrees/stats-data-science-polsci-conc-ma/"
+   ],
+   [
+    "programme",
+    "Statistics, PhD",
+    "bulletin.wustl.edu/grad/artsci/degrees/statistics-phd/"
+   ]
+  ]
  },
  "bulletin.wustl.edu/grad/phd-mentored-experiences/": {
   "checked": "2026-12-26",
@@ -438,10 +632,97 @@
   "ok": false
  },
  "catalog.mit.edu/degree-charts/phd-mathematics/": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "ab5af4edabef3bd1346bb0105290462091429d2dc6263fc6371aae6462dee8fe",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "programme",
+    "Aeronautics and Astronautics Fields (PhD)",
+    "catalog.mit.edu/degree-charts/phd-aeronautics-astronautics/"
+   ],
+   [
+    "programme",
+    "Biological Engineering (PhD)",
+    "catalog.mit.edu/degree-charts/phd-biological-engineering/"
+   ],
+   [
+    "programme",
+    "Materials Science and Engineering (PhD)",
+    "catalog.mit.edu/degree-charts/phd-materials-science-engineering/"
+   ],
+   [
+    "programme",
+    "Economics (PhD)",
+    "catalog.mit.edu/degree-charts/phd-economics/"
+   ],
+   [
+    "programme",
+    "Civil and Environmental Engineering (PhD)",
+    "catalog.mit.edu/degree-charts/phd-civil-environmental-engineering/"
+   ],
+   [
+    "programme",
+    "Nuclear Science and Engineering (PhD)",
+    "catalog.mit.edu/degree-charts/phd-nuclear-science-engineering/"
+   ],
+   [
+    "programme",
+    "Social and Engineering Systems (PhD)",
+    "catalog.mit.edu/degree-charts/phd-social-engineering-systems/"
+   ],
+   [
+    "programme",
+    "Brain and Cognitive Sciences (PhD)",
+    "catalog.mit.edu/degree-charts/phd-brain-cognitive-sciences/"
+   ],
+   [
+    "programme",
+    "Chemistry (PhD)",
+    "catalog.mit.edu/degree-charts/phd-chemistry/"
+   ],
+   [
+    "programme",
+    "Earth, Atmospheric and Planetary Sciences Fields (PhD)",
+    "catalog.mit.edu/degree-charts/phd-earth-atmospheric-planetary-sciences/"
+   ],
+   [
+    "programme",
+    "Biological Oceanography (PhD)",
+    "catalog.mit.edu/degree-charts/phd-biological-oceanography/"
+   ],
+   [
+    "programme",
+    "Computational and Systems Biology (PhD)",
+    "catalog.mit.edu/degree-charts/phd-computational-systems-biology/"
+   ],
+   [
+    "programme",
+    "Computational Science and Engineering (PhD)",
+    "catalog.mit.edu/degree-charts/phd-computational-science-engineering/"
+   ],
+   [
+    "programme",
+    "Microbiology (PhD)",
+    "catalog.mit.edu/degree-charts/phd-microbiology/"
+   ],
+   [
+    "programme",
+    "Physical Oceanography (PhD)",
+    "catalog.mit.edu/degree-charts/phd-physical-oceanography/"
+   ],
+   [
+    "programme",
+    "Statistics (PhD)",
+    "catalog.mit.edu/degree-charts/interdisciplinary-doctoral-statistics/"
+   ],
+   [
+    "programme",
+    "Transportation (PhD)",
+    "catalog.mit.edu/degree-charts/phd-transportation/"
+   ]
+  ]
  },
  "catalog.mit.edu/schools/engineering/data-systems-society/index.html": {
   "checked": "2026-12-26",
@@ -561,10 +842,27 @@
   "ok": true
  },
  "catalog.utexas.edu/graduate/programs/neuroscience-phd/": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "5237011ff921be40c58b8848d79fb51e059d0b723e658a6d5535226b299f41b7",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "The Master’s Degree",
+    "catalog.utexas.edu/graduate/programs/neuroscience-phd/"
+   ],
+   [
+    "programme",
+    "The Doctor of Philosophy",
+    "catalog.utexas.edu/graduate/degree-requirements/doctor-of-philosophy/"
+   ],
+   [
+    "programme",
+    "Combined JD/​PhD Programs",
+    "catalog.utexas.edu/law/degrees/combined-jdphd-programs/"
+   ]
+  ]
  },
  "catalogs.northwestern.edu/tgs/programs-az/": {
   "checked": "2026-12-26",
@@ -591,10 +889,32 @@
   "ok": true
  },
  "cbe.anu.edu.au/study/phd-and-mphil-degrees/phd-statistics": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "47eb0bb04ba13eae8d4554b2761c4492c48d1af8b68ded7b290c96176edd347c",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "proposal",
+    "a research proposal – see details below, as well as these guidelines on how to prepare a persuasive research proposal",
+    "cbe.anu.edu.au/study/phd-and-mphil-degrees/phd-statistics"
+   ],
+   [
+    "proposal",
+    "Research proposal",
+    "cbe.anu.edu.au/study/phd-and-mphil-degrees/phd-statistics"
+   ],
+   [
+    "programme",
+    "PhD and MPhil degrees",
+    "cbe.anu.edu.au/study/phd-and-mphil-degrees"
+   ],
+   [
+    "programme",
+    "PhD and MPhil Degrees",
+    "cbe.anu.edu.au/study/phd-and-mphil-degrees"
+   ]
+  ]
  },
  "ccj.asu.edu/degree-programs": {
   "checked": "2026-12-26",
@@ -660,10 +980,11 @@
   "ok": true
  },
  "communication-arts.uq.edu.au/doctor-philosophy-creative-writing": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "dfa9dfa5cad2d8f96bee96c28ba04843b2e5d795150edc07588a8e074d91a59b",
-  "ok": true
+  "ok": true,
+  "review": []
  },
  "communication.yonsei.ac.kr/communication/admissions.do": {
   "attempt": "2026-12-26",
@@ -701,10 +1022,17 @@
   "ok": true
  },
  "cs.sjtu.edu.cn/cse/en/Study.aspx": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "64cf0bd22bd300446558203edd1b054988cdcbb5cd4012e439d9824c53138236",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "programme",
+    "PhD Program",
+    "cs.sjtu.edu.cn/cse/en/PhD.aspx"
+   ]
+  ]
  },
  "cs.ui.ac.id/en/doktor-ilmu-komputer/": {
   "checked": "2026-12-26",
@@ -729,10 +1057,47 @@
   "ok": true
  },
  "degrees.asu.edu/masters-phd/major/ASU00/ESCENCPHD/computer-engineering-computer-systems-phd": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "cf8503dba00da29c7d15830663f0e07ade7178a1388d49dad8b6701ceb0033be",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "Students may apply up to 30 credit hours from a previously awarded master's degree toward their doctoral interactive plan of study with approval of the program and supervisory committee and the dean of the Graduate College.",
+    "degrees.asu.edu/masters-phd/major/ASU00/ESCENCPHD/computer-engineering-computer-systems-phd"
+   ],
+   [
+    "grades",
+    "Applicants must have a minimum cumulative GPA of 3.00 (scale is 4.00 = \"A\") in the last 60 hours of their first bachelor's degree program or a minimum cumulative GPA of 3.00 (scale is 4.00 = \"A\") in an applicable master's degree program.",
+    "degrees.asu.edu/masters-phd/major/ASU00/ESCENCPHD/computer-engineering-computer-systems-phd"
+   ],
+   [
+    "degree",
+    "a bachelor's plus a master's degree in as few as five years (for",
+    "degrees.asu.edu/masters-phd/major/ASU00/ESCENCPHD/computer-engineering-computer-systems-phd"
+   ],
+   [
+    "degree",
+    "bachelor's degree program. Interested students can learn about",
+    "degrees.asu.edu/masters-phd/major/ASU00/ESCENCPHD/computer-engineering-computer-systems-phd"
+   ],
+   [
+    "funding",
+    "reduced nonresident tuition rate of 150 percent of Arizona resident tuition",
+    "degrees.asu.edu/masters-phd/major/ASU00/ESCENCPHD/computer-engineering-computer-systems-phd"
+   ],
+   [
+    "degree",
+    "Accelerated bachelor's plus master's degree programs are designed for",
+    "degrees.asu.edu/masters-phd/major/ASU00/ESCENCPHD/computer-engineering-computer-systems-phd"
+   ],
+   [
+    "degree",
+    "their master's degree. These programs feature the same high-quality curriculum",
+    "degrees.asu.edu/masters-phd/major/ASU00/ESCENCPHD/computer-engineering-computer-systems-phd"
+   ]
+  ]
  },
  "degrees.asu.edu/masters-phd/major/ASU00/LABIOCHPHD/biochemistry-phd/": {
   "checked": "2026-12-26",
@@ -741,10 +1106,47 @@
   "ok": true
  },
  "degrees.asu.edu/masters-phd/major/ASU00/LAENLITPHD/english-literature-phd%3Bjsessionid%3D505A0E8F418374C9EDD113726EDC9DBB": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "440e0f41873c4aaeafa060508af4b17a008fd653cbfaaa295616dcb8d84995f7",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "Applicants are eligible to apply to the program if they have earned a bachelor's or master's degree from a regionally accredited institution.",
+    "degrees.asu.edu/masters-phd/major/ASU00/LAENLITPHD/english-literature-phd%3Bjsessionid%3D505A0E8F418374C9EDD113726EDC9DBB"
+   ],
+   [
+    "grades",
+    "Applicants must have a minimum cumulative GPA of 3.00 (scale is 4.00 = \"A\") in the last 60 hours of their first bachelor's degree program, or a minimum cumulative GPA of 3.50 (scale is 4.00 = \"A\") in an applicable master's degree program.",
+    "degrees.asu.edu/masters-phd/major/ASU00/LAENLITPHD/english-literature-phd%3Bjsessionid%3D505A0E8F418374C9EDD113726EDC9DBB"
+   ],
+   [
+    "degree",
+    "a bachelor's plus a master's degree in as few as five years (for",
+    "degrees.asu.edu/masters-phd/major/ASU00/LAENLITPHD/english-literature-phd%3Bjsessionid%3D505A0E8F418374C9EDD113726EDC9DBB"
+   ],
+   [
+    "degree",
+    "bachelor's degree program. Interested students can learn about",
+    "degrees.asu.edu/masters-phd/major/ASU00/LAENLITPHD/english-literature-phd%3Bjsessionid%3D505A0E8F418374C9EDD113726EDC9DBB"
+   ],
+   [
+    "funding",
+    "reduced nonresident tuition rate of 150 percent of Arizona resident tuition",
+    "degrees.asu.edu/masters-phd/major/ASU00/LAENLITPHD/english-literature-phd%3Bjsessionid%3D505A0E8F418374C9EDD113726EDC9DBB"
+   ],
+   [
+    "degree",
+    "Accelerated bachelor's plus master's degree programs are designed for",
+    "degrees.asu.edu/masters-phd/major/ASU00/LAENLITPHD/english-literature-phd%3Bjsessionid%3D505A0E8F418374C9EDD113726EDC9DBB"
+   ],
+   [
+    "degree",
+    "their master's degree. These programs feature the same high-quality curriculum",
+    "degrees.asu.edu/masters-phd/major/ASU00/LAENLITPHD/english-literature-phd%3Bjsessionid%3D505A0E8F418374C9EDD113726EDC9DBB"
+   ]
+  ]
  },
  "degrees.asu.edu/masters-phd/major/ASU00/LAENRHTPHD/english-writing-rhetorics-and-literacies-phd%3Bjsessionid%3D6EBE4F028B32407C528A1E88D7A0278A": {
   "checked": "2026-12-26",
@@ -777,10 +1179,11 @@
   "ok": true
  },
  "dlcl.stanford.edu/graduates/graduate-programs": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "c1b94b9384c8a03145f72769743b8ce47bc89958d2e48c0bd12dca8478717303",
-  "ok": true
+  "ok": true,
+  "review": []
  },
  "dornsife.usc.edu/physics/graduate/": {
   "checked": "2026-12-26",
@@ -812,10 +1215,32 @@
   "ok": true
  },
  "eahr.tamu.edu/academics/higher-education/": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "0e1023e2d599c6f5acb081d0db4be193e255bf34b0646ae35066169c845f447c",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "deadline",
+    "Admissions Deadline: December 1",
+    "eahr.tamu.edu/academics/higher-education/"
+   ],
+   [
+    "degree",
+    "Do I need a master's degree?",
+    "eahr.tamu.edu/academics/higher-education/"
+   ],
+   [
+    "programme",
+    "Ph.D. in Educational Administration EMPHASIS IN THE FOLLOWING AREAS:",
+    "eahr.tamu.edu/academics/"
+   ],
+   [
+    "programme",
+    "Ph.D. in Educational Human Resource Development EMPHASIS IN THE FOLLOWING AREAS:",
+    "eahr.tamu.edu/academics/"
+   ]
+  ]
  },
  "eahr.tamu.edu/academics/ph-d-in-educational-administration-emphasis-in-pk-12-educational-leadership/": {
   "checked": "2026-12-26",
@@ -929,10 +1354,27 @@
   "ok": true
  },
  "epsy.tamu.edu/academics/developmental-sciences/": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "d7d7b07e0db3063ab2a89ff11dc3e7408e7ef29985d3b5a2f12f0fee3e13c87b",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "The Developmental Sciences Specialization requires a minimum of 64 credits beyond a master’s degree to earn a Ph.D. (The minimum is 96 credits for those without a master’s degree.)",
+    "epsy.tamu.edu/academics/developmental-sciences/"
+   ],
+   [
+    "grades",
+    "Official transcripts and records from all colleges and universities attended (excluding community colleges; minimum 3.0 GPA recommended)",
+    "epsy.tamu.edu/academics/developmental-sciences/"
+   ],
+   [
+    "degree",
+    "What if the Bachelor’s degree is not from the United States?",
+    "epsy.tamu.edu/academics/developmental-sciences/"
+   ]
+  ]
  },
  "epsy.tamu.edu/academics/learning-design-technology-doctoral/": {
   "attempt": "2026-12-26",
@@ -952,10 +1394,32 @@
   "ok": true
  },
  "epsy.tamu.edu/academics/special-education-doctoral/": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "c9f4b8240ed4786eb2b02e3f263326275482ebd7032a65cf0ac79045241d849e",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "Bachelor or Master’s degree in a related area (e.g., special education, curriculum and instruction, bilingual education, psychology).",
+    "epsy.tamu.edu/academics/special-education-doctoral/"
+   ],
+   [
+    "degree",
+    "Already earned Master’s degree in related field.",
+    "epsy.tamu.edu/academics/special-education-doctoral/"
+   ],
+   [
+    "deadline",
+    "The deadline for submitting an application to the Special Education Doctoral Program is December 1 . Those accepted into the program begin the following fall semester .",
+    "epsy.tamu.edu/academics/special-education-doctoral/"
+   ],
+   [
+    "degree",
+    "What if the Bachelor’s degree is not from the United States?",
+    "epsy.tamu.edu/academics/special-education-doctoral/"
+   ]
+  ]
  },
  "essl.leeds.ac.uk/education-research-degrees/doc/doctor-philosophy-phd": {
   "checked": "2026-12-25",
@@ -964,10 +1428,11 @@
   "ok": true
  },
  "ethz.ch/en/doktorat/programme.html": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "b283193c0940b9fbaf1644cebd1f248d333ff76dc7ce03ce5f92f4792141d484",
-  "ok": true
+  "ok": true,
+  "review": []
  },
  "fass.nus.edu.sg/elts/discovergrad/": {
   "checked": "2026-12-24",
@@ -1049,7 +1514,14 @@
   "checked": "2026-12-26",
   "excerpt": null,
   "hash": "1dc18d22114adc68abbedfbb01a342c09ed69986f2d6b15b97258ae9f31c9862",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "programme",
+    "HKU Presidential PhD Scholarship",
+    "gradsch.hku.hk/prospective_students/fees_scholarships_and_financial_support/hku_presidential_phd_scholar_programme"
+   ]
+  ]
  },
  "gradschool.princeton.edu/academics/degrees-requirements/fields-study": {
   "attempt": "2026-12-26",
@@ -1176,10 +1648,47 @@
   "ok": true
  },
  "gsb.usm.my/programme/doctorate/phd/": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "cd043e10820c2a777324dadeae8bf2555b96f08808915f70b9ffcb348e457809",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "grades",
+    "A Master’s degree from universities recognised by USM’s senate or an equivalent qualification with a minimum CGPA of 3.00/4.00",
+    "gsb.usm.my/programme/doctorate/phd/"
+   ],
+   [
+    "degree",
+    "A Master’s degree by research from universities recognised by USM’s senate or an equivalent qualification",
+    "gsb.usm.my/programme/doctorate/phd/"
+   ],
+   [
+    "proposal",
+    "Two-Page Research Proposal",
+    "gsb.usm.my/programme/doctorate/phd/"
+   ],
+   [
+    "language",
+    "TOEFL (Internet-based) Minimum score 60",
+    "gsb.usm.my/programme/doctorate/phd/"
+   ],
+   [
+    "language",
+    "TOEFL Essentials (Online) Minimum Band 8.5",
+    "gsb.usm.my/programme/doctorate/phd/"
+   ],
+   [
+    "language",
+    "IELTS Minimum Band 6",
+    "gsb.usm.my/programme/doctorate/phd/"
+   ],
+   [
+    "programme",
+    "Innovation and Operations Management Ts. Dr. Ali Vafaei Zadeh PhD Programme Manager View Profile",
+    "gsb.usm.my/personnel/ts-dr-ali-vafaei-zadeh/"
+   ]
+  ]
  },
  "gsis.hanyang.ac.kr/ko/web/gsis/doctoral-degree1": {
   "checked": "2026-12-25",
@@ -1244,10 +1753,11 @@
   "ok": false
  },
  "hdfs.illinois.edu/academics/graduate-degree": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "3cd7e229547987983622e1a2979f89d8177eabc913ba3b7c8c3da202cd7310c5",
-  "ok": true
+  "ok": true,
+  "review": []
  },
  "healthagingandsociety.mcmaster.ca/graduate-programs/phd-in-health-society/": {
   "checked": "2026-12-26",
@@ -1290,10 +1800,32 @@
   "ok": true
  },
  "humanities.uct.ac.za/sociology/overview": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "872f7dc28848b5f8d79bd96d8415b27cddac49b3ed9b476f86832b2491241a5d",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "programme",
+    "Current PhD Research in the Department",
+    "humanities.uct.ac.za/sociology/people/current-phd-research-department"
+   ],
+   [
+    "programme",
+    "Applying for PhD study",
+    "humanities.uct.ac.za/sociology/phd/applying-phd-study"
+   ],
+   [
+    "programme",
+    "Current PhD candidates",
+    "humanities.uct.ac.za/sociology/people/current-phd-research-department"
+   ],
+   [
+    "programme",
+    "See a list of the current PhD students, and their research topics, here",
+    "humanities.uct.ac.za/phd-candidates"
+   ]
+  ]
  },
  "ibeam.brown.edu/education-and-training/bme-graduate-program/doctoral-program/phd-admissions-requirements": {
   "checked": "2026-12-26",
@@ -1354,11 +1886,12 @@
  },
  "kau.edu.sa/en/programs/phd-in-chemistry": {
   "changed": "2026-12-23",
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "a222c2a55a261fc093e642a52b1b72854206eb9117fea1c2def66c7662dbed9e",
   "ok": true,
-  "previous": null
+  "previous": null,
+  "review": []
  },
  "kau.edu.sa/en/programs/phd-in-physiology": {
   "checked": "2026-12-24",
@@ -1385,16 +1918,64 @@
   "ok": true
  },
  "keck.usc.edu/research/graduate-research-education/": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "d75d6e2b2656547b3cc849e1c9e03ab37e115756880144e887c70e57968206ac",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "programme",
+    "PhD Programs",
+    "keck.usc.edu/education/phd-programs/"
+   ],
+   [
+    "programme",
+    "Cancer Biology & Genomics PhD",
+    "keck.usc.edu/pibbs/phd-programs/development-stem-cell-and-regenerative-medicine/"
+   ],
+   [
+    "programme",
+    "Development, Stem Cells and Regenerative Medicine PhD",
+    "keck.usc.edu/pibbs/phd-programs/development-stem-cell-and-regenerative-medicine/"
+   ],
+   [
+    "programme",
+    "Infectious Diseases, Immunology and Pathogenesis PhD",
+    "keck.usc.edu/pibbs/phd-programs/infectious-diseases-immunology-pathogenesis/"
+   ],
+   [
+    "programme",
+    "Medical Biophysics PhD",
+    "keck.usc.edu/pibbs/phd-programs/medical-biophysics/"
+   ],
+   [
+    "programme",
+    "Molecular Medicine PhD",
+    "keck.usc.edu/pibbs/molecular-medicine/"
+   ],
+   [
+    "programme",
+    "Neuroscience PhD",
+    "keck.usc.edu/pibbs/phd-programs/neuromedicine/"
+   ],
+   [
+    "programme",
+    "USC-Caltech MD-PhD Program",
+    "keck.usc.edu/md-phd-program/"
+   ],
+   [
+    "programme",
+    "Integrative Anatomical Sciences PhD",
+    "keck.usc.edu/integrative-anatomical-sciences-phd-program/"
+   ]
+  ]
  },
  "knight-hennessy.stanford.edu/admission/before-you-apply": {
   "checked": "2026-12-26",
   "excerpt": null,
   "hash": "67634f4cf19e9f0a194eebf0f856beda72fb3482626be26f8f862b68e3ef9626",
-  "ok": true
+  "ok": true,
+  "review": []
  },
  "knsm.tamu.edu/programs/?filter=Doctoral": {
   "checked": "2026-12-25",
@@ -1409,10 +1990,11 @@
   "ok": true
  },
  "languages-cultures.uq.edu.au/node/1854": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "59684abd1880cd9ee31782fc958d6983d7fb79fbc3599aa752fb9955ab994f0b",
-  "ok": true
+  "ok": true,
+  "review": []
  },
  "lifesciencesphd.unige.ch/?trk=public_post_main-feed-card_reshare-text": {
   "attempt": "2026-12-26",
@@ -1540,28 +2122,53 @@
   "ok": true
  },
  "nusgs.nus.edu.sg/scholarships/commonwealth-scholarship": {
-  "attempt": "2026-12-26",
-  "checked": "2026-12-25",
-  "error": "ValueError",
+  "checked": "2026-12-26",
   "excerpt": "The above stipend rates will take effect from 1 January 2026. Subsidy for full tuition fees at the University.",
   "hash": "0be70bee51f8ca5b280be7ffd40ecc0c18628a20d5f79fb9ce55cf3704476417",
-  "ok": false
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "The above stipend rates will take effect from 1 January 2026. Subsidy for full tuition fees at the University.",
+    "nusgs.nus.edu.sg/scholarships/commonwealth-scholarship"
+   ]
+  ]
  },
  "nusgs.nus.edu.sg/scholarships/nus-research-scholarship": {
-  "attempt": "2026-12-26",
-  "checked": "2026-12-25",
-  "error": "ValueError",
+  "checked": "2026-12-26",
   "excerpt": "The above stipend rates will take effect from 1 January 2026.",
   "hash": "67f2510249822cadc57f0adb3707de45f72bc4a042e430bd8d0d7e895786deea",
-  "ok": false
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "A good GPA in a relevant bachelor’s or master’s degree.",
+    "nusgs.nus.edu.sg/scholarships/nus-research-scholarship"
+   ],
+   [
+    "funding",
+    "The above stipend rates will take effect from 1 January 2026.",
+    "nusgs.nus.edu.sg/scholarships/nus-research-scholarship"
+   ]
+  ]
  },
  "nusgs.nus.edu.sg/scholarships/presidents-graduate-fellowship/": {
-  "attempt": "2026-12-26",
-  "checked": "2026-12-25",
-  "error": "ValueError",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "86621d4d1b9bc80d6a90955c597cee71f020225d62dee500f5b517da81315ee4",
-  "ok": false
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "A good GPA in a relevant bachelor’s or master’s degree.",
+    "nusgs.nus.edu.sg/scholarships/presidents-graduate-fellowship/"
+   ],
+   [
+    "funding",
+    "*With effect from 1 August 2015, Central Provident Fund (CPF) contributions shall be provided at a rate pegged to the prevailing employer’s contribution rate set by CPF, on top of the monthly stipend received.",
+    "nusgs.nus.edu.sg/scholarships/presidents-graduate-fellowship/"
+   ]
+  ]
  },
  "oge.mit.edu/graduate-admissions/programs/doctoral-degrees/": {
   "attempt": "2026-12-26",
@@ -1621,10 +2228,22 @@
   "ok": true
  },
  "ph.ucsd.edu/phd/index.html": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "cda053dd11cde38671ad172f886e883e258669e2cf7793a188c4e452e5c0b879",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "programme",
+    "Doctor of Philosophy in Biostatistics",
+    "ph.ucsd.edu/phd/biostat/index.html"
+   ],
+   [
+    "programme",
+    "Doctor of Philosophy in Public Health",
+    "ph.ucsd.edu/phd/public-health/index.html"
+   ]
+  ]
  },
  "phd.tech.au.dk/for-applicants/apply-here/saeropslag/phd-in-physical-ai-for-adaptive-robot-manipulation": {
   "checked": "2026-12-26",
@@ -1653,7 +2272,14 @@
   "checked": "2026-12-26",
   "excerpt": null,
   "hash": "79a26fd76f746e45af85ec0b9217f6b82f57007607bc72e568f848bfabb549aa",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "RedBird PhD Award for newly admitted PhD students: HK$40,000 (~ US$5,130 ) and a waiver of tuition fee in the first year.",
+    "physics.hkust.edu.hk/programs/postgraduate-programs/pg-research-awards"
+   ]
+  ]
  },
  "pme.uchicago.edu/admissions/phd-programs-admissions": {
   "checked": "2026-12-26",
@@ -1667,10 +2293,11 @@
   "ok": false
  },
  "postech.ac.kr/eng/academics/graduate.do": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "40f241d48bc665044a7213ae494062003df5e612afb86252f3a1dee63842c85b",
-  "ok": true
+  "ok": true,
+  "review": []
  },
  "ppgsi.each.usp.br/overview/?lang=en": {
   "attempt": "2026-12-26",
@@ -1678,10 +2305,52 @@
   "ok": false
  },
  "priceschool.usc.edu/academics/dual-degree/doctor-of-philosophy-in-education-master-of-public-policy/": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "c354b852327ca5950d45fe60df631ab6aeee49ef62a9b2c053a9b3d0e59e41a5",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "On-Campus Master’s Degree Program FAQ",
+    "priceschool.usc.edu/academics/dual-degree/doctor-of-philosophy-in-education-master-of-public-policy/"
+   ],
+   [
+    "programme",
+    "Doctoral and Ph.D. Programs",
+    "priceschool.usc.edu/academics/doctoral/"
+   ],
+   [
+    "programme",
+    "Ph.D. in Public Policy and Management (PPM)",
+    "priceschool.usc.edu/academics/doctoral/ph-d-in-public-policy-and-management-ppm/"
+   ],
+   [
+    "programme",
+    "Ph.D. Admissions",
+    "priceschool.usc.edu/academics/doctoral/phd-admissions/"
+   ],
+   [
+    "programme",
+    "Ph.D. Funding",
+    "priceschool.usc.edu/academics/doctoral/phd-funding/"
+   ],
+   [
+    "programme",
+    "Ph.D. Student Job Market Candidates",
+    "priceschool.usc.edu/academics/doctoral/phd-student-job-market-candidates/"
+   ],
+   [
+    "programme",
+    "Ph.D. in Urban Planning and Development",
+    "priceschool.usc.edu/academics/doctoral/ph-d-in-urban-planning-and-development-dupd/"
+   ],
+   [
+    "programme",
+    "Ph.D. in Urban Planning and Development (UPD)",
+    "priceschool.usc.edu/academics/doctoral/ph-d-in-urban-planning-and-development-dupd/"
+   ]
+  ]
  },
  "prod.lsa.umich.edu/english/graduate/programs/phd-language-and-literature.html": {
   "checked": "2026-12-26",
@@ -1690,16 +2359,90 @@
   "ok": true
  },
  "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-huma": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "4d0749f2b7f596f7d40f9659e1a8f66b90bed903a732506ee124d0d1dc033b6d",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "Full-time: 3 years (with a relevant research master’s degree), 4 years (without a relevant research master’s degree)",
+    "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-huma"
+   ],
+   [
+    "degree",
+    "Applicants seeking admission to a master's degree program should have obtained a bachelor’s degree from a recognized institution, or an approved equivalent qualification;",
+    "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-huma"
+   ],
+   [
+    "language",
+    "TOEFL-iBT: 80 (for tests taken prior to 21 January 2026) *",
+    "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-huma"
+   ],
+   [
+    "language",
+    "TOEFL-pBT: 550",
+    "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-huma"
+   ],
+   [
+    "language",
+    "TOEFL-Revised paper-delivered test: 60 (total scores for Reading, Listening and Writing sections)",
+    "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-huma"
+   ],
+   [
+    "language",
+    "IELTS (Academic Module): Overall score: 6.5 and All sub-score: 5.5 *",
+    "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-huma"
+   ],
+   [
+    "degree",
+    "they obtained the bachelor's degree (or equivalent) from an institution where the medium of instruction was English.",
+    "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-huma"
+   ]
+  ]
  },
  "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-is": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "15ad550d7968669d1605ee0e2b48369dd55697e9084cf6a28d2cd0ac7e5b3697",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "Full-time: 3 years (with a relevant research master’s degree), 4 years (without a relevant research master’s degree)",
+    "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-is"
+   ],
+   [
+    "degree",
+    "Applicants seeking admission to a master's degree program should have obtained a bachelor’s degree from a recognized institution, or an approved equivalent qualification;",
+    "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-is"
+   ],
+   [
+    "language",
+    "TOEFL-iBT: 80 (for tests taken prior to 21 January 2026) *",
+    "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-is"
+   ],
+   [
+    "language",
+    "TOEFL-pBT: 550",
+    "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-is"
+   ],
+   [
+    "language",
+    "TOEFL-Revised paper-delivered test: 60 (total scores for Reading, Listening and Writing sections)",
+    "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-is"
+   ],
+   [
+    "language",
+    "IELTS (Academic Module): Overall score: 6.5 and All sub-score: 5.5 *",
+    "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-is"
+   ],
+   [
+    "degree",
+    "they obtained the bachelor's degree (or equivalent) from an institution where the medium of instruction was English.",
+    "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-is"
+   ]
+  ]
  },
  "prog-crs.hkust.edu.hk/pgprog/2026-27/mphil-phd-math": {
   "checked": "2026-12-26",
@@ -1720,10 +2463,17 @@
   "ok": true
  },
  "psychology.clas.asu.edu/admissions/doctoral-admissions/requirements": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "446e318a63fac1cdfce5bac6dfdcca1395bd0ecd44b0cf4a649168c2a585db0c",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "programme",
+    "PhD Applicant FAQs",
+    "psychology.clas.asu.edu/content/faqs-doctoral-admission"
+   ]
+  ]
  },
  "publichealth.nyu.edu/programs/doctorate?id=social--behavioral-sciences": {
   "checked": "2026-12-26",
@@ -1751,7 +2501,129 @@
   "checked": "2026-12-26",
   "excerpt": null,
   "hash": "79300ea1a180e9988377d0316a4fc471d91966dd7bda25486c4763aef29c2f7b",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "deadline",
+    "Biological Sciences 1 No Yes The deadline has now passed.",
+    "registryservices.ed.ac.uk/student-funding/postgraduate/international/doctoral-college"
+   ],
+   [
+    "deadline",
+    "Informatics 1 No Yes The deadline has now passed.",
+    "registryservices.ed.ac.uk/student-funding/postgraduate/international/doctoral-college"
+   ],
+   [
+    "deadline",
+    "Physics and Astronomy 1 Yes No For applicants to the PhD in Astrophysics, the deadline will be 23:59 (UK Time) 4th January 2027. The deadline for applicants to all other PhD programmes will be 23:59pm (UK Time) on 22nd January 2027.",
+    "registryservices.ed.ac.uk/student-funding/postgraduate/international/doctoral-college"
+   ],
+   [
+    "programme",
+    "School of Divinity PhD Research Scholarships",
+    "registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/humanities/divinity/school-scholarships"
+   ],
+   [
+    "programme",
+    "Edinburgh College of Art PhD Scholarships",
+    "registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/humanities/edinburgh-college-of-art/school"
+   ],
+   [
+    "programme",
+    "Justin Arbuthnott PhD Scholarship in Modern Irish History",
+    "registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/college-of-17"
+   ],
+   [
+    "programme",
+    "Edinburgh Law School and Ewen Cameron PhD Studentships",
+    "registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/humanities/law/law-cameron"
+   ],
+   [
+    "programme",
+    "Kathleen Meek PhD Scholarship",
+    "registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/college-of-13"
+   ],
+   [
+    "programme",
+    "Kathleen Meek PhD Scholarship",
+    "registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/college-of-12"
+   ],
+   [
+    "programme",
+    "School of Social and Political Science PhD Scholarship",
+    "registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/humanities/social-political-science/school-scholarships"
+   ],
+   [
+    "programme",
+    "The Chrystal Macmillan PhD Studentship",
+    "registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/humanities/social-political-science/chrystal-macmillan"
+   ],
+   [
+    "programme",
+    "Alice Brown PhD Scholarship",
+    "registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/humanities/social-political-science/alice-brown"
+   ],
+   [
+    "programme",
+    "G-Research PhD Scholarships",
+    "registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/college-of-4"
+   ],
+   [
+    "programme",
+    "College of MVM PhD Studentships",
+    "registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/medicine-vet-medicine/mvm-phd"
+   ],
+   [
+    "programme",
+    "AHRC Doctoral Landscape Collaborative PhD Studentship",
+    "registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/research-0"
+   ],
+   [
+    "programme",
+    "Business School PhD Scholarships",
+    "registryservices.ed.ac.uk/student-funding/postgraduate/international/humanities/business/phdscholarships"
+   ],
+   [
+    "programme",
+    "School of Divinity PhD Research Scholarships",
+    "registryservices.ed.ac.uk/student-funding/postgraduate/international/humanities/divinity/school-scholarships"
+   ],
+   [
+    "programme",
+    "Edinburgh College of Art PhD Scholarship",
+    "registryservices.ed.ac.uk/student-funding/postgraduate/international/humanities/edinburgh-college-of-art/school-scholarships"
+   ],
+   [
+    "programme",
+    "Justin Arbuthnott PhD Scholarship in Modern Irish History",
+    "registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-22"
+   ],
+   [
+    "programme",
+    "PhD Korean Studies Prize",
+    "registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-33"
+   ],
+   [
+    "programme",
+    "Alice Brown PhD Scholarship",
+    "registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-35"
+   ],
+   [
+    "programme",
+    "School of Social and Political Science PhD Scholarship",
+    "registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-34"
+   ],
+   [
+    "programme",
+    "The Chrystal Macmillan PhD Studentship",
+    "registryservices.ed.ac.uk/student-funding/postgraduate/international/humanities/social-political-science/chrystal-macmillan"
+   ],
+   [
+    "programme",
+    "College of MVM PhD Studentship",
+    "registryservices.ed.ac.uk/student-funding/postgraduate/international/medicine-vet-medicine/mvm-phd"
+   ]
+  ]
  },
  "registryservices.ed.ac.uk/tuition-fees/find/postgraduate-research/2027-2028/research-degrees?keyword=PRPHDMATST5P": {
   "checked": "2026-12-26",
@@ -1765,10 +2637,27 @@
   "ok": false
  },
  "risk.fbv.kit.edu/2753.php": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "a3ea02cb365a9bc4ca197e38d957ff2e7031d58d316230c2d210638868edc86a",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "Your bachelor’s degree transcript, including grades",
+    "risk.fbv.kit.edu/2753.php"
+   ],
+   [
+    "degree",
+    "Your master’s degree transcript, including grades",
+    "risk.fbv.kit.edu/2753.php"
+   ],
+   [
+    "proposal",
+    "You do not need to submit a research proposal. Research topics are developed jointly with the participating PIs.",
+    "risk.fbv.kit.edu/2753.php"
+   ]
+  ]
  },
  "rollins.catalog.emory.edu/departmentsprograms/programs/phdprograms": {
   "checked": "2026-12-26",
@@ -1812,7 +2701,19 @@
   "checked": "2026-12-26",
   "excerpt": "Living stipend of $40,600 per annum tax free (2027 rate), indexed annually, Single Overseas Student Health Cover (OSHC)",
   "hash": "f7dbcf6047649d3edece7e8480d636195526736d242d959887ef66e0b18217ca",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Living stipend of $40,600 per annum tax free (2027 rate), indexed annually, Single Overseas Student Health Cover (OSHC)",
+    "scholarships.uq.edu.au/scholarship/graduate-school-scholarships-uqgss-%E2%80%93-includes-rtp"
+   ],
+   [
+    "programme",
+    "PhD and MPhil students",
+    "scholarships.uq.edu.au/phd-mphil-students"
+   ]
+  ]
  },
  "science.uct.ac.za/scientific-computing/degrees-and-programmes": {
   "checked": "2026-12-25",
@@ -1951,10 +2852,17 @@
   "ok": true
  },
  "spp.iitd.ac.in/academic": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "7486d88bf83c62acee7348764ebd4291907d709cb49fed386f31b7b342409328",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "programme",
+    "Ph.D. Students",
+    "spp.iitd.ac.in/students"
+   ]
+  ]
  },
  "steinhardt.nyu.edu/degree/phd-communicative-sciences-and-disorders/how-apply": {
   "checked": "2026-12-26",
@@ -1975,10 +2883,27 @@
   "ok": true
  },
  "steinhardt.nyu.edu/degree/phd-teaching-and-learning/how-apply": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "bb0c72c05cb8d75ab0977ace7ceff977fed89d90b65039a32c281e6fa349280f",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "deadline",
+    "After you fill in and upload the required information, you can submit your completed application. Your application must be completed, dated, electronically signed, and submitted by 11:59 p.m. EST of the stated deadline.",
+    "steinhardt.nyu.edu/degree/phd-teaching-and-learning/how-apply"
+   ],
+   [
+    "programme",
+    "PhD, Teaching and Learning",
+    "steinhardt.nyu.edu/degree/phd-teaching-and-learning"
+   ],
+   [
+    "programme",
+    "PhD funding packages",
+    "steinhardt.nyu.edu/admissions/paying-your-education/doctoral/funding-packages-full-time-phd-students"
+   ]
+  ]
  },
  "stt.natsci.msu.edu/graduate-programs/prospective-students/phd-in-statistics.aspx": {
   "attempt": "2026-12-26",
@@ -1989,13 +2914,187 @@
   "checked": "2026-12-26",
   "excerpt": "Domestic application deadline: 26 October 2026",
   "hash": "91d4694bb6dbe5a53dcd52996ecba9eab4ed0d26dfaedc65df160c2517038f30",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "deadline",
+    "International application deadline: 31 August",
+    "study.anu.edu.au/scholarships/find-scholarship/anu-university-research-scholarships"
+   ],
+   [
+    "deadline",
+    "Domestic application deadline: 26 October 2026",
+    "study.anu.edu.au/scholarships/find-scholarship/anu-university-research-scholarships"
+   ],
+   [
+    "funding",
+    "$ 40,475 per annum (Full-time base stipend rate 2027)",
+    "study.anu.edu.au/scholarships/find-scholarship/anu-university-research-scholarships"
+   ],
+   [
+    "deadline",
+    "Referee Reports & Submitting your application at least 2 weeks prior to the Scholarship Deadline",
+    "study.anu.edu.au/scholarships/find-scholarship/anu-university-research-scholarships"
+   ]
+  ]
  },
  "study.ed.ac.uk/programmes/postgraduate-research-a-z": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "e762d6064a29f4382589d228b395c9bcdcaf30720e019dea6305929188ae96e0",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "programme",
+    "Accounting PhD with Integrated Study",
+    "study.ed.ac.uk/programmes/postgraduate-research/1102-accounting"
+   ],
+   [
+    "programme",
+    "African Studies PhD",
+    "study.ed.ac.uk/programmes/postgraduate-research/319-african-studies"
+   ],
+   [
+    "programme",
+    "Agriculture and Food Security PhD, MScR",
+    "study.ed.ac.uk/programmes/postgraduate-research/957-agriculture-and-food-security"
+   ],
+   [
+    "programme",
+    "Algebra, Geometry and Topology PhD",
+    "study.ed.ac.uk/programmes/postgraduate-research/1132-algebra-geometry-and-topology"
+   ],
+   [
+    "programme",
+    "Analysis PhD",
+    "study.ed.ac.uk/programmes/postgraduate-research/510-analysis"
+   ],
+   [
+    "programme",
+    "Anatomical Sciences (Biomedical Sciences) PhD",
+    "study.ed.ac.uk/programmes/postgraduate-research/990-anatomical-sciences-biomedical-sciences"
+   ],
+   [
+    "programme",
+    "Applied and Computational Mathematics PhD",
+    "study.ed.ac.uk/programmes/postgraduate-research/511-applied-and-computational-mathematics-0"
+   ],
+   [
+    "programme",
+    "Archaeology PhD",
+    "study.ed.ac.uk/programmes/postgraduate-research/53-archaeology"
+   ],
+   [
+    "programme",
+    "Architectural History PhD, MPhil",
+    "study.ed.ac.uk/programmes/postgraduate-research/978-architectural-history"
+   ],
+   [
+    "programme",
+    "Architecture by Design PhD",
+    "study.ed.ac.uk/programmes/postgraduate-research/868-architecture-by-design"
+   ],
+   [
+    "programme",
+    "Architecture PhD, MPhil",
+    "study.ed.ac.uk/programmes/postgraduate-research/54-architecture"
+   ],
+   [
+    "programme",
+    "Art PhD, MPhil",
+    "study.ed.ac.uk/programmes/postgraduate-research/751-art"
+   ],
+   [
+    "programme",
+    "Astrophysics PhD",
+    "study.ed.ac.uk/programmes/postgraduate-research/189-astrophysics"
+   ],
+   [
+    "programme",
+    "Atmospheric and Environmental Sciences PhD",
+    "study.ed.ac.uk/programmes/postgraduate-research/95-atmospheric-and-environmental-sciences"
+   ],
+   [
+    "programme",
+    "Biological Sciences (with Internship) PhD",
+    "study.ed.ac.uk/programmes/postgraduate-research/1078-biological-sciences-with-internship"
+   ],
+   [
+    "programme",
+    "Biological Sciences PhD, MScR, MPhil",
+    "study.ed.ac.uk/programmes/postgraduate-research/1079-biological-sciences"
+   ],
+   [
+    "programme",
+    "Biomedical Sciences (Based in China) PhD",
+    "study.ed.ac.uk/programmes/postgraduate-research/1038-biomedical-sciences-based-in-china"
+   ],
+   [
+    "programme",
+    "Business Economics PhD",
+    "study.ed.ac.uk/programmes/postgraduate-research/1083-business-economics"
+   ],
+   [
+    "programme",
+    "Cancer (Edinburgh Cancer Research Centre) PhD, MScR",
+    "study.ed.ac.uk/programmes/postgraduate-research/237-cancer-edinburgh-cancer-research-centre"
+   ],
+   [
+    "programme",
+    "Cancer (Intercalated) PhD",
+    "study.ed.ac.uk/programmes/postgraduate-research/1125-cancer-intercalated"
+   ],
+   [
+    "programme",
+    "Cardiovascular Science PhD, MScR",
+    "study.ed.ac.uk/programmes/postgraduate-research/208-cardiovascular-science"
+   ],
+   [
+    "programme",
+    "Celtic Studies and Scottish Studies PhD",
+    "study.ed.ac.uk/programmes/postgraduate-research/1070-celtic-studies-and-scottish-studies"
+   ],
+   [
+    "programme",
+    "Centre for Doctoral Training - Sensing, Processing, and AI for Defence and Security PhD with Integrated Study, EngD",
+    "study.ed.ac.uk/programmes/postgraduate-research/1120-centre-for-doctoral-training-sensing-processing-and-ai-for"
+   ],
+   [
+    "programme",
+    "Centre for Doctoral Training in Algebra, Geometry and Quantum Fields PhD with Integrated Study",
+    "study.ed.ac.uk/programmes/postgraduate-research/1116-centre-for-doctoral-training-in-algebra-geometry-and-quantum"
+   ],
+   [
+    "programme",
+    "Centre for Doctoral Training in Artificial Intelligence for Biomedical Innovation PhD with Integrated Study",
+    "study.ed.ac.uk/programmes/postgraduate-research/1117-centre-for-doctoral-training-in-artificial-intelligence-for"
+   ],
+   [
+    "programme",
+    "Centre for Doctoral Training in Designing Responsible Natural Language Processing PhD with Integrated Study",
+    "study.ed.ac.uk/programmes/postgraduate-research/1115-centre-for-doctoral-training-in-designing-responsible-natural"
+   ],
+   [
+    "programme",
+    "Centre for Doctoral Training in Machine Learning Systems PhD with Integrated Study",
+    "study.ed.ac.uk/programmes/postgraduate-research/1118-centre-for-doctoral-training-in-machine-learning-systems"
+   ],
+   [
+    "programme",
+    "Centre for Doctoral Training in Quantum Informatics PhD with Integrated Study",
+    "study.ed.ac.uk/programmes/postgraduate-research/1130-centre-for-doctoral-training-in-quantum-informatics"
+   ],
+   [
+    "programme",
+    "Chemistry PhD, MScR",
+    "study.ed.ac.uk/programmes/postgraduate-research/16-chemistry"
+   ],
+   [
+    "programme",
+    "Chinese PhD",
+    "study.ed.ac.uk/programmes/postgraduate-research/1013-chinese"
+   ]
+  ]
  },
  "study.ed.ac.uk/programmes/postgraduate-research/1020-islamic-and-middle-eastern-studies-imes": {
   "checked": "2026-12-26",
@@ -2052,11 +3151,12 @@
  },
  "trinity.duke.edu/departments": {
   "changed": "2026-12-23",
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "fa7c189d3a580702f5b915e4a54269fcbe2b4a1c80e3bff912c066a35acab247",
   "ok": true,
-  "previous": null
+  "previous": null,
+  "review": []
  },
  "uchile.cl/english-version/education/doctoral-programs": {
   "attempt": "2026-12-26",
@@ -2080,10 +3180,162 @@
   "ok": true
  },
  "uwaterloo.ca/future-graduate-students/programs": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "23feef4b7b3f7ff056fe2b7e36ead33959f3758bc3953111400d6278160a8349",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "programme",
+    "PhD housing guarantee",
+    "uwaterloo.ca/future-graduate-students/funding/living-costs-and-housing/phd-housing-guarantee"
+   ],
+   [
+    "programme",
+    "Accounting - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/accounting-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Actuarial Science and Quantitative Finance - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/mathematics/actuarial-science-and-quantitative-finance-doctor-philosophy"
+   ],
+   [
+    "programme",
+    "Applied Mathematics - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/math/applied-mathematics-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Applied Mathematics (Aeronautics) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/math/applied-mathematics-aeronautics-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Applied Mathematics (Quantum Information) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/math/applied-mathematics-quantum-information-doctor-philosophy"
+   ],
+   [
+    "programme",
+    "Applied Mathematics (Water) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/math/applied-mathematics-water-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Biology - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/science/biology-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Biology (Water) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/science/biology-water-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Biomedical Engineering - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/biomedical-engineering-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Chemical Engineering - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/chemical-engineering-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Chemical Engineering (Nanotechnology) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/chemical-engineering-nanotechnology-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Chemical Engineering (Water) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/chemical-engineering-water-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Chemistry - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/science/chemistry-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Chemistry (Co-op) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/science/chemistry-co-op-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Chemistry (Nanotechnology) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/science/chemistry-nanotechnology-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Chemistry (Quantum Information) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/science/chemistry-quantum-information-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Civil Engineering - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/civil-engineering-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Civil Engineering (Water) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/civil-engineering-water-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Combinatorics and Optimization - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/math/combinatorics-and-optimization-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Combinatorics and Optimization (Quantum Information) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/math/combinatorics-and-optimization-quantum-information-doctor"
+   ],
+   [
+    "programme",
+    "Computer Science - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/math/computer-science-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Computer Science (Quantum Information) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/math/computer-science-quantum-information-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Earth Sciences - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/science/earth-sciences-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Earth Sciences (Water) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/science/earth-sciences-water-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Economics (Applied Economics) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/economics-applied-economics-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Economics (Applied Economics - Water) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/arts/economics-applied-economics-water-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Electrical and Computer Engineering - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/electrical-and-computer-engineering-doctor-philosophy-phd"
+   ],
+   [
+    "programme",
+    "Electrical and Computer Engineering (Aeronautics) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/electrical-and-computer-engineering-aeronautics-doctor"
+   ],
+   [
+    "programme",
+    "​Electrical and Computer Engineering (Nanotechnology) - Doctor of Philosophy (PhD)",
+    "uwaterloo.ca/future-graduate-students/programs/by-faculty/engineering/electrical-and-computer-engineering-nanotechnology-doctor"
+   ]
+  ]
  },
  "uwaterloo.ca/future-graduate-students/programs/programs-type": {
   "checked": "2026-12-26",
@@ -2178,10 +3430,87 @@
   "ok": true
  },
  "www.arch.columbia.edu/programs/11-ph-d-in-urban-planning": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": "The application deadline for 2027 admissions is December 10, 2026.",
   "hash": "94f478878becbeab3a97f81c2f33ce8ba4960528c41ba82edc75df017f643df4",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "deadline",
+    "The application deadline for 2027 admissions is December 10, 2026.",
+    "www.arch.columbia.edu/programs/11-ph-d-in-urban-planning"
+   ],
+   [
+    "programme",
+    "Ph.D. Historic Preservation",
+    "www.arch.columbia.edu/programs/14-ph-d-in-historic-preservation"
+   ],
+   [
+    "programme",
+    "Mar 30, 6:30pm PhD in Urban Planning Lecture: Faranak Miraftab Wood Auditorium",
+    "www.arch.columbia.edu/events/4125-ph-d-in-urban-planning-lecture-faranak-miraftab"
+   ],
+   [
+    "programme",
+    "Nov 13, 2025, 2pm Fall 2025 Online Info Session: PhD in Urban Planning Virtual",
+    "www.arch.columbia.edu/events/3959-fall-2025-online-info-session-ph-d-in-urban-planning"
+   ],
+   [
+    "programme",
+    "Apr 1, 2025, 6:30pm PhD in Urban Planning Lecture: Libby Porter Avery 114",
+    "www.arch.columbia.edu/events/3737-ph-d-in-urban-planning-lecture-libby-porter"
+   ],
+   [
+    "programme",
+    "Apr 24, 2024, 6:30pm Urban Planning Ph.D. Reception Boqueria 260 W 40th St, New York, NY 10018",
+    "www.arch.columbia.edu/events/3405-urban-planning-ph-d-reception"
+   ],
+   [
+    "programme",
+    "Apr 1, 2024, 6:30pm PhD in Urban Planning Lecture: Joe Schaffers Wood Auditorium",
+    "www.arch.columbia.edu/events/3377-ph-d-in-urban-planning-lecture-joe-schaffers"
+   ],
+   [
+    "programme",
+    "Dec 14, 2023, 11:59pm PhD in Urban Planning Application Deadline",
+    "www.arch.columbia.edu/events/3304-ph-d-in-urban-planning-application-deadline"
+   ],
+   [
+    "programme",
+    "Nov 30, 2023, 1:15pm Urban Planning PhD and Faculty Research Workshop II 200 Buell North",
+    "www.arch.columbia.edu/events/3192-urban-planning-ph-d-and-faculty-research-workshop-ii"
+   ],
+   [
+    "programme",
+    "Nov 16, 2023, 2pm 2023 Open House: PhD in Urban Planning Info Session Virtual",
+    "www.arch.columbia.edu/events/3267-2023-open-house-ph-d-in-urban-planning-info-session"
+   ],
+   [
+    "programme",
+    "Oct 5, 2023, 1:15pm Urban Planning PhD and Faculty Research Workshop I 200 Buell North",
+    "www.arch.columbia.edu/events/3191-urban-planning-ph-d-and-faculty-research-workshop-i"
+   ],
+   [
+    "programme",
+    "Mar 9, 2021, 1:15pm Nisha D. Botchwey, PhD, MCRP, MPH Virtual",
+    "www.arch.columbia.edu/events/2164-nisha-d-botchwey-ph-d-mcrp-mph"
+   ],
+   [
+    "programme",
+    "Feb 16, 2021, 1:15pm Prentiss A. Dantzler, Ph.D. Virtual",
+    "www.arch.columbia.edu/events/2163-prentiss-a-dantzler-ph-d"
+   ],
+   [
+    "programme",
+    "Jan 4, 2021, 12am Application Deadline for Ph.D. in Architecture and Ph.D. in Urban Planning",
+    "www.arch.columbia.edu/events/1621-application-deadline-for-ph-d-in-architecture-and-ph-d-in-urban-planning"
+   ],
+   [
+    "programme",
+    "Jul 6, 2020, 1pm Ph.D In Urban Planning & Urban Community and Health Equity Lab Virtual Lecture",
+    "www.arch.columbia.edu/events/1896-ph-d-in-urban-planning-urban-community-and-health-equity-lab"
+   ]
+  ]
  },
  "www.arch.columbia.edu/programs/5-ph-d-in-architecture": {
   "checked": "2026-12-26",
@@ -2210,7 +3539,19 @@
   "checked": "2026-12-26",
   "excerpt": null,
   "hash": "8ccdf8315341b04b939d5f0ab81bf0e031eee1125e1efa30f05d19e9d3e953cb",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "An Award to assist citizens of Malaysia studying postgraduate Engineering with a $3,000 contribution towards compulsory tuition fees.",
+    "www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/scholarships-for-international-students/doctoral-scholarships-for-international-students.html"
+   ],
+   [
+    "programme",
+    "Alan Maxwell Science PhD Scholarship",
+    "www.auckland.ac.nz/en/study/scholarships-and-awards/find-a-scholarship/allan-maxwell-science-phd-scholarship-1168-sci.html"
+   ]
+  ]
  },
  "www.auckland.ac.nz/en/study/study-options/find-a-study-option/computer-science/doctoral.html": {
   "checked": "2026-12-26",
@@ -2224,10 +3565,17 @@
   "ok": false
  },
  "www.bath.ac.uk/campaigns/opportunities-to-work-with-the-history-conservation-management-cluster/": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "50d5982e346161908de5bfd26e48ddd4bd86e0b0ae5e1a4128e2a06beaecaa45",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "programme",
+    "PhD in Architecture",
+    "www.bath.ac.uk/courses/postgraduate-research/phd-architecture-full-time/"
+   ]
+  ]
  },
  "www.bath.ac.uk/corporate-information/faculty-of-science-postgraduate-research-degrees/": {
   "checked": "2026-12-25",
@@ -2248,10 +3596,32 @@
   "ok": true
  },
  "www.bath.ac.uk/courses/postgraduate-research/phd-integrated-phd-in-statistical-applied-mathematics-full-time/": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "76c0b93c8b184dbf3ac9cb8228613cc54ce10a4f9dbe1853411a99d1fd70e071",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "A master’s degree with a minimum of a merit classification (or equivalent)",
+    "www.bath.ac.uk/courses/postgraduate-research/phd-integrated-phd-in-statistical-applied-mathematics-full-time/"
+   ],
+   [
+    "language",
+    "Academic IELTS: 6.5 overall with no less than 6.0 in any component",
+    "www.bath.ac.uk/courses/postgraduate-research/phd-integrated-phd-in-statistical-applied-mathematics-full-time/"
+   ],
+   [
+    "language",
+    "TOEFL iBT or TOEFL iBT Home Edition (taken before 21 January 2026): 90 overall with no less than 21 in any element",
+    "www.bath.ac.uk/courses/postgraduate-research/phd-integrated-phd-in-statistical-applied-mathematics-full-time/"
+   ],
+   [
+    "language",
+    "TOEFL iBT or TOEFL iBT Home Edition (taken after 20 January 2026): 4.5 overall with no less than 4.0 in any component",
+    "www.bath.ac.uk/courses/postgraduate-research/phd-integrated-phd-in-statistical-applied-mathematics-full-time/"
+   ]
+  ]
  },
  "www.bath.ac.uk/courses/postgraduate-research/phd-management-integrated-full-time/": {
   "checked": "2026-12-26",
@@ -2278,10 +3648,37 @@
   "ok": true
  },
  "www.bath.ac.uk/courses/postgraduate-research/phd-pharmacy-and-pharmacology-full-time/": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "bdb92c8b1fd7c99a90620774602750ef82076fd7b4d6bbcb247b272d1c81e4dd",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "A master’s degree with a minimum of a merit classification (or equivalent)",
+    "www.bath.ac.uk/courses/postgraduate-research/phd-pharmacy-and-pharmacology-full-time/"
+   ],
+   [
+    "language",
+    "Academic IELTS: 6.5 overall with no less than 6.0 in any component",
+    "www.bath.ac.uk/courses/postgraduate-research/phd-pharmacy-and-pharmacology-full-time/"
+   ],
+   [
+    "language",
+    "TOEFL iBT or TOEFL iBT Home Edition (taken before 21 January 2026): 90 overall with no less than 21 in any element",
+    "www.bath.ac.uk/courses/postgraduate-research/phd-pharmacy-and-pharmacology-full-time/"
+   ],
+   [
+    "language",
+    "TOEFL iBT or TOEFL iBT Home Edition (taken after 20 January 2026): 4.5 overall with no less than 4.0 in any component",
+    "www.bath.ac.uk/courses/postgraduate-research/phd-pharmacy-and-pharmacology-full-time/"
+   ],
+   [
+    "programme",
+    "Pharmacy and Pharmacology PhD part-time",
+    "www.bath.ac.uk/courses/postgraduate-research/phd-pharmacy-and-pharmacology-part-time"
+   ]
+  ]
  },
  "www.bath.ac.uk/courses/postgraduate-research/phd-social-and-policy-sciences-full-time/": {
   "checked": "2026-12-23",
@@ -2314,10 +3711,27 @@
   "ok": true
  },
  "www.birmingham.ac.uk/study/postgraduate/subjects/biosciences-courses/biosciences-phd": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "1adb33188bc1c8ded6320f43276b1dfdf1e12eb5ff769bb655857d5bc6983116",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "proposal",
+    "Research proposal",
+    "www.birmingham.ac.uk/study/postgraduate/subjects/biosciences-courses/biosciences-phd"
+   ],
+   [
+    "funding",
+    "We charge an annual tuition fee. Fees for 2027 entry are above.",
+    "www.birmingham.ac.uk/study/postgraduate/subjects/biosciences-courses/biosciences-phd"
+   ],
+   [
+    "programme",
+    "Find a PhD",
+    "www.birmingham.ac.uk/study/postgraduate/research/how-to-apply/findaphd"
+   ]
+  ]
  },
  "www.birmingham.ac.uk/study/postgraduate/subjects/computer-science-and-data-science-courses/computer-science-phd": {
   "checked": "2026-12-25",
@@ -2338,10 +3752,42 @@
   "ok": true
  },
  "www.birmingham.ac.uk/study/postgraduate/subjects/mathematics-courses/management-mathematics-phd": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "dfe3b39b35e4c43b850c0203f58c6bda1844e679dd27f2135e915f7da73904cf",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "proposal",
+    "Research proposal",
+    "www.birmingham.ac.uk/study/postgraduate/subjects/mathematics-courses/management-mathematics-phd"
+   ],
+   [
+    "language",
+    "For this course we require IELTS 6.0 with no less than 5.5 in any band, which is equivalent to:",
+    "www.birmingham.ac.uk/study/postgraduate/subjects/mathematics-courses/management-mathematics-phd"
+   ],
+   [
+    "language",
+    "TOEFL iBT taken before January 2026: 80 overall with no less than 19 in Reading, 19 Listening, 21 Speaking and 19 in Writing",
+    "www.birmingham.ac.uk/study/postgraduate/subjects/mathematics-courses/management-mathematics-phd"
+   ],
+   [
+    "language",
+    "TOEFL iBT taken from January 2026: 4.5 Overall with no less than 4 in each skill",
+    "www.birmingham.ac.uk/study/postgraduate/subjects/mathematics-courses/management-mathematics-phd"
+   ],
+   [
+    "funding",
+    "We charge an annual tuition fee. Fees for 2027 entry are above.",
+    "www.birmingham.ac.uk/study/postgraduate/subjects/mathematics-courses/management-mathematics-phd"
+   ],
+   [
+    "programme",
+    "Find a PhD",
+    "www.birmingham.ac.uk/study/postgraduate/research/how-to-apply/findaphd"
+   ]
+  ]
  },
  "www.birmingham.ac.uk/study/postgraduate/subjects/politics-development-and-international-relations-courses/political-science-and-international-studies-phd": {
   "checked": "2026-12-26",
@@ -2379,10 +3825,11 @@
   "ok": true
  },
  "www.bristol.ac.uk/international/global-transfer-programme/apply-law/": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "8fe7a6e2ac92c8636d7a2615e68ae2a044a2943e6a46128868b3ca703c1f2f7d",
-  "ok": true
+  "ok": true,
+  "review": []
  },
  "www.bristol.ac.uk/maths/postgraduate/": {
   "checked": "2026-12-26",
@@ -2480,12 +3927,11 @@
   "ok": false
  },
  "www.cambridgetrust.org/scholarship/cambridge-international-scholarship/": {
-  "attempt": "2026-12-26",
-  "checked": "2026-12-25",
-  "error": "ValueError",
+  "checked": "2026-12-26",
   "excerpt": null,
   "hash": "2ed113b15ead13f29347e6a98c7ad54283987ad096de8479cacefb3b1517a6dd",
-  "ok": false
+  "ok": true,
+  "review": []
  },
  "www.cardiff.ac.uk/study/postgraduate/subjects/business-full-time-programmes": {
   "attempt": "2026-12-26",
@@ -2856,7 +4302,8 @@
   "checked": "2026-12-26",
   "excerpt": null,
   "hash": "e6a300d0432b0c91cf6eb5824bdbe37886b109122aa9d17648ada3b0a7eb4fa0",
-  "ok": true
+  "ok": true,
+  "review": []
  },
  "www.gla.ac.uk/postgraduate/research/anthropology/": {
   "checked": "2026-12-26",
@@ -2886,19 +4333,110 @@
   "checked": "2026-12-26",
   "excerpt": null,
   "hash": "04c2b44d4a4ee2413f13ad289e42abcd95e5e26ca4931a72694077434e3fd49a",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "deadline",
+    "Submit their completed checklist of criteria-based affiliated awards to their graduate program before the application deadline of Tuesday, September 15, 2026 at 12:00PM PT .",
+    "www.grad.ubc.ca/awards/affiliated-fellowships-doctoral-program"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Ekaterina Filatov Doctor of Philosophy in Cell and Developmental Biology (PhD) Regulatory T cell migration to stem cell-derived islets",
+    "www.grad.ubc.ca/campus-community/meet-our-students/filatov-ekaterina"
+   ]
+  ]
  },
  "www.grad.ubc.ca/awards/four-year-doctoral-fellowship-4yf": {
   "checked": "2026-12-26",
   "excerpt": null,
   "hash": "273e1d7db5ecac8c7bd190bf26179cff9f61b4b74d220b136190e5dcd03e4eb1",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "$24,000 stipend plus full tuition coverage",
+    "www.grad.ubc.ca/awards/four-year-doctoral-fellowship-4yf"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Emily Lawson Doctor of Philosophy in Philosophy (PhD) Life's Painful Beauty: Open Empathy, Rasa Theory, and Deathbed Aesthetics",
+    "www.grad.ubc.ca/campus-community/meet-our-students/lawson-emily"
+   ],
+   [
+    "programme",
+    "Scott McNeil Doctor of Philosophy in Chemistry (PhD) Cyclotron Production of Tb-155",
+    "www.grad.ubc.ca/campus-community/meet-our-students/mcneil-scott"
+   ]
+  ]
  },
  "www.grad.ubc.ca/awards/international-tuition-award": {
   "checked": "2026-12-26",
   "excerpt": null,
   "hash": "387576b96d7bcfeba2587929fbaedcaf23c2499164ddd4286a7f5ac057997019",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "As of September 2022, Indigenous students receiving Band funding are eligible to receive tuition awards (ex. International Tuition Award, 4YF Tuition Award, IGF Tuition Award).",
+    "www.grad.ubc.ca/awards/international-tuition-award"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Ana Laura Arrieta Zamudio Doctor of Philosophy in Linguistics (PhD) Modality in San Pablo Güilá Zapotec",
+    "www.grad.ubc.ca/campus-community/meet-our-students/arrieta-zamudio-ana-laura"
+   ],
+   [
+    "programme",
+    "Debbie Pierce Doctor of Philosophy in Forestry (PhD) The impact of land rights and deforestation on women in the Colombian Amazon",
+    "www.grad.ubc.ca/campus-community/meet-our-students/pierce-debbie"
+   ],
+   [
+    "programme",
+    "Ismália De Sousa Doctor of Philosophy in Nursing (PhD) Towards equitable stroke care: learning from young women's experiences",
+    "www.grad.ubc.ca/campus-community/meet-our-students/de-sousa-ismalia"
+   ],
+   [
+    "programme",
+    "Rinni Mamman Doctor of Philosophy in Rehabilitation Sciences (PhD) Exploring public perceptions of traumatic brain injury",
+    "www.grad.ubc.ca/campus-community/meet-our-students/mamman-rinni"
+   ],
+   [
+    "programme",
+    "Sasha McDowell Doctor of Philosophy in Zoology (PhD) Taste processing in Drosophila melanogaster",
+    "www.grad.ubc.ca/campus-community/meet-our-students/mcdowell-sasha"
+   ]
+  ]
  },
  "www.grad.ubc.ca/awards/killam-doctoral-scholarships": {
   "checked": "2026-12-26",
@@ -3203,7 +4741,8 @@
   "checked": "2026-12-26",
   "excerpt": null,
   "hash": "d122b47cfe0167bdd08b7dda41af4d79b163a2bd9b63a827639620c7892ee448",
-  "ok": true
+  "ok": true,
+  "review": []
  },
  "www.gs.cuhk.edu.hk/programmes/medicine/phd-chemical-pathology": {
   "checked": "2026-12-23",
@@ -3261,7 +4800,44 @@
   "checked": "2026-12-26",
   "excerpt": "An annual stipend of £27,036 (2027-28 rate) to support living costs",
   "hash": "d9e504c3824a0a8f136b9bdf61d3834f0bb7b137d3af3841b22e5fc95685cb2f",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "proposal",
+    "Writing a research proposal",
+    "www.imperial.ac.uk/study/fees-and-funding/scholarships-search/presidents-phd-scholarships-20272028.php"
+   ],
+   [
+    "funding",
+    "An annual stipend of £27,036 (2027-28 rate) to support living costs",
+    "www.imperial.ac.uk/study/fees-and-funding/scholarships-search/presidents-phd-scholarships-20272028.php"
+   ],
+   [
+    "degree",
+    "Have, or expect to achieve, a first-class undergraduate or integrated master's degree, or a distinction in a standalone master's degree",
+    "www.imperial.ac.uk/study/fees-and-funding/scholarships-search/presidents-phd-scholarships-20272028.php"
+   ],
+   [
+    "programme",
+    "Split PhD",
+    "www.imperial.ac.uk/study/apply/postgraduate-doctoral/application-process/choose-course/split-phd/"
+   ],
+   [
+    "programme",
+    "Integrated PhD",
+    "www.imperial.ac.uk/study/apply/postgraduate-doctoral/application-process/choose-course/integrated-phd/"
+   ],
+   [
+    "programme",
+    "President's PhD scholarships",
+    "www.imperial.ac.uk/study/fees-and-funding/postgraduate-doctoral/grants-scholarships/presidents-phd/"
+   ],
+   [
+    "programme",
+    "President's PhD Scholarships webpage",
+    "www.imperial.ac.uk/study/fees-and-funding/postgraduate-doctoral/grants-scholarships/presidents-phd/"
+   ]
+  ]
  },
  "www.ip-paris.fr/education/phd-track/phd-track-informatique": {
   "checked": "2026-12-23",
@@ -3703,19 +5279,90 @@
   "checked": "2026-12-26",
   "excerpt": "Revised monthly stipend for students with effect from January 2026.",
   "hash": "39ad1cf602ac791acf8183c05f77a2ca3133b7a017ae87e1ce5ce72527851b6e",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Revised monthly stipend for students with effect from January 2026.",
+    "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/npgs"
+   ],
+   [
+    "funding",
+    "1 Central Provident Fund (CPF) contributions shall be provided at a rate pegged to the prevailing employer's contribution rate set by CPF, on top of the monthly stipend received.",
+    "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/npgs"
+   ],
+   [
+    "funding",
+    "Please update your Singapore bank account details in student intranet (GSLink) before 15th of the semester commencement month (January or August) to avoid delays in stipend payment.",
+    "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/npgs"
+   ],
+   [
+    "proposal",
+    "Research proposal",
+    "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/npgs"
+   ]
+  ]
  },
  "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/pga": {
   "checked": "2026-12-26",
   "excerpt": "Revised monthly stipend for students with effect from January 2026.",
   "hash": "52fe9ca2516b8c179921af39742eba412585f7acc3333428c22a0e10daec1de1",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Revised monthly stipend for students with effect from January 2026.",
+    "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/pga"
+   ],
+   [
+    "funding",
+    "​ Monthly Stipend S$5,300 S$4,800 S$4,300",
+    "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/pga"
+   ],
+   [
+    "funding",
+    "1 Central Provident Fund (CPF) contributions shall be provided at a rate pegged to the prevailing employer's contribution rate set by CPF, on top of the monthly stipend received.",
+    "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/pga"
+   ],
+   [
+    "funding",
+    "Please update your Singapore bank account details in student intranet (GSLink) before 15th of the semester commencement month (January or August) to avoid delays in stipend payment.",
+    "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/pga"
+   ],
+   [
+    "proposal",
+    "Research proposal",
+    "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/pga"
+   ]
+  ]
  },
  "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/rss": {
   "checked": "2026-12-26",
   "excerpt": "Revised monthly stipend for students with effect from January 2026.",
   "hash": "c825f2d8201e0c18394df2403fcb76d0087d19671a468dabaff4d68078983483",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Revised monthly stipend for students with effect from January 2026.",
+    "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/rss"
+   ],
+   [
+    "funding",
+    "Monthly Stipend S$3,800 S$3,800 S$3,400 S$3,000 S$3,000 S$2,900",
+    "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/rss"
+   ],
+   [
+    "funding",
+    "1 Central Provident Fund (CPF) contributions shall be provided at a rate pegged to the prevailing employer's contribution rate set by CPF, on top of the monthly stipend received.",
+    "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/rss"
+   ],
+   [
+    "funding",
+    "Please update your Singapore bank account details in student intranet (GSLink) before 15th of the semester commencement month (January or August) to avoid delays in stipend payment.",
+    "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/rss"
+   ]
+  ]
  },
  "www.ntu.edu.sg/hass/admissions/graduate-programmes/subjects-offered": {
   "checked": "2026-12-25",
@@ -3826,6 +5473,11 @@
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-international-relations": {
   "attempt": "2026-12-23",
+  "ok": false
+ },
+ "www.ox.ac.uk/admissions/graduate/courses/dphil-law": {
+  "attempt": "2026-12-26",
+  "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-pharmacology": {
@@ -4118,7 +5770,29 @@
   "checked": "2026-12-26",
   "excerpt": "$44,293 p.a. stipend (2027 rate)",
   "hash": "304fcbd47205f576c0c9cc0cc90f6768a7cdf69fa2d9177e5724dda3eee545cc",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "$44,293 p.a. stipend (2027 rate)",
+    "www.sydney.edu.au/scholarships/australian-government-research-training-program/rtp-international.html"
+   ],
+   [
+    "funding",
+    "RTP Stipend (international) (pdf, 180kb)",
+    "www.sydney.edu.au/scholarships/australian-government-research-training-program/rtp-international.html"
+   ],
+   [
+    "funding",
+    "100% tuition fees for up to 14 research periods.",
+    "www.sydney.edu.au/scholarships/australian-government-research-training-program/rtp-international.html"
+   ],
+   [
+    "funding",
+    "International Tuition Fee Scholarship (pdf, 246kb)",
+    "www.sydney.edu.au/scholarships/australian-government-research-training-program/rtp-international.html"
+   ]
+  ]
  },
  "www.tara.tcd.ie/tara8/server/api/core/bitstreams/2f142b18-5475-42cd-906e-9848fadbad8d/content": {
   "attempt": "2026-12-26",
@@ -4292,6 +5966,205 @@
   "hash": "353a678b0e91d597bbef10f0d1fa1f9abb05fa756b01d48722c27e375146db3b",
   "ok": true
  },
+ "www.uab.cat/en/phds/psychology-communication-change": {
+  "checked": "2026-12-26",
+  "excerpt": null,
+  "hash": "feabea58e10dd9b08d96c48fa56f7ba3039171f9b0a9a5e40cf215549694ac98",
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "Videos of the UAB's Virtual fair for master's degrees, graduate courses and PhD programmes",
+    "www.uab.cat/en/phds/psychology-communication-change"
+   ],
+   [
+    "degree",
+    "Master’s Degree in Clinical and Health Psychology Research",
+    "www.uab.cat/en/phds/psychology-communication-change"
+   ],
+   [
+    "degree",
+    "Master’s Degree in Psychosocial Research and Intervention",
+    "www.uab.cat/en/phds/psychology-communication-change"
+   ],
+   [
+    "degree",
+    "Certification* or academic record of the Master's Degree / Doctoral Program",
+    "www.uab.cat/en/phds/psychology-communication-change"
+   ],
+   [
+    "degree",
+    "Certification Degree / Bachelor / Master's Degree / DEA / cert. 2 years of Specialist / PhD Programme",
+    "www.uab.cat/en/phds/psychology-communication-change"
+   ],
+   [
+    "degree",
+    "Master's Degree",
+    "www.uab.cat/en/phds/psychology-communication-change"
+   ],
+   [
+    "degree",
+    "Bachelor's Degree and Master's Degree or DEA / T.Specialist in Health Sciences / Spanish PhD's Degree",
+    "www.uab.cat/en/phds/psychology-communication-change"
+   ],
+   [
+    "programme",
+    "PhD programmes",
+    "www.uab.cat/web/studies/phds/all-phd-programmes-1345666995270.html"
+   ],
+   [
+    "programme",
+    "General academic information for PhD This link opens a new window",
+    "www.uab.cat/web/studies/phds/all-phd-programmes-1345666995270.html"
+   ],
+   [
+    "programme",
+    "Videos of the UAB's Virtual fair for master's degrees, graduate courses and PhD programmes This link opens a new window",
+    "www.uab.cat/web/studies/visit-the-uab/videos-uab-s-virtual-fair-for-master-s-degrees-graduate-courses-and-phd-programmes-1345844867276.html"
+   ],
+   [
+    "programme",
+    "Anual PhD review",
+    "www.uab.cat/web/studies/phds/during-your-phd-studies/annual-phd-review-1345962144295.html"
+   ],
+   [
+    "programme",
+    "Good PhD Practices",
+    "www.uab.cat/web/studies/phds/after-registration/code-of-good-practice-1345961856932.html"
+   ],
+   [
+    "programme",
+    "PhD special prize award ceremony",
+    "www.uab.cat/en/doctoral-school/ceremonies"
+   ],
+   [
+    "programme",
+    "prizes that have already awarded by the PhD Comission",
+    "www.uab.cat/web/estudios/doctorado/premios-extraordinarios-de-doctorado-1345776543103.html"
+   ]
+  ]
+ },
+ "www.uab.cat/en/phds/social-cultural-anthropology": {
+  "checked": "2026-12-26",
+  "excerpt": null,
+  "hash": "bda780ffe0f83bf5cf213211f4d5d50b022d3a2ff0cc602c5b8151809bdb101d",
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "Videos of the UAB's Virtual fair for master's degrees, graduate courses and PhD programmes",
+    "www.uab.cat/en/phds/social-cultural-anthropology"
+   ],
+   [
+    "degree",
+    "Certification* or academic record of the Master's Degree / Doctoral Program",
+    "www.uab.cat/en/phds/social-cultural-anthropology"
+   ],
+   [
+    "degree",
+    "Certification Degree / Bachelor / Master's Degree / DEA / cert. 2 years of Specialist / PhD Programme",
+    "www.uab.cat/en/phds/social-cultural-anthropology"
+   ],
+   [
+    "degree",
+    "Master's Degree",
+    "www.uab.cat/en/phds/social-cultural-anthropology"
+   ],
+   [
+    "degree",
+    "Bachelor's Degree and Master's Degree or DEA / T.Specialist in Health Sciences / Spanish PhD's Degree",
+    "www.uab.cat/en/phds/social-cultural-anthropology"
+   ],
+   [
+    "programme",
+    "PhD programmes",
+    "www.uab.cat/web/studies/phds/all-phd-programmes-1345666995270.html"
+   ],
+   [
+    "programme",
+    "General academic information for PhD This link opens a new window",
+    "www.uab.cat/web/studies/phds/all-phd-programmes-1345666995270.html"
+   ],
+   [
+    "programme",
+    "Videos of the UAB's Virtual fair for master's degrees, graduate courses and PhD programmes This link opens a new window",
+    "www.uab.cat/web/studies/visit-the-uab/videos-uab-s-virtual-fair-for-master-s-degrees-graduate-courses-and-phd-programmes-1345844867276.html"
+   ],
+   [
+    "programme",
+    "Anual PhD review",
+    "www.uab.cat/web/studies/phds/during-your-phd-studies/annual-phd-review-1345962144295.html"
+   ],
+   [
+    "programme",
+    "Good PhD Practices",
+    "www.uab.cat/web/studies/phds/after-registration/code-of-good-practice-1345961856932.html"
+   ],
+   [
+    "programme",
+    "PhD special prize award ceremony",
+    "www.uab.cat/en/doctoral-school/ceremonies"
+   ],
+   [
+    "programme",
+    "prizes that have already awarded by the PhD Comission",
+    "www.uab.cat/web/estudios/doctorado/premios-extraordinarios-de-doctorado-1345776543103.html"
+   ]
+  ]
+ },
+ "www.uab.cat/en/phds/translation-intercultural-studies": {
+  "checked": "2026-12-26",
+  "excerpt": null,
+  "hash": "353a678b0e91d597bbef10f0d1fa1f9abb05fa756b01d48722c27e375146db3b",
+  "ok": true,
+  "review": [
+   [
+    "degree",
+    "Videos of the UAB's Virtual fair for master's degrees, graduate courses and PhD programmes",
+    "www.uab.cat/en/phds/translation-intercultural-studies"
+   ],
+   [
+    "programme",
+    "PhD programmes",
+    "www.uab.cat/web/studies/phds/all-phd-programmes-1345666995270.html"
+   ],
+   [
+    "programme",
+    "PhD in Translation and Intercultural Studies' Website",
+    "www.uab.cat/en/translation-interpreting-east-asian-studies/phd"
+   ],
+   [
+    "programme",
+    "General academic information for PhD This link opens a new window",
+    "www.uab.cat/web/studies/phds/all-phd-programmes-1345666995270.html"
+   ],
+   [
+    "programme",
+    "Videos of the UAB's Virtual fair for master's degrees, graduate courses and PhD programmes This link opens a new window",
+    "www.uab.cat/web/studies/visit-the-uab/videos-uab-s-virtual-fair-for-master-s-degrees-graduate-courses-and-phd-programmes-1345844867276.html"
+   ],
+   [
+    "programme",
+    "Anual PhD review",
+    "www.uab.cat/web/studies/phds/during-your-phd-studies/annual-phd-review-1345962144295.html"
+   ],
+   [
+    "programme",
+    "Good PhD Practices",
+    "www.uab.cat/web/studies/phds/after-registration/code-of-good-practice-1345961856932.html"
+   ],
+   [
+    "programme",
+    "PhD special prize award ceremony",
+    "www.uab.cat/en/doctoral-school/ceremonies"
+   ],
+   [
+    "programme",
+    "prizes that have already awarded by the PhD Comission",
+    "www.uab.cat/web/estudios/doctorado/premios-extraordinarios-de-doctorado-1345776543103.html"
+   ]
+  ]
+ },
  "www.ualberta.ca/en/anthropology/graduate-programs/phd-program/index.html": {
   "attempt": "2026-12-26",
   "error": "ValueError",
@@ -4343,7 +6216,14 @@
   "checked": "2026-12-26",
   "excerpt": "Deadline: Friday, 8th January 2027",
   "hash": "b8704c52b7018a6aa14da916a9a69bdbeb803d8bbde4f2aab6a49992b38d4ddb",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "deadline",
+    "Deadline: Friday, 8th January 2027",
+    "www.ucl.ac.uk/prospective-students/scholarships/research-excellence-scholarship"
+   ]
+  ]
  },
  "www.ucm.es/doctorado/phd-english-linguistics/file/documento-baremo-acceso?ver=": {
   "attempt": "2026-12-26",
@@ -4492,6 +6372,20 @@
   "hash": "f5e60a7735eefad78d3e3387107dd0d42d6eda4f0a36b0513abe04166e7fe935",
   "ok": true
  },
+ "www.uniroma1.it/en/offerta-formativa/dottorato/2026/communication-social-research-and-marketing": {
+  "checked": "2026-12-26",
+  "excerpt": null,
+  "hash": "bc5a0a4d08d1ba2dd3fc529aede9be1dce8e1190e8e0ab2490bda5348c7adeea",
+  "ok": true,
+  "review": []
+ },
+ "www.uniroma1.it/en/offerta-formativa/dottorato/2026/computer-science": {
+  "checked": "2026-12-26",
+  "excerpt": null,
+  "hash": "dcf770ac00f5a29f02b5fcae20729ca86f50bcdf68a43c9e77860218c136bbba",
+  "ok": true,
+  "review": []
+ },
  "www.uniroma1.it/en/offerta-formativa/dottorato/2026/cybersecurity": {
   "checked": "2026-12-23",
   "excerpt": null,
@@ -4503,6 +6397,13 @@
   "excerpt": null,
   "hash": "f3bd6a0a61750f3dc646fa5ede9bf2d2945c7e0c043c086904c7fb7fc3a60de6",
   "ok": true
+ },
+ "www.uniroma1.it/en/offerta-formativa/dottorato/2026/digital-cardiovascular-medicine-pathology-and-cutting-edge": {
+  "checked": "2026-12-26",
+  "excerpt": null,
+  "hash": "7d63f642d6fb47ec9c218bb7b27ce82cac1b9d8638dfff5cdf2fab42640d09b8",
+  "ok": true,
+  "review": []
  },
  "www.uniroma1.it/en/offerta-formativa/dottorato/2026/earth-observation": {
   "checked": "2026-12-24",
@@ -4681,7 +6582,14 @@
   "checked": "2026-12-26",
   "excerpt": null,
   "hash": "e87c11b78cd5f16ad435aa5722abd2b4cddf76861649426d6ad52f3a2dd58346",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Minimum of $39,991 per annum (2027 rate) and cost of tuition fees",
+    "www.unsw.edu.au/research/hdr/scholarships/main-funding-schemes"
+   ]
+  ]
  },
  "www.uow.edu.au/study/courses/doctor-of-philosophy-integrated/?addCourse=361428": {
   "checked": "2026-12-23",
