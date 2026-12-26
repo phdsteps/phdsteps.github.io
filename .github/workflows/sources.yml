@@ -65,6 +65,16 @@ jobs:
            data=json.dumps(result,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').replace('>',r'\u003e')
            s=s[:start]+data+s[start+size:]
           if '/api/verified' not in s:s=s.replace('</html>','<p style="text-align:center"><a href="https://phdsteps.phdguide.workers.dev/api/verified">已审核更新 · Verified updates</a></p></html>')
+          total=format(sum(bool(row[3]) for row in result),',')
+          def counters(html):
+           html=re.sub(r'(?<=19 类学科 · )[\d,]+(?= 条博士项目与方向索引)',total,html)
+           html=re.sub(r'(?<=19 disciplines · )[\d,]+(?= programmes and research areas)',total,html)
+           return re.sub(r'(?<=<strong>)[\d,]+(?=\+</strong><span class="cn">博士项目)',total,html)
+          home=pathlib.Path('index.html')
+          s=counters(s)
+          landing=counters(home.read_text())
+          assert total+' 条博士项目与方向索引' in s and total+' programmes and research areas' in s and total+'+</strong>' in landing
+          home.write_text(landing)
           path.write_text(s)
           PY
           git config user.name 'github-actions[bot]'
@@ -74,6 +84,7 @@ jobs:
           if test -f _catalogue_base.json; then git add _catalogue_base.json; fi
           git diff --cached --quiet && exit 0
           git commit -m 'Rebuild programme catalogue from reviewed records'
+          git pull --rebase origin main
           git push origin HEAD:main
       - if: github.event_name != 'push' || contains(github.event.head_commit.message, 'monitor.py')
         run: python3 monitor.py
@@ -83,4 +94,5 @@ jobs:
           git add updates.json
           git diff --cached --quiet && exit 0
           git commit -m 'Refresh official source checks'
+          git pull --rebase origin main
           git push origin HEAD:main
