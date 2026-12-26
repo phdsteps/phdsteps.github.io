@@ -24,6 +24,7 @@ jobs:
           s=path.read_text()
           start=s.index(',catalogue=')+len(',catalogue=')
           cat,size=json.JSONDecoder().raw_decode(s[start:])
+          previous=cat
           base=pathlib.Path('_catalogue_base.json')
           if base.exists():
            old=json.loads(base.read_text())
@@ -36,7 +37,17 @@ jobs:
            index={}
            for i,row in enumerate(result):index.setdefault(norm(row[2]),[]).append(i)
            skipped=0
-           for r in sorted(rows,key=lambda x:x['kind']!='programme'):
+           # Preserve stable positions and resolve chains of approved links before attaching conditions.
+           known=set(index);ordered=[];pending=[r for r in rows if r['kind']=='programme']
+           prior={norm(record[2]):i for i,record in enumerate(previous)}
+           pending.sort(key=lambda r:prior.get(norm(r['target']),len(previous)))
+           while pending:
+            ready=[r for r in pending if norm(r['source']) in known]
+            if not ready:break
+            ordered.extend(ready);pending=[r for r in pending if norm(r['source']) not in known]
+            known.update(norm(r['target']) for r in ready)
+           skipped+=len(pending)
+           for r in ordered+[r for r in rows if r['kind']!='programme']:
             assert r['state']=='approve'
             text=r['text'];url=r['target'];source=r['source'];key=norm(url)
             if not 0<len(text)<=240 or any(c in text for c in '<>') or source.split('/')[0]!=url.split('/')[0]:skipped+=1;continue
@@ -55,6 +66,8 @@ jobs:
           a=dict(state='approve',source='a.edu/phd',target='a.edu/new',kind='programme',text='Science PhD')
           b=dict(a,target='a.edu/phd',kind='language',text='IELTS 7')
           m,n=merge(sample,[a,a,b,b]);assert len(m)==2 and m[0][5].count('IELTS')==1 and not n and merge(sample,[])[0]==sample and sample[0][5]=='original'
+          child=dict(a,source='a.edu/new',target='a.edu/child',text='Other PhD')
+          assert len(merge(sample,[child,a])[0])==3 and merge(sample,[child])[1]==1
           assert merge(sample*2,[b])[1]==1
           rows=json.loads(pathlib.Path('/tmp/approved.json').read_text())
           assert isinstance(rows,list)
@@ -78,6 +91,7 @@ jobs:
            s=s.replace(marker,patch+marker)
           result,n=merge(cat,rows)
           print('Merge tests passed. Approved, unmatched, total:',len(rows),n,len(result))
+          assert not n, 'Unresolved approval, previous catalogue retained'
           if rows or base.exists():
            base.write_text(json.dumps(dict(original=cat,merged=result),ensure_ascii=False))
            data=json.dumps(result,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').replace('>',r'\u003e')
