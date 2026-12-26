@@ -101,6 +101,14 @@ def run():
  else:raise AssertionError('invalid response accepted')
  print('Regression checks passed',flush=True)
  known={k.rstrip('/') for k in d}
+ # Continue verifying links to projects added by review. Otherwise an approved
+ # discovery suppresses its own evidence on the next source refresh.
+ snapshot=Path('_catalogue_base.json')
+ if snapshot.exists():
+  ledger=json.loads(snapshot.read_text())
+  def links(rows):return {r[2].split('#')[0].rstrip('/') for r in rows}
+  known-=links(ledger['merged'])-links(ledger['original'])
+  assert not ((links(ledger['merged'])-links(ledger['original'])) & known)
  pilot=not any('review' in v for v in data.values())
  start=time.monotonic()
  def priority(u):
