@@ -58,6 +58,24 @@ jobs:
           assert merge(sample*2,[b])[1]==1
           rows=json.loads(pathlib.Path('/tmp/approved.json').read_text())
           assert isinstance(rows,list)
+          import ast
+          awards=[r for r in rows if r['kind']=='scholarship']
+          rows=[r for r in rows if r['kind']!='scholarship']
+          funds=ast.literal_eval(s.split('const funds=')[1].split('funds.push')[0].strip())+json.JSONDecoder().raw_decode(s.split('funds.push(...')[1])[0]
+          extra={}
+          for item in awards:
+           if item['state']!='approve' or len(item['text'])>240:raise ValueError('Invalid approval')
+           matches=[r[3] for r in funds if norm(r[3])==norm(item['target'])]
+           if len(matches)!=1:raise ValueError('Ambiguous scholarship '+item['target'])
+           extra.setdefault(matches[0],[]).append(item['text'])
+          print('Scholarship details and unique awards:',len(awards),len(extra))
+          s=re.sub(r'(?s)/\*approved-funds\*/.*?/\*end-approved-funds\*/\n?', '',s)
+          if extra:
+           payload=json.dumps(extra,separators=(',',':')).replace('<',r'\u003c').replace('>',r'\u003e')
+           marker='const collections=[progs,mentors,funds,'
+           assert s.count(marker)==1
+           patch='/*approved-funds*/\n{const details='+payload+';for(const entry of funds){const notes=details[entry[3]];if(notes)entry[2]+=" · "+notes.join(" · ")}}\n/*end-approved-funds*/\n'
+           s=s.replace(marker,patch+marker)
           result,n=merge(cat,rows)
           print('Merge tests passed. Approved, unmatched, total:',len(rows),n,len(result))
           if rows or base.exists():
