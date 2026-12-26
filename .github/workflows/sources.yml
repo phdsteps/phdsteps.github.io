@@ -16,8 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Merge reviewed records and validate rollback
-        continue-on-error: true
         run: |
+          curl -fsSL --retry 2 --max-time 25 -A 'PhDStepsMonitor/1.0 (+https://phdsteps.github.io/)' 'https://phdsteps.phdguide.workers.dev/api/verified?json' -o /tmp/approved.json
           python3 - <<'PY'
           import json,re,urllib.request,pathlib
           path=pathlib.Path('apply.html')
@@ -56,7 +56,7 @@ jobs:
           b=dict(a,target='a.edu/phd',kind='language',text='IELTS 7')
           m,n=merge(sample,[a,a,b,b]);assert len(m)==2 and m[0][5].count('IELTS')==1 and not n and merge(sample,[])[0]==sample and sample[0][5]=='original'
           assert merge(sample*2,[b])[1]==1
-          with urllib.request.urlopen('https://phdsteps.phdguide.workers.dev/api/verified?json',timeout=30) as f:rows=json.load(f)
+          rows=json.loads(pathlib.Path('/tmp/approved.json').read_text())
           assert isinstance(rows,list)
           result,n=merge(cat,rows)
           print('Merge tests passed. Approved, unmatched, total:',len(rows),n,len(result))
@@ -69,12 +69,14 @@ jobs:
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add apply.html
+          sed -i 's|phdsteps.phdguide.workers.dev/">原站|phdsteps.phdguide.workers.dev/legacy">原站|g' index.html
+          git add apply.html index.html
           if test -f _catalogue_base.json; then git add _catalogue_base.json; fi
           git diff --cached --quiet && exit 0
           git commit -m 'Rebuild programme catalogue from reviewed records'
           git push origin HEAD:main
-      - run: python3 monitor.py
+      - if: github.event_name != 'push' || contains(github.event.head_commit.message, 'monitor.py')
+        run: python3 monitor.py
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
