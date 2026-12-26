@@ -14,7 +14,66 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - name: Merge reviewed records and validate rollback
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import json,re,urllib.request,pathlib
+          path=pathlib.Path('apply.html')
+          s=path.read_text()
+          start=s.index(',catalogue=')+len(',catalogue=')
+          cat,size=json.JSONDecoder().raw_decode(s[start:])
+          base=pathlib.Path('_catalogue_base.json')
+          if base.exists():
+           old=json.loads(base.read_text())
+           if old['merged']!=cat:raise ValueError('External catalogue edits detected. Reconcile before rebuilding.')
+           cat=old['original']
+          
+          def norm(u):return u.split('#')[0].rstrip('/')
+          def merge(original,rows):
+           result=[row[:] for row in original]
+           index={}
+           for i,row in enumerate(result):index.setdefault(norm(row[2]),[]).append(i)
+           skipped=0
+           for r in sorted(rows,key=lambda x:x['kind']!='programme'):
+            assert r['state']=='approve'
+            text=r['text'];url=r['target'];source=r['source'];key=norm(url)
+            if not 0<len(text)<=240 or any(c in text for c in '<>') or source.split('/')[0]!=url.split('/')[0]:skipped+=1;continue
+            if r['kind']=='programme':
+             if key in index:continue
+             schools={result[j][0] for j in index.get(norm(source),[])}
+             if len(schools)!=1 or not re.fullmatch(r'[a-zA-Z0-9.-]+/[\w./%-]+',url):skipped+=1;continue
+             index[key]=[len(result)];result.append([schools.pop(),text,url,1,[],''])
+            else:
+             ids=index.get(key,[])
+             if len(ids)!=1:skipped+=1;continue
+             row=result[ids[0]]
+             if text not in row[5]:row[5]=(row[5]+' · '+r['kind']+' — '+text).strip(' ·')
+           return result,skipped
+          sample=[[1,'PhD','a.edu/phd',1,[],'original']]
+          a=dict(state='approve',source='a.edu/phd',target='a.edu/new',kind='programme',text='Science PhD')
+          b=dict(a,target='a.edu/phd',kind='language',text='IELTS 7')
+          m,n=merge(sample,[a,a,b,b]);assert len(m)==2 and m[0][5].count('IELTS')==1 and not n and merge(sample,[])[0]==sample and sample[0][5]=='original'
+          assert merge(sample*2,[b])[1]==1
+          with urllib.request.urlopen('https://phdsteps.phdguide.workers.dev/api/verified?json',timeout=30) as f:rows=json.load(f)
+          assert isinstance(rows,list)
+          result,n=merge(cat,rows)
+          print('Merge tests passed. Approved, unmatched, total:',len(rows),n,len(result))
+          if rows or base.exists():
+           base.write_text(json.dumps(dict(original=cat,merged=result),ensure_ascii=False))
+           data=json.dumps(result,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').replace('>',r'\u003e')
+           s=s[:start]+data+s[start+size:]
+          if '/api/verified' not in s:s=s.replace('</html>','<p style="text-align:center"><a href="https://phdsteps.phdguide.workers.dev/api/verified">已审核更新 · Verified updates</a></p></html>')
+          path.write_text(s)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apply.html
+          if test -f _catalogue_base.json; then git add _catalogue_base.json; fi
+          git diff --cached --quiet && exit 0
+          git commit -m 'Rebuild programme catalogue from reviewed records'
+          git push origin HEAD:main
       - run: python3 monitor.py
       - run: |
           git config user.name 'github-actions[bot]'
