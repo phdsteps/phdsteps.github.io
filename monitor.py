@@ -22,13 +22,13 @@ def sources():
  return d
 class Limit(HTTPRedirectHandler):
  def redirect_request(self,r,fp,code,msg,h,u):
-  if urlsplit(u).scheme!='https' or urlsplit(u).netloc!=urlsplit(r.full_url).netloc:raise ValueError()
+  if urlsplit(u).scheme!='https' or urlsplit(u).netloc!=urlsplit(r.full_url).netloc:raise ValueError('redirect_review')
   return super().redirect_request(r,fp,code,msg,h,u)
 def read(u):
  with build_opener(Limit).open(Request('https://'+u,headers={'User-Agent':'PhDStepsMonitor/1.0 (+https://phdsteps.github.io/)'}),timeout=12) as f:
-  if not u.endswith('/robots.txt') and f.headers.get_content_type()!='text/html':raise ValueError()
+  if not u.endswith('/robots.txt') and f.headers.get_content_type()not in ('text/html','application/xhtml+xml'):raise ValueError('non_html')
   b=f.read(3000001)
-  if len(b)>3000000:raise ValueError()
+  if len(b)>3000000:raise ValueError('oversize')
   return b.decode(f.headers.get_content_charset() or 'utf8','replace')
 def update(old,html,count,mentor=False):
  s=re.sub(r'(?is)<!--.*?-->|<(script|style|nav|footer|noscript|svg|template)\b.*?</\1>',' ',html)
@@ -113,7 +113,7 @@ def run():
  start=time.monotonic()
  def priority(u):
   r=data.get(u,{})
-  return (d[u]!=0,r.get('attempt') or r.get('checked') or '',u)
+  return (u in data,d[u]!=0,r.get('attempt') or r.get('checked') or '',u)
  for u in sorted(d,key=priority):
   host=u.split('/')[0]
   r=data.get(u,{})
@@ -125,8 +125,12 @@ def run():
   groups[host].append(u)
  print('Due:',sum(map(len,groups.values())),flush=True)
  if '--validate' in sys.argv:return
+ def reason(err):
+  if isinstance(err,HTTPError):return 'HTTP_'+str(err.code)
+  if isinstance(err,ValueError):return str(err) if str(err) in ('redirect_review','non_html','oversize') else 'content_review'
+  return type(getattr(err,'reason',err)).__name__
  def scan(pair):
-  if time.monotonic()-start>1050:return
+  if time.monotonic()-start>1330:return
   host,urls=pair;rp=RobotFileParser()
   try:
    try:rp.parse(read(host+'/robots.txt').splitlines())
@@ -135,24 +139,34 @@ def run():
     rp.allow_all=True
    delay=max(2,rp.crawl_delay('PhDStepsMonitor') or 0)
    if delay>30:raise ValueError()
-  except Exception:rp=None
+  except Exception as err:rp=None;policy_error=reason(err)
   for u in urls:
-   if time.monotonic()-start>1050:break
+   if time.monotonic()-start>1330:break
    old=data.get(u,{})
    try:
-    if not rp or not rp.can_fetch('PhDStepsMonitor','https://'+u):raise ValueError()
-    time.sleep(delay);page=read(u);mentor='/researcher/' in u
+    if not rp or not rp.can_fetch('PhDStepsMonitor','https://'+u):
+     data[u]=dict(old,ok=False,attempt=str(today),error='robots_'+policy_error if not rp else 'robots_disallow');continue
+    time.sleep(delay)
+    try:page=read(u)
+    except Exception as transient:
+     if reason(transient) not in ('TimeoutError','ConnectionResetError','HTTP_502','HTTP_503','HTTP_504') or (isinstance(transient,HTTPError) and transient.headers.get('Retry-After')):raise
+     time.sleep(max(8,delay));page=read(u)
+    mentor='/researcher/' in u
     record=update(old,page,d[u],mentor)
     if not mentor:record['review']=candidates(u,page,known)
     data[u]=record
-   except Exception as e:data[u]=dict(old,ok=False,attempt=str(today),error=type(e).__name__)
+   except Exception as e:data[u]=dict(old,ok=False,attempt=str(today),error=reason(e))
  with concurrent.futures.ThreadPoolExecutor(8) as pool:list(pool.map(scan,groups.items()))
  print('Candidate rows',sum(len(v.get('review',[])) for v in data.values()))
  import os
  if os.getenv('GITHUB_STEP_SUMMARY'):
   with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
    print('## PhDSteps · Official sources',file=out)
-   for label,urls in [('Review changes',[u for u in d if data.get(u,{}).get('changed')==str(today)]),('Failed checks',[u for u in d if data.get(u,{}).get('attempt')==str(today)]),('Queued',[u for u in d if u not in data])]:
+   errors=collections.Counter(data[u].get('error','unknown') for u in d if u in data and not data[u].get('ok'))
+   print('Unresolved:',sum(errors.values()),' | Previously unchecked:',sum(u not in data for u in d),file=out)
+   for why,count in errors.most_common():print('-',why,count,file=out)
+   print('Deferred due this run:',sum(u not in data or (data[u].get('attempt') or data[u].get('checked'))!=str(today) for group in groups.values() for u in group),file=out)
+   for label,urls in [('Review changes',[u for u in d if data.get(u,{}).get('changed')==str(today)]),('Failed checks',[u for u in d if u in data and not data[u].get('ok')]),('Queued',[u for u in d if u not in data])]:
     print('###',label,len(urls),file=out)
     for u in urls[:30]:print('- <https://'+re.sub(r'[^a-zA-Z0-9./_?&=%+-]','',u)+'>',file=out)
  path.write_text(json.dumps(data,sort_keys=True,ensure_ascii=False,indent=1)+'\n')
