@@ -33744,7 +33744,7 @@
  },
  "www.tara.tcd.ie/tara8/server/api/core/bitstreams/2f142b18-5475-42cd-906e-9848fadbad8d/content": {
   "attempt": "2026-12-27",
-  "error": "robots_TimeoutError",
+  "error": "HTTP_403",
   "ok": false
  },
  "www.tc.columbia.edu/catalog/academics/departments/mathematics-science-and-technology/mathematics-education/": {
