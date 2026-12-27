@@ -26,7 +26,7 @@ class Limit(HTTPRedirectHandler):
   if urlsplit(u).scheme!='https' or urlsplit(u).netloc!=urlsplit(r.full_url).netloc:raise ValueError('redirect_review')
   return super().redirect_request(r,fp,code,msg,h,u)
 def read(u):
- with build_opener(Limit).open(Request('https://'+u,headers={'User-Agent':'PhDStepsMonitor/1.0 (+https://phdsteps.github.io/)'}),timeout=25) as f:
+ with build_opener(Limit).open(Request('https://'+u,headers={'User-Agent':'PhDStepsMonitor/1.0 (+https://phdsteps.github.io/)'}),timeout=35 if u.endswith('/robots.txt') else 25) as f:
   kind=f.headers.get_content_type()
   if not u.endswith('/robots.txt') and kind not in ('text/html','application/xhtml+xml','application/pdf','application/octet-stream'):raise ValueError('non_html')
   b=f.read(3000001)
@@ -40,7 +40,10 @@ def update(old,html,count,mentor=False):
  s=re.sub(r'(?is)<!--.*?-->|<(script|style|nav|footer|noscript|svg|template)\b.*?</\1>',' ',html)
  s=re.sub(r'(?i)</?(?:p|li|div|h[1-6]|br|tr|section)\b[^>]*>','\n',s)
  s=unescape(re.sub('<[^>]+>',' ',s))
- if len(' '.join(s.split()))<600 or re.search('just a moment|captcha|access denied|page not found|verify you are human|404 not found',s.strip()[:600],re.I):raise ValueError()
+ plain=' '.join(s.split())
+ if re.search('just a moment|captcha|access denied|page not found|verify you are human|404 not found|enable javascript and cookies',plain[:700],re.I):raise ValueError('challenge_or_missing')
+ if len(plain)<600:
+  if len(plain)<300 or not re.search(r'\b(ph\.?\s?d|doctor of philosophy|doctoral)\b',plain,re.I) or not re.search(r'admission requirements|degree requirements|application deadline|graduate credits',plain,re.I):raise ValueError('short_content')
  lines=[' '.join(l.split()) for l in s.splitlines() if re.search('deadline|applications? (open|close|due)|stipend|tuition|admission requirements|eligibility|截止|学费',l,re.I)]
  if mentor:
   lines=[l for l in s.splitlines() if re.search('accepting|supervising|research interests|seeking students|available to supervise|recruiting',l,re.I)]
@@ -105,6 +108,10 @@ def run():
  try:update(baseline,'<p>Access denied</p>',1)
  except ValueError:pass
  else:raise AssertionError('invalid response accepted')
+ for bad in ('<p>PhD Admission requirements</p>', '<p>Verify you are human</p>'+sample):
+  try:update({},bad,1)
+  except ValueError:pass
+  else:raise AssertionError('Invalid page accepted')
  print('Regression checks passed',flush=True)
  known={k.rstrip('/') for k in d}
  # Continue verifying links to projects added by review. Otherwise an approved
@@ -125,7 +132,7 @@ def run():
   host=effective.split('/')[0]
   r=data.get(u,{})
   if u in REPLACEMENTS and r.get('effective')!=effective:r={}
-  elif r.get('attempt')==str(today) and r.get('error') not in ('TimeoutError','URLError','ValueError','HTTPError'):continue
+  elif r.get('attempt')==str(today) and r.get('error') not in ('content_review','robots_TimeoutError','robots_ConnectionResetError','robots_RemoteDisconnected','robots_gaierror','robots_OSError','HTTP_500'):continue
   if not re.fullmatch('[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}',host) or host.endswith(('.internal','.local','.localhost')):continue
   if r.get('attempt')==str(today) and r.get('error') in ('HTTP_403','robots_HTTP_403','HTTP_404','robots_disallow','HTTP_429','robots_HTTP_429','robots_SSLCertVerificationError','redirect_review','robots_redirect_review'):continue
   days=1 if not d[u] or not r.get('ok') else 7
@@ -137,7 +144,7 @@ def run():
  if '--validate' in sys.argv:return
  def reason(err):
   if isinstance(err,HTTPError):return 'HTTP_'+str(err.code)
-  if isinstance(err,ValueError):return str(err) if str(err) in ('redirect_review','non_html','oversize') else 'content_review'
+  if isinstance(err,ValueError):return str(err) if str(err) in ('redirect_review','non_html','oversize','short_content','challenge_or_missing') else 'content_review'
   return type(getattr(err,'reason',err)).__name__
  def scan(pair):
   if time.monotonic()-start>1330:return
