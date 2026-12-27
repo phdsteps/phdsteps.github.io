@@ -6384,24 +6384,44 @@
   ]
  },
  "handbook.uts.edu.au/courses/c02093.html": {
-  "attempt": "2026-12-27",
-  "error": "redirect_review",
-  "ok": false
+  "checked": "2026-12-27",
+  "effective": "www.uts.edu.au/courses/doctor-of-philosophy-phd-thesis-artificial-intelligence",
+  "excerpt": null,
+  "hash": "6a125057399e1387fbb1ecdcb4a2daa7144ebfbd0950dc587155a1a4e0f82419",
+  "manual_review": true,
+  "ok": true,
+  "previous_error": "redirect_review",
+  "review": []
  },
  "handbook.uts.edu.au/courses/c02094.html": {
-  "attempt": "2026-12-27",
-  "error": "redirect_review",
-  "ok": false
+  "checked": "2026-12-27",
+  "effective": "www.uts.edu.au/courses/doctor-of-philosophy-phd-thesis-software-engineering",
+  "excerpt": null,
+  "hash": "6a125057399e1387fbb1ecdcb4a2daa7144ebfbd0950dc587155a1a4e0f82419",
+  "manual_review": true,
+  "ok": true,
+  "previous_error": "redirect_review",
+  "review": []
  },
  "handbook.uts.edu.au/courses/c02095.html": {
-  "attempt": "2026-12-27",
-  "error": "redirect_review",
-  "ok": false
+  "checked": "2026-12-27",
+  "effective": "www.uts.edu.au/courses/doctor-of-philosophy-phd-thesis-engineering",
+  "excerpt": null,
+  "hash": "6a125057399e1387fbb1ecdcb4a2daa7144ebfbd0950dc587155a1a4e0f82419",
+  "manual_review": true,
+  "ok": true,
+  "previous_error": "redirect_review",
+  "review": []
  },
  "handbook.uts.edu.au/courses/c02096.html": {
-  "attempt": "2026-12-27",
-  "error": "redirect_review",
-  "ok": false
+  "checked": "2026-12-27",
+  "effective": "www.uts.edu.au/courses/doctor-of-philosophy-phd-thesis-computer-science",
+  "excerpt": null,
+  "hash": "6a125057399e1387fbb1ecdcb4a2daa7144ebfbd0950dc587155a1a4e0f82419",
+  "manual_review": true,
+  "ok": true,
+  "previous_error": "redirect_review",
+  "review": []
  },
  "hdfs.illinois.edu/academics/graduate-degree": {
   "checked": "2026-12-26",
@@ -12489,8 +12509,10 @@
  },
  "www.ai.hku.hk/programmes/research-based": {
   "attempt": "2026-12-27",
-  "error": "HTTP_404",
-  "ok": false
+  "effective": "ai.hku.hk/index.php/programmes/research-based",
+  "error": "robots_redirect_review",
+  "ok": false,
+  "previous_error": "HTTP_404"
  },
  "www.alliancembs.manchester.ac.uk/study/phd//": {
   "checked": "2026-12-26",
