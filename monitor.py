@@ -25,11 +25,16 @@ class Limit(HTTPRedirectHandler):
   if urlsplit(u).scheme!='https' or urlsplit(u).netloc!=urlsplit(r.full_url).netloc:raise ValueError('redirect_review')
   return super().redirect_request(r,fp,code,msg,h,u)
 def read(u):
- with build_opener(Limit).open(Request('https://'+u,headers={'User-Agent':'PhDStepsMonitor/1.0 (+https://phdsteps.github.io/)'}),timeout=12) as f:
-  if not u.endswith('/robots.txt') and f.headers.get_content_type()not in ('text/html','application/xhtml+xml'):raise ValueError('non_html')
+ with build_opener(Limit).open(Request('https://'+u,headers={'User-Agent':'PhDStepsMonitor/1.0 (+https://phdsteps.github.io/)'}),timeout=25) as f:
+  kind=f.headers.get_content_type()
+  if not u.endswith('/robots.txt') and kind not in ('text/html','application/xhtml+xml','application/pdf','application/octet-stream'):raise ValueError('non_html')
   b=f.read(3000001)
   if len(b)>3000000:raise ValueError('oversize')
-  return b.decode(f.headers.get_content_charset() or 'utf8','replace')
+  if not u.endswith('/robots.txt') and kind in ('application/pdf','application/octet-stream'):
+   if not b.startswith(b'%PDF-') or b'%%EOF' not in b[-2048:]:raise ValueError('non_html')
+   return b
+  try:return b.decode(f.headers.get_content_charset() or 'utf8','replace')
+  except LookupError:return b.decode('utf8','replace')
 def update(old,html,count,mentor=False):
  s=re.sub(r'(?is)<!--.*?-->|<(script|style|nav|footer|noscript|svg|template)\b.*?</\1>',' ',html)
  s=re.sub(r'(?i)</?(?:p|li|div|h[1-6]|br|tr|section)\b[^>]*>','\n',s)
@@ -118,6 +123,7 @@ def run():
   host=u.split('/')[0]
   r=data.get(u,{})
   if not re.fullmatch('[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}',host) or host.endswith(('.internal','.local','.localhost')):continue
+  if r.get('attempt')==str(today) and r.get('error') in ('HTTP_403','robots_HTTP_403','HTTP_404','robots_disallow','HTTP_429','robots_HTTP_429','robots_SSLCertVerificationError','redirect_review','robots_redirect_review'):continue
   days=1 if not d[u] or not r.get('ok') else 7
   if ('/researcher/' in u or 'review' in r) and r.get('ok') and r.get('checked','')>str(today-datetime.timedelta(days=days)):continue
   if '--sample' in sys.argv and sum(map(len,groups.values()))>=5:break
@@ -149,10 +155,17 @@ def run():
     time.sleep(delay)
     try:page=read(u)
     except Exception as transient:
-     if reason(transient) not in ('TimeoutError','ConnectionResetError','HTTP_502','HTTP_503','HTTP_504') or (isinstance(transient,HTTPError) and transient.headers.get('Retry-After')):raise
+     if old.get('error')=='TimeoutError' or time.monotonic()-start>1290 or reason(transient) not in ('TimeoutError','ConnectionResetError','HTTP_502','HTTP_503','HTTP_504') or (isinstance(transient,HTTPError) and transient.headers.get('Retry-After')):raise
      time.sleep(max(8,delay));page=read(u)
     mentor='/researcher/' in u
+    if isinstance(page,bytes):
+     digest=hashlib.sha256(page).hexdigest()
+     record=dict(old,checked=str(today),ok=True,hash=digest,format='PDF',manual_review=True,review=[])
+     if old.get('hash')!=digest:record['changed']=str(today)
+     for key in ('attempt','error','excerpt'):record.pop(key,None)
+     data[u]=record;continue
     record=update(old,page,d[u],mentor)
+    record.pop('manual_review',None);record.pop('format',None)
     if not mentor:record['review']=candidates(u,page,known)
     data[u]=record
    except Exception as e:data[u]=dict(old,ok=False,attempt=str(today),error=reason(e))
@@ -162,6 +175,7 @@ def run():
  if os.getenv('GITHUB_STEP_SUMMARY'):
   with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
    print('## PhDSteps · Official sources',file=out)
+   print('PDF files read, content pending manual verification:',sum(data.get(u,{}).get('format')=='PDF' for u in d),file=out)
    errors=collections.Counter(data[u].get('error','unknown') for u in d if u in data and not data[u].get('ok'))
    print('Unresolved:',sum(errors.values()),' | Previously unchecked:',sum(u not in data for u in d),file=out)
    for why,count in errors.most_common():print('-',why,count,file=out)
