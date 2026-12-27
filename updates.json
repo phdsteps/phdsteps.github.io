@@ -1438,7 +1438,7 @@
  },
  "catalog.cornell.edu/programs/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.gatech.edu/colleges/cos/mathematics/grad/": {
@@ -1501,82 +1501,82 @@
  },
  "catalog.illinois.edu/graduate/aces/human-development-family-studies-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/bus/business-administration-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/education/education-policy-organization-leadership-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/education/educational-psychology-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/engineering/computer-science-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/engineering/industrial-engineering-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/faa/art-history-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/faa/landscape-architecture-phd/index.html": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/faa/musicology-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/biochemistry-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/biophysics-quantitative-biology-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/history-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/italian-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/linguistics-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/mathematics-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/philosophy-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.mit.edu/degree-charts/interdisciplinary-doctoral-statistics/": {
@@ -3471,42 +3471,42 @@
  },
  "catalog.upenn.edu/graduate/perelman-medicine/programs/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/biology-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/chemistry-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/computer-information-science-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/education-policy-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/ethics-legal-studies-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/genomics-computational-biology-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/learning-sciences-technologies-phd/": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "catalog.utexas.edu/graduate/programs/educational-leadership-policy-phd/": {
@@ -11660,7 +11660,7 @@
  },
  "study.nus.edu.sg/arts-and-humanities": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "tec.mx/en/ai/educational-offerings": {
@@ -35051,7 +35051,7 @@
  },
  "www.ub.edu/business-school/?columns=1&font_size=normal&format=pdf&image_size=medium&links=include&pmb-post=321&post-type=page&print-my-blog=1&rendering_wait=0&show_categories=1&show_content=1&show_date=1&show_date_printed=1&show_featured_image=1&show_site_tagline=1&show_site_title=1&show_site_url=1&show_title=1&statuses%5B%5D=publish": {
   "attempt": "2026-12-27",
-  "error": "content_review",
+  "error": "short_content",
   "ok": false
  },
  "www.ub.edu/school-economics/phd-in-economics/": {
