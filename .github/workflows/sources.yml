@@ -32,7 +32,8 @@ jobs:
            cat=old['original']
           
           def norm(u):return u.split('#')[0].rstrip('/')
-          def merge(original,rows):
+          def merge(original,rows,hold=None):
+           if hold is None:hold=[]
            result=[row[:] for row in original]
            index={}
            for i,row in enumerate(result):index.setdefault(norm(row[2]),[]).append(i)
@@ -46,19 +47,19 @@ jobs:
             if not ready:break
             ordered.extend(ready);pending=[r for r in pending if norm(r['source']) not in known]
             known.update(norm(r['target']) for r in ready)
-           skipped+=len(pending)
+           skipped+=len(pending);hold.extend(pending)
            for r in ordered+[r for r in rows if r['kind']!='programme']:
             assert r['state']=='approve'
             text=r['text'];url=r['target'];source=r['source'];key=norm(url)
-            if not 0<len(text)<=240 or any(c in text for c in '<>') or source.split('/')[0]!=url.split('/')[0]:skipped+=1;continue
+            if not 0<len(text)<=240 or any(c in text for c in '<>') or source.split('/')[0]!=url.split('/')[0]:skipped+=1;hold.append(r);continue
             if r['kind']=='programme':
              if key in index:continue
              schools={result[j][0] for j in index.get(norm(source),[])}
-             if len(schools)!=1 or not re.fullmatch(r'[a-zA-Z0-9.-]+/[\w./%-]+',url):skipped+=1;continue
+             if len(schools)!=1 or not re.fullmatch(r'[a-zA-Z0-9.-]+/[\w./%-]+',url):skipped+=1;hold.append(r);continue
              index[key]=[len(result)];result.append([schools.pop(),text,url,1,[],''])
             else:
              ids=index.get(key,[])
-             if len(ids)!=1:skipped+=1;continue
+             if len(ids)!=1:skipped+=1;hold.append(r);continue
              row=result[ids[0]]
              if text not in row[5]:row[5]=(row[5]+' · '+r['kind']+' — '+text).strip(' ·')
            return result,skipped
@@ -94,9 +95,22 @@ jobs:
            assert s.count(marker)==1
            patch='/*approved-funds*/\n{const details='+payload+';for(const entry of funds){const notes=details[entry[3]];if(notes)entry[2]+=" · "+notes.join(" · ")}}\n/*end-approved-funds*/\n'
            s=s.replace(marker,patch+marker)
-          result,n=merge(cat,rows)
+          held=[]
+          result,n=merge(cat,rows,held)
+          assert len(held)==n
+          if n:
+           import os,hashlib
+           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as report:
+            print('### Pending manual reconciliation:',n,file=report)
+            for entry in held:
+             domain=entry['target'].split('/')[0]
+             assert re.fullmatch('[a-zA-Z0-9.-]+',domain)
+             print('-',domain,hashlib.sha256(entry['id'].encode()).hexdigest()[:12],file=report)
+           print('::warning::Unmatched records quarantined. See job summary.')
           print('Merge tests passed. Approved, unmatched, total:',len(rows),n,len(result))
-          assert not n, 'Unresolved approval, previous catalogue retained'
+          assert not any(x not in rows for x in held)
+          safe=[r for r in rows if r not in held]
+          assert merge(cat,safe)==(result,0),'Quarantine affected linked records'
           if len(result)<len(previous) or any(new[:3]!=old[:3] or (old[5] and old[5] not in new[5]) for old,new in zip(previous,result)):
            raise ValueError('Existing catalogue entries changed or lost evidence. Reconcile before removal.')
           if rows or base.exists():
