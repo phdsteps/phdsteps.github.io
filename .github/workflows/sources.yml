@@ -96,7 +96,10 @@ jobs:
            patch='/*approved-funds*/\n{const details='+payload+';for(const entry of funds){const notes=details[entry[3]];if(notes)entry[2]+=" · "+notes.join(" · ")}}\n/*end-approved-funds*/\n'
            s=s.replace(marker,patch+marker)
           held=[]
-          result,n=merge(cat,rows,held)
+          rebuilt,_=merge(cat,rows)
+          if rebuilt[:len(previous)]!=previous:
+           print('::notice::Incremental mode preserves earlier records. Review withdrawals against the approved feed separately.')
+          result,n=merge(previous,rows,held)
           assert len(held)==n
           if n:
            import os,hashlib
@@ -110,9 +113,10 @@ jobs:
           print('Merge tests passed. Approved, unmatched, total:',len(rows),n,len(result))
           assert not any(x not in rows for x in held)
           safe=[r for r in rows if r not in held]
-          assert merge(cat,safe)==(result,0),'Quarantine affected linked records'
+          assert merge(previous,safe)==(result,0),'Quarantine affected linked records'
           if len(result)<len(previous) or any(new[:3]!=old[:3] or (old[5] and old[5] not in new[5]) for old,new in zip(previous,result)):
            raise ValueError('Existing catalogue entries changed or lost evidence. Reconcile before removal.')
+          assert merge(result,safe)==(result,0),'Repeat merge must be idempotent'
           if rows or base.exists():
            base.write_text(json.dumps(dict(original=cat,merged=result),ensure_ascii=False))
            data=json.dumps(result,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').replace('>',r'\u003e')
