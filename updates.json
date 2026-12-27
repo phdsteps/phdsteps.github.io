@@ -7882,9 +7882,14 @@
   "review": []
  },
  "ppgsi.each.usp.br/overview/?lang=en": {
-  "attempt": "2026-12-27",
-  "error": "HTTP_404",
-  "ok": false
+  "checked": "2026-12-27",
+  "effective": "www5.each.usp.br/mestrado-e-doutorado-academico-em-sistemas-de-informacao/",
+  "excerpt": null,
+  "hash": "151837138a2516a0c32656169016f61c152c64a65c5169a2cc4e35d690946361",
+  "manual_review": true,
+  "ok": true,
+  "previous_error": "HTTP_404",
+  "review": []
  },
  "priceschool.usc.edu/academics/doctoral/ph-d-in-public-policy-and-management-ppm/": {
   "checked": "2026-12-26",
@@ -14590,9 +14595,14 @@
   ]
  },
  "www.cs.cmu.edu/degree-type/doctoral": {
-  "attempt": "2026-12-27",
-  "error": "HTTP_404",
-  "ok": false
+  "checked": "2026-12-27",
+  "effective": "www.cs.cmu.edu/education/phd/",
+  "excerpt": null,
+  "hash": "857afc1e47cfa73bb920f43881e90b69cd8129c2462e1a8ac8b14f978ad9767d",
+  "manual_review": true,
+  "ok": true,
+  "previous_error": "HTTP_404",
+  "review": []
  },
  "www.csie.ntu.edu.tw/en/Admission/admiss5": {
   "changed": "2026-12-26",
@@ -14694,9 +14704,14 @@
   "review": []
  },
  "www.educ.cam.ac.uk/about-us/our-people/wegerif": {
-  "attempt": "2026-12-27",
-  "error": "HTTP_404",
-  "ok": false
+  "checked": "2026-12-27",
+  "effective": "faculty.educ.cam.ac.uk/about-us/our-people/wegerif",
+  "excerpt": null,
+  "hash": "2fc03f1a0f1dd77ee1c3caf55a805c76226487f00cdbfb4a1f78f768912a71c4",
+  "manual_review": true,
+  "ok": true,
+  "previous_error": "HTTP_404",
+  "review": []
  },
  "www.education.ox.ac.uk/course/dphil/": {
   "checked": "2026-12-26",
@@ -19611,9 +19626,72 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-language-literacy-education": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b5c0ee18331aa1e9c52d52d4dbbd19e20b0335bd2edd376482f25d54089f5309",
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-language-literacy-education"
+   ],
+   [
+    "degree",
+    "Master’s degree with high standing in a relevant educational discipline",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-language-literacy-education"
+   ],
+   [
+    "degree",
+    "- Master’s degree with high standing in a relevant educational discipline,",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-language-literacy-education"
+   ],
+   [
+    "language",
+    "TOEFL – Test of English as a Foreign Language, minimum score 580 (paper-based) or 237 (computer based), or new minimum TOEFL score of 92 (with a minimum of 22 for each component).",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-language-literacy-education"
+   ],
+   [
+    "language",
+    "IELTS – International English Language Testing System – Academic. Minimum overall band score 7, with no component less than 6.5.",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-language-literacy-education"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-language-literacy-education"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-language-literacy-education"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-language-literacy-education"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $33,776 and median of $31,356 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-language-literacy-education"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Nancy van Groll Doctor of Philosophy in Language and Literacy Education (PhD) Climate-responsive pedagogy in early childhood education",
+    "www.grad.ubc.ca/campus-community/meet-our-students/van-groll-nancy"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-law": {
   "checked": "2026-12-26",
@@ -21986,9 +22064,82 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-women-children-health-sciences": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": "Application Open Date 1 August 2026",
+  "hash": "3720b0e8833e651fdddebcbf4ac235c725ad55d7d76fe2010c7f185f61c3c5b7",
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-women-children-health-sciences"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $44,463 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-women-children-health-sciences"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-women-children-health-sciences"
+   ],
+   [
+    "deadline",
+    "Application Deadline 4 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-women-children-health-sciences"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-women-children-health-sciences"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-women-children-health-sciences"
+   ],
+   [
+    "deadline",
+    "Application Deadline 31 October 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-women-children-health-sciences"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 21 November 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-women-children-health-sciences"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 21 November 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-women-children-health-sciences"
+   ],
+   [
+    "deadline",
+    "Application Deadline 30 April 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-women-children-health-sciences"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 22 May 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-women-children-health-sciences"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 23 May 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-women-children-health-sciences"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-zoology": {
   "checked": "2026-12-27",
@@ -22551,9 +22702,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13445-tomc": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "bd0d3aba7dc7be71b94db3b2288a7f69828fd63c6178de5ac7b9c2db8c4a034d",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13449-dahmen": {
   "checked": "2026-12-27",
@@ -23114,9 +23266,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13689-xia": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13691-firkins": {
   "checked": "2026-12-26",
@@ -23299,9 +23452,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13776-mercer": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13781-ruitenberg": {
   "checked": "2026-12-26",
@@ -30422,9 +30576,14 @@
   ]
  },
  "www.isct.ac.jp/plugins/cms/component_download_file.php?contentsDataId=&contentsId=&fileName=School+of+Computing+Brochure&key=b8c842e4b04a3cbb8c2f2223576a1f01.pdf&pageId=3328&prevId=&type=1": {
-  "attempt": "2026-12-27",
-  "error": "HTTP_404",
-  "ok": false
+  "checked": "2026-12-27",
+  "effective": "www.isct.ac.jp/en/001/about/organizations/school-of-computing",
+  "excerpt": null,
+  "hash": "ce0d62ce35c5b9b596d94861845f62aa856a597f35d9a5318c4d8239e9285a62",
+  "manual_review": true,
+  "ok": true,
+  "previous_error": "HTTP_404",
+  "review": []
  },
  "www.isd.pku.edu.cn/cn/detail.php?id=888": {
   "checked": "2026-12-26",
