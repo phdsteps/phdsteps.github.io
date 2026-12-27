@@ -3461,9 +3461,13 @@
   ]
  },
  "catalog.unc.edu/graduate/schools-departments/economics/economics.pdf": {
-  "attempt": "2026-12-27",
-  "error": "non_html",
-  "ok": false
+  "changed": "2026-12-27",
+  "checked": "2026-12-27",
+  "format": "PDF",
+  "hash": "aacbce361dda93841a31290e0b3609ef223f50bfb02aaf1a16446505d912acba",
+  "manual_review": true,
+  "ok": true,
+  "review": []
  },
  "catalog.upenn.edu/graduate/perelman-medicine/programs/": {
   "attempt": "2026-12-27",
@@ -6674,9 +6678,13 @@
   ]
  },
  "int.korea.ac.kr/kuis_ko/community/notice_gsis.do?articleNo=800809&attachNo=308149&mode=download&totalBoardNo=&totalNoticeYn=N": {
-  "attempt": "2026-12-27",
-  "error": "non_html",
-  "ok": false
+  "changed": "2026-12-27",
+  "checked": "2026-12-27",
+  "format": "PDF",
+  "hash": "b147f46cca39a63142125df34c8d95c78e2041fd5ee7db8f34ec94adc3af2313",
+  "manual_review": true,
+  "ok": true,
+  "review": []
  },
  "int.korea.ac.kr/kuis_ko/grad/requirements.do": {
   "checked": "2026-12-26",
@@ -12476,7 +12484,7 @@
  },
  "www.ai.hku.hk/programmes/research-based": {
   "attempt": "2026-12-27",
-  "error": "robots_TimeoutError",
+  "error": "HTTP_404",
   "ok": false
  },
  "www.alliancembs.manchester.ac.uk/study/phd//": {
@@ -15996,87 +16004,886 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-anthropology": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "2b1d8aa9598e7667c133034972ae50e92143c5392bea43fa8781a869ce37e5a2",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "proposal",
+    "an acceptable research proposal",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-anthropology"
+   ],
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-anthropology"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $48,903 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-anthropology"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-anthropology"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-anthropology"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-anthropology"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $38,440 and median of $39,738 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-anthropology"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Sophie Thomas Doctor of Philosophy in Anthropology (PhD) Policy Reform and New Pathways for Asserting Indigenous Rights Under DRIPA",
+    "www.grad.ubc.ca/campus-community/meet-our-students/thomas-sophie"
+   ],
+   [
+    "programme",
+    "Kelly Thomas Doctor of Philosophy in Anthropology (PhD) Ayahuasca Tourism in Colombia",
+    "www.grad.ubc.ca/campus-community/meet-our-students/thomas-kelly"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-applied-animal-biology": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 15 September 2026",
   "hash": "2cd74d28ca8e23866f5e093ef53ecc0928caa342b0640ff0218e8016513f55f2",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-applied-animal-biology"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-applied-animal-biology"
+   ],
+   [
+    "deadline",
+    "Application Deadline 1 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-applied-animal-biology"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 1 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-applied-animal-biology"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-applied-animal-biology"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-applied-animal-biology"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-applied-animal-biology"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $29,286 and median of $27,991 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-applied-animal-biology"
+   ],
+   [
+    "deadline",
+    "Canadian Applicant Deadline 1 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-applied-animal-biology"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Maya Bodnar Doctor of Philosophy in Applied Animal Biology (PhD) Improving handling methods for laboratory mice",
+    "www.grad.ubc.ca/campus-community/meet-our-students/bodnar-maya"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-art-history": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 15 October 2026",
   "hash": "6895511e3f3ae34211fdccc51e2819daf3748107f55bea1fa2cc2a5e091e731b",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-art-history"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-art-history"
+   ],
+   [
+    "deadline",
+    "Application Deadline 8 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-art-history"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 9 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-art-history"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-art-history"
+   ],
+   [
+    "deadline",
+    "Application Deadline 7 January 2028",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-art-history"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 8 January 2028",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-art-history"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 14 January 2028",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-art-history"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-asian-studies": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "a1d019905f0500514af239843f794c4d1a45f835150e197cd19e72c64398978f",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-asian-studies"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $45,505 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-asian-studies"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-asian-studies"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-asian-studies"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-asian-studies"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $35,319 and median of $34,239 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-asian-studies"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Hok Yau, Tim Pit Doctor of Philosophy in Asian Studies (PhD) Re-story-ation for animal: Animal hi/stories of Hong Kong, 1945 – 2025",
+    "www.grad.ubc.ca/campus-community/meet-our-students/pit-hok-yau-tim"
+   ],
+   [
+    "programme",
+    "Tanzoom Ahmed Doctor of Philosophy in Asian Studies (PhD) Understanding Muslim Women in urban marginalized spaces of South Asia",
+    "www.grad.ubc.ca/campus-community/meet-our-students/ahmed-tanzoom"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-astronomy": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "2c14e957b5e86a311fe19edcae8bf87cb80035c6e159dd63df05009601257ad5",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-astronomy"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $48,603 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-astronomy"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-astronomy"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-astronomy"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-astronomy"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $41,010 and median of $40,411 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-astronomy"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Alan Knee Doctor of Philosophy in Astronomy (PhD) Gravitational waves from eccentric binaries with LIGO and LISA",
+    "www.grad.ubc.ca/campus-community/meet-our-students/knee-alan"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-atmospheric-science": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 1 October 2026",
   "hash": "53ec7a019ba396d8142ee93d8e926aec29548155deaa888f3efc13aea82de588",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-atmospheric-science"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $45,641 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-atmospheric-science"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-atmospheric-science"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-atmospheric-science"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-atmospheric-science"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-atmospheric-science"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 June 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-atmospheric-science"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 June 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-atmospheric-science"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 June 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-atmospheric-science"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Taylor Swift-LaPointe Doctor of Philosophy in Atmospheric Science (PhD) Early season heatwaves: dynamics, trends and predictability",
+    "www.grad.ubc.ca/campus-community/meet-our-students/swift-lapointe-taylor"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-audiology-speech-sciences": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 1 November 2026",
   "hash": "dcce028ba94b92e8041d48d1a67d13bcae44f6e22fd8eddbe965bbf9b4c891dd",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-audiology-speech-sciences"
+   ],
+   [
+    "degree",
+    "An applicant to the doctoral program should have completed a master's degree, typically in audiology and speech sciences, psychology, linguistics, or a related discipline.",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-audiology-speech-sciences"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-audiology-speech-sciences"
+   ],
+   [
+    "deadline",
+    "Application Deadline 1 April 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-audiology-speech-sciences"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 1 April 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-audiology-speech-sciences"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 1 April 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-audiology-speech-sciences"
+   ],
+   [
+    "deadline",
+    "Application Deadline 1 August 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-audiology-speech-sciences"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 1 August 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-audiology-speech-sciences"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 1 August 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-audiology-speech-sciences"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biochemistry-molecular-biology": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 30 September 2026",
   "hash": "9c3259524017e14c10246fa2d6474df8de3ef3bfc7b62b316d6147c1d1fecf60",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biochemistry-molecular-biology"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $47,475 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biochemistry-molecular-biology"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biochemistry-molecular-biology"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biochemistry-molecular-biology"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 30 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biochemistry-molecular-biology"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 30 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biochemistry-molecular-biology"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biochemistry-molecular-biology"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biochemistry-molecular-biology"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $39,758 and median of $39,474 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biochemistry-molecular-biology"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-bioinformatics": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 15 August 2026",
   "hash": "b9c6963f0cffee931dfe05531d6bf47bc9d859849b0b90171cf184dd9953efbb",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-bioinformatics"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $45,054 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-bioinformatics"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-bioinformatics"
+   ],
+   [
+    "deadline",
+    "Application Deadline 4 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-bioinformatics"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 4 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-bioinformatics"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-bioinformatics"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-bioinformatics"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-bioinformatics"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $35,959 and median of $36,527 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-bioinformatics"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biomedical-engineering": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 15 October 2026",
   "hash": "8e493f7e33f525c6ad5711ec31fde8e7d9d0dc4aa73bbf5d5b9830a6acd6dc3b",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biomedical-engineering"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $48,542 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biomedical-engineering"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biomedical-engineering"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biomedical-engineering"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biomedical-engineering"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biomedical-engineering"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biomedical-engineering"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biomedical-engineering"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $42,124 and median of $39,307 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-biomedical-engineering"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Amir Rad Doctor of Philosophy in Biomedical Engineering (PhD) Next-Generation AI-Enabled Multimodal Wearable",
+    "www.grad.ubc.ca/campus-community/meet-our-students/rad-amir"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-botany": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 20 September 2026",
   "hash": "b5d5e53df93109e271c17dc2675e469b9ed836e392433eecc25f4a6916204d4d",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-botany"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $42,665 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-botany"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-botany"
+   ],
+   [
+    "deadline",
+    "Application Deadline 10 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-botany"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-botany"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 20 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-botany"
+   ],
+   [
+    "deadline",
+    "Application Deadline 1 July 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-botany"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 5 July 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-botany"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 July 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-botany"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Mahara Mtawali Doctor of Philosophy in Botany (PhD) Mitochondrial Evolution in Apicomplexan Parasites",
+    "www.grad.ubc.ca/campus-community/meet-our-students/mtawali-mahara"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-accounting": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 1 September 2026",
   "hash": "ea2a5915a251a662b9edff499f6c21faf9b6edcff2d9bffa602a1b77474c38ba",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-accounting"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-accounting"
+   ],
+   [
+    "deadline",
+    "Application Deadline 31 December 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-accounting"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 10 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-accounting"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-accounting"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-accounting"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-accounting"
+   ],
+   [
+    "deadline",
+    "Canadian Applicant Deadline 31 December 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-accounting"
+   ],
+   [
+    "deadline",
+    "International Applicant Deadline 31 December 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-accounting"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-finance": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": "Application Open Date 1 September 2026",
+  "hash": "e5bf61efb4a9c4100d87b31d05dfcc3d6e56c9d250a616cc00152c7ac22ab033",
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-finance"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $54,692 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-finance"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-finance"
+   ],
+   [
+    "deadline",
+    "Application Deadline 31 December 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-finance"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 10 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-finance"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-finance"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-finance"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-finance"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $44,979 and median of $43,404 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-finance"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-management-information-systems": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 1 September 2026",
   "hash": "8c6911b2d7da740b96e0c870a535ec115aee85643947ab9c959662a93316d42b",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-management-information-systems"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $53,005 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-management-information-systems"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-management-information-systems"
+   ],
+   [
+    "deadline",
+    "Application Deadline 31 December 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-management-information-systems"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 10 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-management-information-systems"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-management-information-systems"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-management-information-systems"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-management-information-systems"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $46,015 and median of $43,591 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-management-information-systems"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-management-science": {
   "checked": "2026-12-26",
@@ -16142,16 +16949,130 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-marketing-behavioural-science": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 1 September 2026",
   "hash": "f61323a03830aaaa60b83cf533763b2ed93538929f23b000463a4eb410595183",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-marketing-behavioural-science"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $52,991 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-marketing-behavioural-science"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-marketing-behavioural-science"
+   ],
+   [
+    "deadline",
+    "Application Deadline 31 December 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-marketing-behavioural-science"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 10 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-marketing-behavioural-science"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-marketing-behavioural-science"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-marketing-behavioural-science"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-marketing-behavioural-science"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $44,051 and median of $42,769 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-marketing-behavioural-science"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-organizational-behaviour": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 1 September 2026",
   "hash": "16eb8796c246689cd6e99182e2bb4341240b5e406b4f42bc2c1b6795c5d3c424",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-organizational-behaviour"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $54,818 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-organizational-behaviour"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-organizational-behaviour"
+   ],
+   [
+    "deadline",
+    "Application Deadline 31 December 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-organizational-behaviour"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 10 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-organizational-behaviour"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-organizational-behaviour"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-organizational-behaviour"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-organizational-behaviour"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $47,264 and median of $43,510 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-organizational-behaviour"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-strategy-business-economics": {
   "checked": "2026-12-26",
@@ -16217,34 +17138,314 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-transportation-logistics": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "bd37ce5392a48137e1d66feeefde7db268f29a83dd63ac1d11e5dffa0e2ee632",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-transportation-logistics"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-transportation-logistics"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-transportation-logistics"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-transportation-logistics"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-urban-land-economics": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 1 September 2026",
   "hash": "ea2a5915a251a662b9edff499f6c21faf9b6edcff2d9bffa602a1b77474c38ba",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-urban-land-economics"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-urban-land-economics"
+   ],
+   [
+    "deadline",
+    "Application Deadline 31 December 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-urban-land-economics"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 10 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-urban-land-economics"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-urban-land-economics"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-urban-land-economics"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-urban-land-economics"
+   ],
+   [
+    "deadline",
+    "Canadian Applicant Deadline 31 December 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-urban-land-economics"
+   ],
+   [
+    "deadline",
+    "International Applicant Deadline 31 December 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-business-administration-urban-land-economics"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-cell-developmental-biology": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 30 September 2026",
   "hash": "803654b34a7d81f0ee14ccf0b38a69800d3eabb1d7e1a90de7376231c475179b",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-cell-developmental-biology"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $40,461 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-cell-developmental-biology"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-cell-developmental-biology"
+   ],
+   [
+    "deadline",
+    "Application Deadline 31 March 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-cell-developmental-biology"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 April 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-cell-developmental-biology"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 April 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-cell-developmental-biology"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-cell-developmental-biology"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-cell-developmental-biology"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $33,503 and median of $34,687 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-cell-developmental-biology"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Ekaterina Filatov Doctor of Philosophy in Cell and Developmental Biology (PhD) Regulatory T cell migration to stem cell-derived islets",
+    "www.grad.ubc.ca/campus-community/meet-our-students/filatov-ekaterina"
+   ],
+   [
+    "programme",
+    "Jeffrey Lin Doctor of Philosophy in Cell and Developmental Biology (PhD) Role of insulin in pancreatic cancer progression",
+    "www.grad.ubc.ca/campus-community/meet-our-students/lin-jeffrey"
+   ],
+   [
+    "programme",
+    "Stephanie Xie Doctor of Philosophy in Cell and Developmental Biology (PhD) The role of stress hormones on lip fusion",
+    "www.grad.ubc.ca/campus-community/meet-our-students/xie-stephanie"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemical-biological-engineering": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 1 September 2026",
   "hash": "cd477a136d5e0fe3605320648ea4db45aaeb884b27fa69af031c693a3f5f6750",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemical-biological-engineering"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemical-biological-engineering"
+   ],
+   [
+    "deadline",
+    "Application Deadline 1 December 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemical-biological-engineering"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 1 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemical-biological-engineering"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 1 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemical-biological-engineering"
+   ],
+   [
+    "deadline",
+    "Application Deadline 1 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemical-biological-engineering"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 1 April 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemical-biological-engineering"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 1 April 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemical-biological-engineering"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemistry": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-27",
   "excerpt": "Applications Close December 01 2026 for our top scholarships and to be eligible for an in-person visit of our department.",
   "hash": "161b747b1c8e9260a6fa06e735709ad77a95b0c1f3ee0ee2ccde777820f56598",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "deadline",
+    "Applications Close December 01 2026 for our top scholarships and to be eligible for an in-person visit of our department.",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemistry"
+   ],
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemistry"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemistry"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemistry"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 March 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemistry"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 March 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemistry"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemistry"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemistry"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $32,327 and median of $29,904 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-chemistry"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Gurcharan Uppal Doctor of Philosophy in Chemistry (PhD) Separating and characterizing atmospheric ice nucleating substances",
+    "www.grad.ubc.ca/campus-community/meet-our-students/uppal-gurcharan"
+   ],
+   [
+    "programme",
+    "Connor Durfy Doctor of Philosophy in Chemistry (PhD) Developing homogenous electrocatalysts for carbon dioxide conversion",
+    "www.grad.ubc.ca/campus-community/meet-our-students/durfy-connor"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-cinema-media-studies": {
   "checked": "2026-12-26",
@@ -16368,10 +17569,52 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-classics": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "71a641254031e045248406163f6c8214cdb573705e299ad94fea09cfcb5c8720",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-classics"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-classics"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-classics"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-classics"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $25,965 and median of $26,470 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-classics"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Alex Hagler Doctor of Philosophy in Classics (PhD) The Ritual of Eating: Sacred and Everyday Meals in Roman Britain",
+    "www.grad.ubc.ca/campus-community/meet-our-students/hagler-alex"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-computer-science": {
   "checked": "2026-12-26",
@@ -16437,16 +17680,125 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-counselling-psychology": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "f0b9f35a8eb61baf94f06cdeb302718382ee06c6207cbb66abb2aa3d816706be",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-counselling-psychology"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-counselling-psychology"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-counselling-psychology"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-counselling-psychology"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $32,013 and median of $27,785 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-counselling-psychology"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Johanna Mickelson Doctor of Philosophy in Counselling Psychology (PhD) Therapist Responsiveness",
+    "www.grad.ubc.ca/campus-community/meet-our-students/mickelson-johanna"
+   ],
+   [
+    "programme",
+    "Alejandra Botia Doctor of Philosophy in Counselling Psychology (PhD) The role of peer support in eating disorders recovery",
+    "www.grad.ubc.ca/campus-community/meet-our-students/botia-alejandra"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 29 October 2026",
   "hash": "7bebd4539ac106ae4cc6479c72bd0997ece533047055bb92379416c1c615c879",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $41,904 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science"
+   ],
+   [
+    "deadline",
+    "Application Deadline 28 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 28 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 6 March 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $27,616 and median of $36,280 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Isra Ibrahim Doctor of Philosophy in Craniofacial Science (PhD) The role of small Rho GTPases in normal and abnormal lip fusion",
+    "www.grad.ubc.ca/campus-community/meet-our-students/ibrahim-isra"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-craniofacial-science-diploma-endodontics": {
   "checked": "2026-12-26",
@@ -16792,10 +18144,67 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-design-technology-society": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 1 October 2026",
   "hash": "b5e0eca7c148128d53c2120ff1ad46825643b25bccfce44b40c41e0e21b313f2",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-design-technology-society"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-design-technology-society"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-design-technology-society"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-design-technology-society"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-design-technology-society"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-design-technology-society"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-design-technology-society"
+   ],
+   [
+    "deadline",
+    "Canadian Applicant Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-design-technology-society"
+   ],
+   [
+    "deadline",
+    "International Applicant Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-design-technology-society"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-economics": {
   "checked": "2026-12-26",
@@ -16866,10 +18275,52 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-educational-studies": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "506dd81c24ea68924e2298fe2d2cc25feaf39e9896928f0120352aee6eb782af",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-educational-studies"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-educational-studies"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-educational-studies"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-educational-studies"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $33,139 and median of $29,225 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-educational-studies"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Mahfida Tahniat Doctor of Philosophy in Educational Studies (PhD) Connecting Place-rooted Pedagogies to Global Climate Justice",
+    "www.grad.ubc.ca/campus-community/meet-our-students/tahniat-mahfida"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-electrical-computer-engineering": {
   "checked": "2026-12-26",
@@ -16940,16 +18391,165 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-english": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 14 October 2026",
   "hash": "c74ddf17ea5f5e2d23bf00d8db5cf7a0b0d1874c082e3c281d6b1d67719f874d",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-english"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $44,556 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-english"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-english"
+   ],
+   [
+    "deadline",
+    "Application Deadline 6 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-english"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 6 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-english"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 10 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-english"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-english"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-english"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $36,264 and median of $35,747 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-english"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Trishala Dutta Doctor of Philosophy in English (PhD) Where We Labor, Where We Rest: Mapping an Exhausted Commons",
+    "www.grad.ubc.ca/campus-community/meet-our-students/dutta-trishala"
+   ],
+   [
+    "programme",
+    "Julian Quigg Doctor of Philosophy in English (PhD) Representations of Queerness on the Post-Reformation English Stage",
+    "www.grad.ubc.ca/campus-community/meet-our-students/quigg-julian"
+   ],
+   [
+    "programme",
+    "Leah Alfred-Olmedo Doctor of Philosophy in English (PhD) The Indigenous monstrous & the monstrous Indigenous",
+    "www.grad.ubc.ca/campus-community/meet-our-students/alfred-olmedo-leah"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-experimental-medicine": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 1 May 2026",
   "hash": "0b5be2d7b79b0b2da24f5e78227aa120833dcceb1b54bc24d0929716faea9fef",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-experimental-medicine"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $44,106 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-experimental-medicine"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-experimental-medicine"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-experimental-medicine"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-experimental-medicine"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-experimental-medicine"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 November 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-experimental-medicine"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 30 November 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-experimental-medicine"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 7 December 2026",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-experimental-medicine"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 May 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-experimental-medicine"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 31 May 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-experimental-medicine"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 31 May 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-experimental-medicine"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Melody Cheng Doctor of Philosophy in Experimental Medicine (PhD) Harnessing Regenerative Medicine to Model Type One Diabetes in a Dish",
+    "www.grad.ubc.ca/campus-community/meet-our-students/cheng-melody"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-food-science": {
   "checked": "2026-12-26",
@@ -17015,10 +18615,72 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-forestry": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 1 October 2026",
   "hash": "7307aa04f81a6b42e70c076b25c5ec0dc099fdaa818aad1bccd3dca847af61d7",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-forestry"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $44,166 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-forestry"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-forestry"
+   ],
+   [
+    "deadline",
+    "Application Deadline 1 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-forestry"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 1 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-forestry"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 10 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-forestry"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-forestry"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-forestry"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $34,192 and median of $34,113 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-forestry"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Simon Coats Doctor of Philosophy in Forestry (PhD) Impacts of Shrubification and Fire on Mbay (Dall Sheep)",
+    "www.grad.ubc.ca/campus-community/meet-our-students/coats-simon"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-french": {
   "checked": "2026-12-26",
@@ -17117,10 +18779,57 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-genome-science-technology": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "10192a167e4022dada515eb4586aa7cd9ece591a8c3c08aec30d9354a9a3c2c3",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-genome-science-technology"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $44,618 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-genome-science-technology"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-genome-science-technology"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-genome-science-technology"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-genome-science-technology"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $36,477 and median of $37,777 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-genome-science-technology"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Icíar Fernández Boyano Doctor of Philosophy in Genome Science and Technology (PhD) Redefining preeclampsia in the placenta",
+    "www.grad.ubc.ca/campus-community/meet-our-students/fernandez-boyano-iciar"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geography": {
   "checked": "2026-12-26",
@@ -17239,16 +18948,130 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geological-sciences": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 1 October 2026",
   "hash": "f3be4924cec7642396d07f75c5e9f969006697ad8ba9112b0bcef7fc32d57b8c",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geological-sciences"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $43,694 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geological-sciences"
+   ],
+   [
+    "degree",
+    "Students admitted to the Ph.D. degree program normally possess a master's degree in an area of science or applied science, with clear evidence of research ability or potential.",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geological-sciences"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geological-sciences"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geological-sciences"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geological-sciences"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geological-sciences"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 June 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geological-sciences"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 June 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geological-sciences"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geophysics": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 1 October 2026",
   "hash": "2e9d89105424f24b0222818d4ecfcbbc0156b4beeccff2058e00e941689d3397",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geophysics"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $51,305 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geophysics"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geophysics"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geophysics"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geophysics"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geophysics"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 June 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geophysics"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 June 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geophysics"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 June 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-geophysics"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-germanic-studies": {
   "checked": "2026-12-26",
@@ -17425,22 +19248,173 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-development-learning-culture": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "4542ff18f9816205ba3ada5a0bf3ebe2a379773fab33638e9cb1677046f232b5",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-development-learning-culture"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-development-learning-culture"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-development-learning-culture"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-development-learning-culture"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Cassandra Hesse Doctor of Philosophy in Human Development, Learning, and Culture (PhD) The influence of pornography on adolescents",
+    "www.grad.ubc.ca/campus-community/meet-our-students/hesse-cassandra"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-nutrition": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 15 September 2026",
   "hash": "decd6c065d10cab3652f5108aa74b94e7ba10b0edb346d0f0efbb04c47adcd8b",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-nutrition"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $44,268 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-nutrition"
+   ],
+   [
+    "degree",
+    "Applicants for the Ph.D. degree must ordinarily hold a First Class Master's degree in Nutrition with a standing of \"A\", and a Bachelor's degree with the above academic standing in Nutrition or a related science.",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-nutrition"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-nutrition"
+   ],
+   [
+    "deadline",
+    "Application Deadline 1 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-nutrition"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 1 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-nutrition"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-nutrition"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-nutrition"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-human-nutrition"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-integrated-studies-land-food-systems": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 15 September 2026",
   "hash": "7a48584bc16fa972eadd41a807be9bf85653cc8bd101d66dc3fcd00634687c64",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-integrated-studies-land-food-systems"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $50,741 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-integrated-studies-land-food-systems"
+   ],
+   [
+    "degree",
+    "2-year Master's degree plus 4-year Bachelor degree",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-integrated-studies-land-food-systems"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-integrated-studies-land-food-systems"
+   ],
+   [
+    "deadline",
+    "Application Deadline 1 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-integrated-studies-land-food-systems"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 1 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-integrated-studies-land-food-systems"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-integrated-studies-land-food-systems"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-integrated-studies-land-food-systems"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-integrated-studies-land-food-systems"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-interdisciplinary-oncology": {
   "checked": "2026-12-26",
@@ -17637,7 +19611,7 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-language-literacy-education": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "TimeoutError",
   "ok": false
  },
@@ -17690,10 +19664,52 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-library-archival-information-studies": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "8ebb3d4cea3423c2d7b4a40e889f7a9facb40c8071a1e053ee92e22ea90e2633",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-library-archival-information-studies"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $50,527 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-library-archival-information-studies"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-library-archival-information-studies"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-library-archival-information-studies"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-library-archival-information-studies"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $40,296 and median of $41,803 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-library-archival-information-studies"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-linguistics": {
   "checked": "2026-12-26",
@@ -17847,10 +19863,72 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mathematics": {
-  "checked": "2026-12-23",
-  "excerpt": "Application Open Date 1 October 2026",
-  "hash": "a46d4b3191f0714f2434cc5252d39a4c0b6e7c1092067501833c2cf412a4c1f6",
-  "ok": true
+  "changed": "2026-12-27",
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "f2c61014756296e938283c6b9c584f7cdb370711e6f5a2f35c5803ea75300a8d",
+  "history": [
+   {
+    "after": null,
+    "before": "Application Open Date 1 October 2026",
+    "date": "2026-12-27",
+    "prior_hash": "a46d4b3191f0714f2434cc5252d39a4c0b6e7c1092067501833c2cf412a4c1f6"
+   }
+  ],
+  "ok": true,
+  "previous": "Application Open Date 1 October 2026",
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mathematics"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $43,514 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mathematics"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mathematics"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mathematics"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mathematics"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $35,585 and median of $33,995 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mathematics"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Ana Mucalica Doctor of Philosophy in Mathematics (PhD) Interaction of drug nano-carriers with particle-laden blood flow",
+    "www.grad.ubc.ca/campus-community/meet-our-students/mucalica-ana"
+   ],
+   [
+    "programme",
+    "Pardis Semnani Doctor of Philosophy in Mathematics (PhD) Causal Inference and Density Estimation",
+    "www.grad.ubc.ca/campus-community/meet-our-students/semnani-pardis"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-measurement-evaluation-research-methodology": {
   "checked": "2026-12-26",
@@ -17891,26 +19969,261 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mechanical-engineering": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": "Application Open Date 15 September 2026",
+  "hash": "725848fba06c3c0bfae76ae1945ce676fcd6691e9e75708e7ab27a4c26a9aac4",
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mechanical-engineering"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $48,138 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mechanical-engineering"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mechanical-engineering"
+   ],
+   [
+    "deadline",
+    "Application Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mechanical-engineering"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mechanical-engineering"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mechanical-engineering"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mechanical-engineering"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mechanical-engineering"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $37,207 and median of $37,256 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-mechanical-engineering"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Arash Mousemi Doctor of Philosophy in Mechanical Engineering (PhD) Numerical simulation of turbulent reactive flows",
+    "www.grad.ubc.ca/campus-community/meet-our-students/mousemi-arash"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 15 November 2026",
   "hash": "a276222cd89df41d5cf6070aec8891d8dd67e9014941b9fe20572a895acc2225",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $44,936 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 May 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 May 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 May 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Marie Johns Doctor of Philosophy in Medical Genetics (PhD) Elucidating neurovascular pathophysiology in Alzheimer’s disease",
+    "www.grad.ubc.ca/campus-community/meet-our-students/johns-marie"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics-genetic-genomic-counselling": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": "Application Open Date 1 November 2026",
+  "hash": "08ec5a47bbbbd55ac8615bbb831c4c471fd02f2066d0c29a63a176b6dd073d12",
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics-genetic-genomic-counselling"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics-genetic-genomic-counselling"
+   ],
+   [
+    "deadline",
+    "Application Deadline 1 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics-genetic-genomic-counselling"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 1 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics-genetic-genomic-counselling"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 1 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics-genetic-genomic-counselling"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics-genetic-genomic-counselling"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics-genetic-genomic-counselling"
+   ],
+   [
+    "deadline",
+    "Canadian Applicant Deadline 1 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics-genetic-genomic-counselling"
+   ],
+   [
+    "deadline",
+    "International Applicant Deadline 1 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-genetics-genetic-genomic-counselling"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-physics": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "867a4fbd9d4c27aaf49bda4b487d9fdbc6cb3f94fbfebe6dbe85e15f62c2c13b",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-physics"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $44,815 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-physics"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-physics"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-physics"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-physics"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $27,796 and median of $34,921 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-medical-physics"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Lorna Tu Doctor of Philosophy in Medical Physics (PhD) Predicting lung cancer recurrence after radiotherapy",
+    "www.grad.ubc.ca/campus-community/meet-our-students/tu-lorna"
+   ],
+   [
+    "programme",
+    "Aria Malhotra Doctor of Philosophy in Medical Physics (PhD) Predicting severe skin reactions in breast radiation therapy",
+    "www.grad.ubc.ca/campus-community/meet-our-students/malhotra-aria"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-microbiology-immunology": {
   "checked": "2026-12-26",
@@ -18059,10 +20372,57 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-music-ethnomusicology": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "32abfc647b81eae6cac64529206a8712f032365dc26172aa37c568c166071163",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,738.52 | International: 10,081.65",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-music-ethnomusicology"
+   ],
+   [
+    "degree",
+    "A Master's degree or equivalent",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-music-ethnomusicology"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-music-ethnomusicology"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-music-ethnomusicology"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-music-ethnomusicology"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $30,377 and median of $28,264 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-music-ethnomusicology"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Sherryl Sewepagaham Doctor of Philosophy in Music, Emphasis in Ethnomusicology (PhD) kîwîtin wacistona (Northern Nests) Song Project",
+    "www.grad.ubc.ca/campus-community/meet-our-students/sewepagaham-sherryl"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-music-historical-musicology": {
   "checked": "2026-12-26",
@@ -18257,10 +20617,67 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-oceanography": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 1 October 2026",
   "hash": "898ce8f1b7ea87c1d099ba64b00e41ebaabcabf5eddb7efc30ede0e54dadff62",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-oceanography"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $45,456 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-oceanography"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-oceanography"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-oceanography"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-oceanography"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-oceanography"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 June 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-oceanography"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 June 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-oceanography"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 June 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-oceanography"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-oceans-fisheries": {
   "checked": "2026-12-26",
@@ -18477,16 +20894,125 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-pharmacology": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 14 August 2026",
   "hash": "4863e210ba84c1f2b31dafd70baa8cd053b31ef05938ddd16710b32592bdaf2e",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-pharmacology"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-pharmacology"
+   ],
+   [
+    "deadline",
+    "Application Deadline 31 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-pharmacology"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 1 March 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-pharmacology"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 1 March 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-pharmacology"
+   ],
+   [
+    "deadline",
+    "Application Deadline 3 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-pharmacology"
+   ],
+   [
+    "deadline",
+    "Application Deadline 31 March 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-pharmacology"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 1 May 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-pharmacology"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 1 May 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-pharmacology"
+   ],
+   [
+    "deadline",
+    "Application Deadline 28 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-pharmacology"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-philosophy": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 14 October 2026",
   "hash": "b5fa63a8a0189a82629b1b2ae2fbd9c9e6effe69088b971c203903bf585a5e82",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-philosophy"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $47,978 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-philosophy"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-philosophy"
+   ],
+   [
+    "deadline",
+    "Application Deadline 6 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-philosophy"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 6 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-philosophy"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 12 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-philosophy"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Chrysogonus Okwenna Doctor of Philosophy in Philosophy (PhD) From Blame to Repair: Social Responsibility and the Culture of Addiction",
+    "www.grad.ubc.ca/campus-community/meet-our-students/okwenna-chrysogonus"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-physics": {
   "checked": "2026-12-26",
@@ -18537,9 +21063,67 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-planning": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": "Application Open Date 5 October 2026",
+  "hash": "cef2b68a8b18eeb1038083283d84745081ac6cf1aac4a2300a891204af3e2928",
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-planning"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $65,307 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-planning"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-planning"
+   ],
+   [
+    "deadline",
+    "Application Deadline 11 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-planning"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 11 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-planning"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 11 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-planning"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-planning"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-planning"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $53,281 and median of $54,533 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-planning"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-plant-science": {
   "checked": "2026-12-26",
@@ -18658,10 +21242,67 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-population-public-health": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 15 November 2026",
   "hash": "e54e0582690c1e23997ae4d06a7b832cacae378bd680d9d6978c774975848c60",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-population-public-health"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $43,502 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-population-public-health"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-population-public-health"
+   ],
+   [
+    "deadline",
+    "Application Deadline 7 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-population-public-health"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 7 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-population-public-health"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 14 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-population-public-health"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-population-public-health"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-population-public-health"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $38,247 and median of $36,708 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-population-public-health"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-psychology": {
   "checked": "2026-12-26",
@@ -18722,10 +21363,67 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-rehabilitation-sciences": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 16 June 2026",
   "hash": "9e6dc8f7ddc5b4e93d8e12683fb550e785d3baa148ac4f43690fe06a998f614e",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-rehabilitation-sciences"
+   ],
+   [
+    "degree",
+    "Completion of a recognized baccalaureate degree and thesis-based master’s degree in Rehabilitation Sciences, or other related field.",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-rehabilitation-sciences"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-rehabilitation-sciences"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-rehabilitation-sciences"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-rehabilitation-sciences"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-rehabilitation-sciences"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 October 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-rehabilitation-sciences"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 October 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-rehabilitation-sciences"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 15 October 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-rehabilitation-sciences"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-religious-studies": {
   "checked": "2026-12-26",
@@ -18766,10 +21464,62 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-resources-environment-sustainability": {
-  "checked": "2026-12-25",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "f5715ab3682346b025306afaa41dd75f338758f4c233428f7b0c165aaec3a69d",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-resources-environment-sustainability"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $47,325 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-resources-environment-sustainability"
+   ],
+   [
+    "degree",
+    "RES does not admit applicants to the PhD program unless they have completed a thesis-based master's degree prior to the RES PhD program start.",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-resources-environment-sustainability"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-resources-environment-sustainability"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-resources-environment-sustainability"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-resources-environment-sustainability"
+   ],
+   [
+    "funding",
+    "Other funding opportunities for PhD applicants may come from UBC’s Four Year Doctoral Fellowship (4YF) : an $18,200 stipend plus full tuition coverage per year, for four consecutive years.",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-resources-environment-sustainability"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $35,131 and median of $36,839 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-resources-environment-sustainability"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-school-applied-child-psychology": {
   "checked": "2026-12-26",
@@ -19100,27 +21850,213 @@
   ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-teaching-english-second-language": {
-  "checked": "2026-12-24",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "67173b8ca3eeb54676f0a2d594bfbc8abb562e2f2435b0be41ae70a2298f4f96",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-teaching-english-second-language"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $57,002 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-teaching-english-second-language"
+   ],
+   [
+    "degree",
+    "Master’s degree with high standing in a relevant educational discipline",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-teaching-english-second-language"
+   ],
+   [
+    "degree",
+    "Master’s degree with high standing in a relevant educational discipline.",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-teaching-english-second-language"
+   ],
+   [
+    "language",
+    "TOEFL – Test of English as a Foreign Language, minimum score 580 (paper-based) or 237 (computer based), or new minimum TOEFL score of 92 (with a minimum of 22 for each component).",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-teaching-english-second-language"
+   ],
+   [
+    "language",
+    "IELTS – International English Language Testing System – Academic. Minimum overall band score 7, with no component less than 6.5.",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-teaching-english-second-language"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-teaching-english-second-language"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-teaching-english-second-language"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-teaching-english-second-language"
+   ],
+   [
+    "funding",
+    "This results in a net balance (any funding provided to the student minus tuition and fees) mean of $39,120 and median of $45,736 .",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-teaching-english-second-language"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-theatre": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 25 September 2026",
   "hash": "8bc10d6a2b7f5a6f3fe4f5884a80080497f0c3c301ed1c268d6dfd7c9feb4c76",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-theatre"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-theatre"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-theatre"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 2 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-theatre"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 2 February 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-theatre"
+   ],
+   [
+    "funding",
+    "Tuition per installment $1,951.09 $3,427.76",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-theatre"
+   ],
+   [
+    "funding",
+    "Int. Tuition Award (ITA) per year ( for eligible individuals ) $3,200.00 (-)",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-theatre"
+   ],
+   [
+    "deadline",
+    "Canadian Applicant Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-theatre"
+   ],
+   [
+    "deadline",
+    "International Applicant Deadline 15 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-theatre"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Stephen Oppong Doctor of Philosophy in Theatre (PhD) 21st century receptions of classical greek theatre in Africa.",
+    "www.grad.ubc.ca/campus-community/meet-our-students/oppong-stephen"
+   ]
+  ]
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-women-children-health-sciences": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "TimeoutError",
   "ok": false
  },
  "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-zoology": {
-  "checked": "2026-12-23",
+  "checked": "2026-12-27",
   "excerpt": "Application Open Date 1 September 2026",
   "hash": "5b822b31e44897eabb3c099f2574325e6698e154f28292ebcd1e810b350cc85d",
-  "ok": true
+  "ok": true,
+  "review": [
+   [
+    "funding",
+    "Tuition (First Year) Domestic: 5,853.27 | International: 10,283.28",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-zoology"
+   ],
+   [
+    "funding",
+    "Median Funding 50% of students receive $46,168 or more funding in each of the first four years, before tuition and fees",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-zoology"
+   ],
+   [
+    "deadline",
+    "2) Meet Deadlines",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-zoology"
+   ],
+   [
+    "deadline",
+    "Application Deadline 4 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-zoology"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 4 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-zoology"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 10 January 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-zoology"
+   ],
+   [
+    "deadline",
+    "Application Deadline 15 July 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-zoology"
+   ],
+   [
+    "deadline",
+    "Transcript Deadline 15 July 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-zoology"
+   ],
+   [
+    "deadline",
+    "Referee Deadline 31 July 2027",
+    "www.grad.ubc.ca/prospective-students/graduate-degree-programs/phd-zoology"
+   ],
+   [
+    "programme",
+    "PhD Applicants Hub",
+    "www.grad.ubc.ca/prospective-students/phd"
+   ],
+   [
+    "programme",
+    "Minimum Funding Policy for PhD Students",
+    "www.grad.ubc.ca/awards/minimum-funding-policy-phd-students"
+   ],
+   [
+    "programme",
+    "Yasmine McDonough Doctor of Philosophy in Zoology (PhD) Impacts of within- and between-individual heterogeneity on evolution",
+    "www.grad.ubc.ca/campus-community/meet-our-students/mcdonough-yasmine"
+   ]
+  ]
  },
  "www.grad.ubc.ca/researcher/110336-dunn": {
   "checked": "2026-12-26",
@@ -19441,9 +22377,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13380-dick": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13385-carleton": {
   "checked": "2026-12-26",
@@ -19530,9 +22467,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13420-lundholm": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "4c456b9542edfcc892aac4a82f10ac52c48639d08a0932c7755df5cb8ef68e0a",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13421-ellis": {
   "checked": "2026-12-26",
@@ -19613,14 +22551,15 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13445-tomc": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "TimeoutError",
   "ok": false
  },
  "www.grad.ubc.ca/researcher/13449-dahmen": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "02065602f64ef77f4dc60147348ae7f27dbab1212f7842e1bacf81a663e3f63f",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13452-hinshaw": {
   "checked": "2026-12-26",
@@ -19659,9 +22598,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13473-shapka": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13474-overall": {
   "checked": "2026-12-26",
@@ -19676,9 +22616,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13482-johnson": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13484-englezos": {
   "checked": "2026-12-26",
@@ -19777,9 +22718,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13526-hare": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "bb64b80ba8e0e2ed1506f1c3257080244fa617345781bc94a9fc0dbf5dc04d77",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13527-ries": {
   "checked": "2026-12-26",
@@ -19872,9 +22814,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13554-rocha-perkerwicz": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13556-handy": {
   "checked": "2026-12-26",
@@ -19895,9 +22838,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13561-li": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "3b8a978ba0de084b57dfa63d6d322a2dd23fc8a7d5375df2a87d2697eea2ccb4",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13563-deer": {
   "checked": "2026-12-26",
@@ -19990,9 +22934,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13620-goold": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13625-lange": {
   "checked": "2026-12-26",
@@ -20013,14 +22958,16 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13632-arbel": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "18267c8396d3474cdb47b46ac1240f41121e5a2812009a1f28528fcf73341ce8",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13633-morton": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "44345090a680c45d75810cd2774cad67ae7bcc5d9477bc64fb484131cccfb769",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13634-auld": {
   "checked": "2026-12-26",
@@ -20167,7 +23114,7 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13689-xia": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "TimeoutError",
   "ok": false
  },
@@ -20232,9 +23179,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13722-zeng": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "4681b5870b19a439393d06726a9b470f1441db538a7633e5f6c044568f3ab461",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13724-puterman": {
   "checked": "2026-12-26",
@@ -20297,9 +23245,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13757-daniels": {
-  "attempt": "2026-12-26",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ac0f356b2fec571063f7fc8c528228db7bbbed6d10d656bbdfcb9b19d592f32a",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13766-samuels": {
   "checked": "2026-12-26",
@@ -20350,7 +23299,7 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13776-mercer": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "TimeoutError",
   "ok": false
  },
@@ -20391,9 +23340,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/13793-fu": {
-  "attempt": "2026-12-26",
-  "error": "URLError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "2b1d82f91c36b4a1002e79cbf3396e4bb08df5abfd183d456ff92af2dc72a2dd",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/13798-beasley": {
   "checked": "2026-12-26",
@@ -22646,9 +25596,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/14753-bowers": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/14758-bouchard-cote": {
   "checked": "2026-12-27",
@@ -22771,9 +25722,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/14810-carvalho": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/14812-churg": {
   "checked": "2026-12-27",
@@ -23136,9 +26088,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/14941-tortell": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "8e4be9f8c130c74ffa9891077da78e5e031089ad4c6360f102cbf26221fc646d",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/14943-sathaye": {
   "checked": "2026-12-27",
@@ -23159,9 +26112,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/14949-cynader": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "eaaaa87f589a8d53a75ba0158903fca7d7c8e783c56dee9111cbdf1d7a66334c",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/14950-jenstad": {
   "checked": "2026-12-27",
@@ -23200,9 +26154,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/14958-menzies": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "86f8ad74ddea78946a8927b21cd9013060a0542a57a863be8d11aa850da9eb9b",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/14959-gleason": {
   "checked": "2026-12-27",
@@ -23355,9 +26310,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/15041-vaziri": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "3d333870c00705a6229062b7058822eb57068cba104c26b0e2323007ae698e41",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/15042-boushel": {
   "checked": "2026-12-27",
@@ -23540,9 +26496,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/15112-meyboom": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "d67ffd317640267bcb47bfa9c421338ef96079e814fc97894435f914d02a7fb5",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/15116-kelleher": {
   "checked": "2026-12-27",
@@ -23677,14 +26634,16 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/15165-johnson": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "d32461d8eb86073ebc47642d092cfa60bef5de2dc9f4e9516cda04b521f83bc6",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/15166-cytrynbaum": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae709c45a8f8e64cbbb9226a9ca31c6971b6035cbcf112ebd2bdeebc5ac6977f",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/15169-lau": {
   "checked": "2026-12-27",
@@ -23705,9 +26664,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/15182-feeley": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "fc508ae052e3347ec77b1c1c50f5345ff253e2155d35e31889675ca7a21d1458",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/15184-adams": {
   "checked": "2026-12-27",
@@ -24358,9 +27318,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/15447-altshuler": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/15448-gunderson": {
   "checked": "2026-12-27",
@@ -24501,9 +27462,10 @@
   "ok": true
  },
  "www.grad.ubc.ca/researcher/15765-sadarangani": {
-  "attempt": "2026-12-27",
-  "error": "TimeoutError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae36e3db1009e035750fced1ddbe7b8842ccc7942b7f39b60c4e7b573532ad81",
+  "ok": true
  },
  "www.grad.ubc.ca/researcher/15802-abdul-mageed": {
   "checked": "2026-12-27",
@@ -26575,6 +29537,630 @@
   "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
   "ok": true
  },
+ "www.grad.ubc.ca/researcher/23548-shaffer": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23549-leddy": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "18267c8396d3474cdb47b46ac1240f41121e5a2812009a1f28528fcf73341ce8",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23550-kumpulainen": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23551-hudson": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23553-ba": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23554-proctor": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23555-kamizaki": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23556-yang": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23558-everhart": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23559-gujarati": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23560-jorgenson": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "aeb79d6896a1d3fb57f883a2f49627b0b8e18ab9b0cabce360ac10beb86edc8a",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23562-hopkins": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23563-kontogiorgos": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "9320a9bae84360c8a8aa1cce8553d5a467159d64d4cc427308dce785a32250ea",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23564-amini": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "0fa1ad9e12fe46703c6cf0edc8886f122a9a637af0f447b9d43606825bd883cd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23565-hoffmann": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23566-jaccard": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23568-booker": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23570-devisscher": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23731-graf": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23733-nelson": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "2ff4a72ae6e9da0df4559cae4ca256a95a07f8fb1925c0c3ffed9ec02ad1283c",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23734-borwein": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "8f62b32497714f385495b45c6c53b9fa9048c11dfe2c4f159415961fd30ef8a5",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23736-park": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23887-yan": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5f9a6ec4bfcb951d989532e6377107d7695e5b63823b3a50efae97590db4db82",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23889-guan": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "08243cfc8b5d77c8ff91dbe6449d069adb31182a7e710501a52db3637ee6e8eb",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/23890-barudin": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24112-an": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "770a33eb4115b1e3a29dc7b145aea92eba7c1fb07e767d58c1711e0682917337",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24113-atiquzzaman": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "6cfee1cd11cbe9e55785a7b0e5dd719123e0dbcae7624c10ba28065bdd0c597e",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24115-ramsay": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24117-kalua": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e7a15f7c230eda435ba08e3670b4439efcb8e1debda08cdf606684ae5a284435",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24118-sladen": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "33e2f59afabac2f1d3a23591270b413d78376aad61a87e3a0ef6c4fca1529c30",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24121-lim": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24122-montgomerie": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "54b25d82b1efff9ced6a72c938941422f544d5ba4597fdebfc545dced1b49646",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24124-bhatti": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24241-boerner": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "c51d6ad57db4ebd319d8b547ffb5bcd170fd11a6dbaae3ba89bcbbc9bd4165a6",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24348-brumme": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24351-ajjawi": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "c56fa490c7746b3b9fe16a69c7b9812f6f853f53acea31f1b41322fd9adfbe60",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24352-schindler": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "dc8136a7008674f89b9dc7ea3f96f2ccac631be0e73450995b3659d66e6c566a",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24353-lees": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24379-mitchell": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24381-kuhn": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24382-gao": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24383-atleo": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24386-amri": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24387-franks": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24388-akinwole": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24389-lim": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24390-soon": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "586df8ccf1da5d42c4e8057dfa6310333666929a2c0af08782cbc7d80df080ea",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24391-russolillo": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24393-desjardins": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "9547b8193dafbf96cd902303d6635fd1102a4afb63a89c6fc7c64df6785229dd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24395-oblander": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "86f8ad74ddea78946a8927b21cd9013060a0542a57a863be8d11aa850da9eb9b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24396-zheng": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "22a4eb35000fd1fea0f5daf606530bfc83260a35058df02d7e437d0f81517ae5",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24397-philbrick": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "7f9868dbe63a7f760c498475137ea931e00d4298a28bf7eeb6df210a8174a50f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24400-bloemraad": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24401-kunimoto": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24403-hummel": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "03942d0c866cf5b7481c3d5a7a111b73d682c1fc40d190589e534137da2d7404",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24404-mcconnell": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b84b9f67e2f4f7c66bccba05cda3e1c58d36e1f345a1f455f1edc28c2a3ee9e3",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24406-wu": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24407-alacaoglu": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24408-bryan": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "261340cd7c89b4aa786c8e3d10cf1c2f1d2bf050b11a450bd54766a7d6147484",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24409-karki": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "db5d0406cfa61f9ce8265901283d9950b72fa59bde820999c175864e6625493c",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24410-li": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24411-lague": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "18267c8396d3474cdb47b46ac1240f41121e5a2812009a1f28528fcf73341ce8",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24412-koh": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24413-givens": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24414-mckendry": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24415-hoang": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24416-sirwani": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24472-capon": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "3b8a978ba0de084b57dfa63d6d322a2dd23fc8a7d5375df2a87d2697eea2ccb4",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24473-bruce": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24474-tarling": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24475-auxier": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "d2cc75a9746041696fc111db7455c141f1aa016ca8857cec59bbf7aab66c2547",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24476-flake": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24477-torres-cruz": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24479-eddy": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24480-chawla": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "0f763c579c402afb00e78613fdf07b503c09286327151a8e5dc861c4c4739fc8",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24568-zulyniak": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "0fa1ad9e12fe46703c6cf0edc8886f122a9a637af0f447b9d43606825bd883cd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24569-enfield": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24571-hu": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24574-murphy": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24578-chen": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24748-fischer": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24749-goodyear": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24751-dutta": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24752-john-peter": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24944-kalyan": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24946-liu": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "3b8a978ba0de084b57dfa63d6d322a2dd23fc8a7d5375df2a87d2697eea2ccb4",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24947-prytulak": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24950-cheng": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24952-moszkowski": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24954-mhishi": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24955-ashraf": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24958-taye": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae36e3db1009e035750fced1ddbe7b8842ccc7942b7f39b60c4e7b573532ad81",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24960-hale": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24961-domeier": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24962-chen": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24964-he": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24966-allen": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24968-liao": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/24969-shirazi": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/25071-noder": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/25072-rivarez": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/25073-leeks": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/25074-johnson": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/25075-liu": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
  "www.gs.cuhk.edu.hk/admissions/scholarships-fees/VCPHD": {
   "checked": "2026-12-27",
   "excerpt": null,
@@ -26597,7 +30183,7 @@
  },
  "www.gsas.columbia.edu/content/east-asian-languages-and-cultures-phd": {
   "attempt": "2026-12-27",
-  "error": "robots_LookupError",
+  "error": "HTTP_403",
   "ok": false
  },
  "www.gse.harvard.edu/degrees/phd": {
@@ -26677,7 +30263,7 @@
  },
  "www.i.kyoto-u.ac.jp/assets/pdf/admission/application/doctor-2027-4-en.pdf": {
   "attempt": "2026-12-27",
-  "error": "non_html",
+  "error": "oversize",
   "ok": false
  },
  "www.idc.iitb.ac.in/courses/phd-in-design/": {
@@ -26864,9 +30450,13 @@
   "ok": false
  },
  "www.ist.hokudai.ac.jp/eng/examinfo/files/2026PDEng.pdf": {
-  "attempt": "2026-12-27",
-  "error": "non_html",
-  "ok": false
+  "changed": "2026-12-27",
+  "checked": "2026-12-27",
+  "format": "PDF",
+  "hash": "0e8e4e275b708f4f3653624d85beba40c11ef95c2dc723276f4fb7d1b3368efa",
+  "manual_review": true,
+  "ok": true,
+  "review": []
  },
  "www.ist.osaka-u.ac.jp/english/examinees/education/cs-purpose.php": {
   "checked": "2026-12-26",
@@ -31358,9 +34948,13 @@
   ]
  },
  "www.ucm.es/doctorado/phd-english-linguistics/file/documento-baremo-acceso?ver=": {
-  "attempt": "2026-12-27",
-  "error": "non_html",
-  "ok": false
+  "changed": "2026-12-27",
+  "checked": "2026-12-27",
+  "format": "PDF",
+  "hash": "6f4251dea4838dfd51f3727bc0fd9724a04de1c13b38682f77d5b8c89fb7d149",
+  "manual_review": true,
+  "ok": true,
+  "review": []
  },
  "www.ucm.es/economicsandbusiness/phd": {
   "checked": "2026-12-26",
@@ -32154,7 +35748,7 @@
  },
  "www.universiteitleiden.nl/binaries/content/assets/science/liacs-phd-positions.pdf": {
   "attempt": "2026-12-27",
-  "error": "robots_TimeoutError",
+  "error": "HTTP_404",
   "ok": false
  },
  "www.unsw.edu.au/canberra/about-us/our-schools/science/study-with-us/postgraduate-study": {
