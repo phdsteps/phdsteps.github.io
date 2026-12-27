@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 from pathlib import Path
 from html import unescape
 today=datetime.datetime.now(datetime.timezone.utc).date()
+REPLACEMENTS={"www.educ.cam.ac.uk/about-us/our-people/wegerif":"faculty.educ.cam.ac.uk/about-us/our-people/wegerif","www.cs.cmu.edu/degree-type/doctoral":"www.cs.cmu.edu/education/phd/","ppgsi.each.usp.br/overview/?lang=en":"www5.each.usp.br/mestrado-e-doutorado-academico-em-sistemas-de-informacao/","www.isct.ac.jp/plugins/cms/component_download_file.php?contentsDataId=&contentsId=&fileName=School+of+Computing+Brochure&key=b8c842e4b04a3cbb8c2f2223576a1f01.pdf&pageId=3328&prevId=&type=1":"www.isct.ac.jp/en/001/about/organizations/school-of-computing"}
 def sources():
  s=Path('apply.html').read_text()
  cat=json.JSONDecoder().raw_decode(s.split(',catalogue=')[1])[0]
@@ -120,8 +121,11 @@ def run():
   r=data.get(u,{})
   return (u in data,d[u]!=0,r.get('attempt') or r.get('checked') or '',u)
  for u in sorted(d,key=priority):
-  host=u.split('/')[0]
+  effective=REPLACEMENTS.get(u,u)
+  host=effective.split('/')[0]
   r=data.get(u,{})
+  if u in REPLACEMENTS and r.get('effective')!=effective:r={}
+  elif r.get('attempt')==str(today) and r.get('error') not in ('TimeoutError','URLError','ValueError','HTTPError'):continue
   if not re.fullmatch('[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}',host) or host.endswith(('.internal','.local','.localhost')):continue
   if r.get('attempt')==str(today) and r.get('error') in ('HTTP_403','robots_HTTP_403','HTTP_404','robots_disallow','HTTP_429','robots_HTTP_429','robots_SSLCertVerificationError','redirect_review','robots_redirect_review'):continue
   days=1 if not d[u] or not r.get('ok') else 7
@@ -150,13 +154,15 @@ def run():
    if time.monotonic()-start>1330:break
    old=data.get(u,{})
    try:
-    if not rp or not rp.can_fetch('PhDStepsMonitor','https://'+u):
+    effective=REPLACEMENTS.get(u,u)
+    if effective!=u:old=dict(old,effective=effective,previous_error=old.get('previous_error',old.get('error')))
+    if not rp or not rp.can_fetch('PhDStepsMonitor','https://'+effective):
      data[u]=dict(old,ok=False,attempt=str(today),error='robots_'+policy_error if not rp else 'robots_disallow');continue
     time.sleep(delay)
-    try:page=read(u)
+    try:page=read(effective)
     except Exception as transient:
      if old.get('error')=='TimeoutError' or time.monotonic()-start>1290 or reason(transient) not in ('TimeoutError','ConnectionResetError','HTTP_502','HTTP_503','HTTP_504') or (isinstance(transient,HTTPError) and transient.headers.get('Retry-After')):raise
-     time.sleep(max(8,delay));page=read(u)
+     time.sleep(max(8,delay));page=read(effective)
     mentor='/researcher/' in u
     if isinstance(page,bytes):
      digest=hashlib.sha256(page).hexdigest()
@@ -166,7 +172,9 @@ def run():
      data[u]=record;continue
     record=update(old,page,d[u],mentor)
     record.pop('manual_review',None);record.pop('format',None)
-    if not mentor:record['review']=candidates(u,page,known)
+    if effective!=u:
+     record['review']=[];record['manual_review']=True
+    elif not mentor:record['review']=candidates(u,page,known)
     data[u]=record
    except Exception as e:data[u]=dict(old,ok=False,attempt=str(today),error=reason(e))
  with concurrent.futures.ThreadPoolExecutor(8) as pool:list(pool.map(scan,groups.items()))
