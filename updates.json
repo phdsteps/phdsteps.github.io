@@ -1,16 +1,16 @@
 {
  "aap.cornell.edu/aap-editorial-style-guide/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "aap.cornell.edu/architecture/graduate-architecture-programs/ph-d-in-history-of-architecture-and-urban-development/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "aap.cornell.edu/planning/crp-academic-programs/doctor-of-philosophy-in-city-and-regional-planning/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -22,12 +22,12 @@
   "review": []
  },
  "adelaideuni.edu.au/content/dam/adelaideuniversity/documents/research/graduate-research-school/pdfs/enhancing-acoustic-signals-for-underwater-communication-and-sonar.pdf": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "admin.aprc.wustl.edu/academics/graduate-admissions/deadlines.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -960,7 +960,7 @@
   "review": []
  },
  "areas.fuqua.duke.edu/management/ph-d-program/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -978,7 +978,7 @@
   ]
  },
  "art.snu.ac.kr/en/admissions/degree/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -1432,12 +1432,12 @@
   ]
  },
  "business.wisc.edu/phd/management-human-resources/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
  "catalog.cornell.edu/programs/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -1500,82 +1500,82 @@
   ]
  },
  "catalog.illinois.edu/graduate/aces/human-development-family-studies-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.illinois.edu/graduate/bus/business-administration-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.illinois.edu/graduate/education/education-policy-organization-leadership-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.illinois.edu/graduate/education/educational-psychology-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.illinois.edu/graduate/engineering/computer-science-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.illinois.edu/graduate/engineering/industrial-engineering-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.illinois.edu/graduate/faa/art-history-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.illinois.edu/graduate/faa/landscape-architecture-phd/index.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.illinois.edu/graduate/faa/musicology-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/biochemistry-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/biophysics-quantitative-biology-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/history-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/italian-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/linguistics-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/mathematics-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/philosophy-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -3461,47 +3461,47 @@
   ]
  },
  "catalog.unc.edu/graduate/schools-departments/economics/economics.pdf": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.upenn.edu/graduate/perelman-medicine/programs/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/biology-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/chemistry-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/computer-information-science-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/education-policy-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/ethics-legal-studies-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/genomics-computational-biology-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/learning-sciences-technologies-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -3944,7 +3944,7 @@
   "review": []
  },
  "cds.nyu.edu/phd-admissions-requirements/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -3984,7 +3984,7 @@
   ]
  },
  "classics.fas.harvard.edu/ancient-history": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -4062,7 +4062,7 @@
   "review": []
  },
  "communication.yonsei.ac.kr/communication/admissions.do": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -4248,12 +4248,12 @@
   ]
  },
  "cscience.skku.edu/eng_cscience/faculty_math.do?mode=download&sqProfessor=&sqProfessorAttach=2985": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "datasciences.utoronto.ca/search-ds-programs/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -4961,7 +4961,7 @@
   ]
  },
  "ealc.fas.harvard.edu/phd-history-and-east-asian-languages": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -5134,12 +5134,12 @@
   ]
  },
  "education.jhu.edu/doctoral-programs/doctor-of-philosophy-in-education/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "education.jhu.edu/doctoral-programs/doctor-of-philosophy-in-education/doctor-of-philosophy-in-education-admission-details/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -5336,7 +5336,7 @@
   ]
  },
  "epsy.tamu.edu/academics/learning-design-technology-doctoral/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -5559,7 +5559,7 @@
   "review": []
  },
  "ftsm.ukm.my/v6/doctoral-programme": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -5597,7 +5597,7 @@
   ]
  },
  "ggis.illinois.edu/academics/graduate-programs/phd-geography": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -5670,7 +5670,7 @@
   ]
  },
  "gradsch.hku.hk/prospective_students/fees_scholarships_and_financial_support/hong_kong_phd_fellowship_scheme": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "1dc18d22114adc68abbedfbb01a342c09ed69986f2d6b15b97258ae9f31c9862",
   "ok": true,
@@ -5683,7 +5683,7 @@
   ]
  },
  "gradschool.princeton.edu/academics/degrees-requirements/fields-study": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -5751,7 +5751,7 @@
   "review": []
  },
  "greekandromanstudies.humanities.mcmaster.ca/graduate-programs/phd-in-greek-and-roman-studies/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -6380,22 +6380,22 @@
   ]
  },
  "handbook.uts.edu.au/courses/c02093.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "handbook.uts.edu.au/courses/c02094.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "handbook.uts.edu.au/courses/c02095.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "handbook.uts.edu.au/courses/c02096.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -6571,12 +6571,12 @@
   ]
  },
  "ice.skku.edu/eng_enc/systems_intro.do": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "iczu.zju.edu.cn/_upload/article/files/2b/3b/e20929be480ba21faedb2a0198ed/8d00a6ca-b5f1-49de-8317-5e44cb7a2f73.pdf": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -6674,7 +6674,7 @@
   ]
  },
  "int.korea.ac.kr/kuis_ko/community/notice_gsis.do?articleNo=800809&attachNo=308149&mode=download&totalBoardNo=&totalNoticeYn=N": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -6876,7 +6876,7 @@
   ]
  },
  "knight-hennessy.stanford.edu/admission/before-you-apply": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "67634f4cf19e9f0a194eebf0f856beda72fb3482626be26f8f862b68e3ef9626",
   "ok": true,
@@ -6925,7 +6925,7 @@
   "review": []
  },
  "lifesciencesphd.unige.ch/?trk=public_post_main-feed-card_reshare-text": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -6984,7 +6984,7 @@
   ]
  },
  "marsal.umich.edu/academics-admissions/degrees/doctoral": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -7281,7 +7281,7 @@
   ]
  },
  "new.business.purdue.edu/phd/programs/strategic-management/home.php": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -7341,7 +7341,7 @@
   ]
  },
  "nusgs.nus.edu.sg/scholarships/commonwealth-scholarship": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "The above stipend rates will take effect from 1 January 2026. Subsidy for full tuition fees at the University.",
   "hash": "0be70bee51f8ca5b280be7ffd40ecc0c18628a20d5f79fb9ce55cf3704476417",
   "ok": true,
@@ -7354,7 +7354,7 @@
   ]
  },
  "nusgs.nus.edu.sg/scholarships/nus-research-scholarship": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "The above stipend rates will take effect from 1 January 2026.",
   "hash": "67f2510249822cadc57f0adb3707de45f72bc4a042e430bd8d0d7e895786deea",
   "ok": true,
@@ -7372,7 +7372,7 @@
   ]
  },
  "nusgs.nus.edu.sg/scholarships/presidents-graduate-fellowship/": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "86621d4d1b9bc80d6a90955c597cee71f020225d62dee500f5b517da81315ee4",
   "ok": true,
@@ -7390,12 +7390,12 @@
   ]
  },
  "oge.mit.edu/graduate-admissions/programs/doctoral-degrees/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
  "oge.mit.edu/programs/philosophy/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -7773,7 +7773,7 @@
   ]
  },
  "philos.humanities.mcmaster.ca/graduate-programs/phd-philosophy/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -7811,7 +7811,7 @@
   ]
  },
  "physics.hkust.edu.hk/programs/postgraduate-programs/pg-research-awards": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "79a26fd76f746e45af85ec0b9217f6b82f57007607bc72e568f848bfabb549aa",
   "ok": true,
@@ -7862,7 +7862,7 @@
   ]
  },
  "polyomics.gla.ac.uk/postgraduate/research/precisionmedicine/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -7874,8 +7874,8 @@
   "review": []
  },
  "ppgsi.each.usp.br/overview/?lang=en": {
-  "attempt": "2026-12-26",
-  "error": "URLError",
+  "attempt": "2026-12-27",
+  "error": "HTTPError",
   "ok": false
  },
  "priceschool.usc.edu/academics/doctoral/ph-d-in-public-policy-and-management-ppm/": {
@@ -8312,12 +8312,12 @@
   ]
  },
  "qrssc.qu.edu.qa/en-us/students/admission/graduate/program-requirements": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "rackham.umich.edu/programs-of-study/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -8360,7 +8360,7 @@
   ]
  },
  "registryservices.ed.ac.uk/student-funding/postgraduate/international/doctoral-college": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "79300ea1a180e9988377d0316a4fc471d91966dd7bda25486c4763aef29c2f7b",
   "ok": true,
@@ -8566,7 +8566,7 @@
   ]
  },
  "research.unimelb.edu.au/study/experience/researcher-life": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -8634,17 +8634,17 @@
   ]
  },
  "rsidea.whu.edu.cn/e-enroll.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "sap-dev.mit.edu/overview": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "scholarships.unimelb.edu.au/awards/graduate-research-scholarships": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "checked": "2026-12-23",
   "error": "ValueError",
   "excerpt": null,
@@ -8652,7 +8652,7 @@
   "ok": false
  },
  "scholarships.unimelb.edu.au/awards/melbourne-research-scholarship": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "checked": "2026-12-23",
   "error": "ValueError",
   "excerpt": null,
@@ -8660,7 +8660,7 @@
   "ok": false
  },
  "scholarships.uq.edu.au/scholarship/graduate-school-scholarships-uqgss-%E2%80%93-includes-rtp": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "Living stipend of $40,600 per annum tax free (2027 rate), indexed annually, Single Overseas Student Health Cover (OSHC)",
   "hash": "f7dbcf6047649d3edece7e8480d636195526736d242d959887ef66e0b18217ca",
   "ok": true,
@@ -8685,9 +8685,22 @@
   "review": []
  },
  "science.utm.my/biosciences/postgraduates/": {
-  "attempt": "2026-12-26",
-  "error": "ValueError",
-  "ok": false
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "9ff258df0b1c64739395a4c7e67258492f12dc3af412b0ac8f2159d7bab36893",
+  "ok": true,
+  "review": [
+   [
+    "programme",
+    "Doctor of Philosophy",
+    "science.utm.my/pg/ph-d-bioscience-research/"
+   ],
+   [
+    "programme",
+    "Doctor of Philosophy in Biosciences",
+    "science.utm.my/pg/ph-d-bioscience-research/"
+   ]
+  ]
  },
  "sciences.ksu.edu.sa/en/node/6453": {
   "checked": "2026-12-26",
@@ -8878,17 +8891,17 @@
   "review": []
  },
  "smtd.umich.edu/degree/doctor-of-philosophy-in-musicology-historical-emphasis/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
  "smtd.umich.edu/department/music-theory/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
  "smtd.umich.edu/faculty-directory/?department=musicology": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -8900,7 +8913,7 @@
   "review": []
  },
  "solar.anu.edu.au/node/2330": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -9086,17 +9099,17 @@
   ]
  },
  "special.lib.gla.ac.uk/postgraduate/research/appliedlinguistics/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "sph.tamu.edu/departments/hb/doctoral/phd.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
  "sph.tamu.edu/departments/phd-phs.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -9221,7 +9234,7 @@
   ]
  },
  "study.anu.edu.au/scholarships/find-scholarship/anu-university-research-scholarships": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "Domestic application deadline: 26 October 2026",
   "hash": "91d4694bb6dbe5a53dcd52996ecba9eab4ed0d26dfaedc65df160c2517038f30",
   "ok": true,
@@ -11613,7 +11626,7 @@
   ]
  },
  "study.nus.edu.sg/arts-and-humanities": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -11672,7 +11685,7 @@
   "review": []
  },
  "uchile.cl/english-version/education/doctoral-programs": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -12287,7 +12300,7 @@
   ]
  },
  "w1.origin.smith.queensu.ca/grad_studies/PHD/program-details/areas-of-specialization/strategy.php": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -12452,17 +12465,17 @@
   ]
  },
  "welcome.kaznu.kz/en/education_programs/foreign/speciality/1356": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
  "wiwi.univie.ac.at/en/studies/during-the-studies/phd/admission/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
  "www.ai.hku.hk/programmes/research-based": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -12730,12 +12743,12 @@
   ]
  },
  "www.arts.cuhk.edu.hk/web/postgraduate-admissions": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/scholarships-for-international-students/doctoral-scholarships-for-international-students.html": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "8ccdf8315341b04b939d5f0ab81bf0e031eee1125e1efa30f05d19e9d3e953cb",
   "ok": true,
@@ -12766,7 +12779,7 @@
   ]
  },
  "www.aud.ucla.edu/academics/m-a-ph-d-in-architecture": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -13590,7 +13603,7 @@
   ]
  },
  "www.bme.columbia.edu/biomedical-engineering/academics/graduate/phd": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -14210,24 +14223,24 @@
   ]
  },
  "www.cambridgetrust.org/scholarship/cambridge-international-scholarship/": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "2ed113b15ead13f29347e6a98c7ad54283987ad096de8479cacefb3b1517a6dd",
   "ok": true,
   "review": []
  },
  "www.cardiff.ac.uk/study/postgraduate/subjects/business-full-time-programmes": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.cardiff.ac.uk/study/postgraduate/subjects/computer-science-and-informatics": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.cardiff.ac.uk/study/postgraduate/subjects/law": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -14569,7 +14582,7 @@
   ]
  },
  "www.cs.cmu.edu/degree-type/doctoral": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -14623,7 +14636,7 @@
   ]
  },
  "www.das.uchile.cl/web_en/das_docencia_doctorado.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -14646,22 +14659,22 @@
   ]
  },
  "www.design.upenn.edu/architecture/phd/phd-architecture": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
  "www.durham.ac.uk/business/programmes/phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.durham.ac.uk/departments/academic/anthropology/postgraduate-study/research-degrees/phd-in-anthropology/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.durham.ac.uk/departments/academic/mathematical-sciences/postgraduate-study/postgraduate-research-degrees/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -14673,7 +14686,7 @@
   "review": []
  },
  "www.educ.cam.ac.uk/about-us/our-people/wegerif": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -14748,7 +14761,7 @@
   "review": []
  },
  "www.egr.msu.edu/~jmendoza/join.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -15617,12 +15630,12 @@
   ]
  },
  "www.fed.cuhk.edu.hk/cri/programmes/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.gatescambridge.org/apply/eligibility/": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "e6a300d0432b0c91cf6eb5824bdbe37886b109122aa9d17648ada3b0a7eb4fa0",
   "ok": true,
@@ -15811,7 +15824,7 @@
   ]
  },
  "www.grad.ubc.ca/awards/affiliated-fellowships-doctoral-program": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "04c2b44d4a4ee2413f13ad289e42abcd95e5e26ca4931a72694077434e3fd49a",
   "ok": true,
@@ -15839,7 +15852,7 @@
   ]
  },
  "www.grad.ubc.ca/awards/four-year-doctoral-fellowship-4yf": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "273e1d7db5ecac8c7bd190bf26179cff9f61b4b74d220b136190e5dcd03e4eb1",
   "ok": true,
@@ -15861,18 +15874,23 @@
    ],
    [
     "programme",
-    "Emily Lawson Doctor of Philosophy in Philosophy (PhD) Life's Painful Beauty: Open Empathy, Rasa Theory, and Deathbed Aesthetics",
-    "www.grad.ubc.ca/campus-community/meet-our-students/lawson-emily"
+    "Ekaterina Filatov Doctor of Philosophy in Cell and Developmental Biology (PhD) Regulatory T cell migration to stem cell-derived islets",
+    "www.grad.ubc.ca/campus-community/meet-our-students/filatov-ekaterina"
    ],
    [
     "programme",
-    "Scott McNeil Doctor of Philosophy in Chemistry (PhD) Cyclotron Production of Tb-155",
-    "www.grad.ubc.ca/campus-community/meet-our-students/mcneil-scott"
+    "Cassandra Hesse Doctor of Philosophy in Human Development, Learning, and Culture (PhD) The influence of pornography on adolescents",
+    "www.grad.ubc.ca/campus-community/meet-our-students/hesse-cassandra"
+   ],
+   [
+    "programme",
+    "Orkhon Gantogtokh Doctor of Philosophy in Educational Studies (PhD) Envisioning doctoral education in Mongolia",
+    "www.grad.ubc.ca/campus-community/meet-our-students/gantogtokh-orkhon"
    ]
   ]
  },
  "www.grad.ubc.ca/awards/international-tuition-award": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "387576b96d7bcfeba2587929fbaedcaf23c2499164ddd4286a7f5ac057997019",
   "ok": true,
@@ -15894,13 +15912,8 @@
    ],
    [
     "programme",
-    "Ana Laura Arrieta Zamudio Doctor of Philosophy in Linguistics (PhD) Modality in San Pablo Güilá Zapotec",
-    "www.grad.ubc.ca/campus-community/meet-our-students/arrieta-zamudio-ana-laura"
-   ],
-   [
-    "programme",
-    "Debbie Pierce Doctor of Philosophy in Forestry (PhD) The impact of land rights and deforestation on women in the Colombian Amazon",
-    "www.grad.ubc.ca/campus-community/meet-our-students/pierce-debbie"
+    "Xueqing (Rose) Zhang Doctor of Philosophy in Sociology (PhD) Health and gender inequality and social stratification",
+    "www.grad.ubc.ca/campus-community/meet-our-students/zhang-xueqing-rose"
    ],
    [
     "programme",
@@ -15909,18 +15922,28 @@
    ],
    [
     "programme",
-    "Rinni Mamman Doctor of Philosophy in Rehabilitation Sciences (PhD) Exploring public perceptions of traumatic brain injury",
-    "www.grad.ubc.ca/campus-community/meet-our-students/mamman-rinni"
+    "Dante Prado Doctor of Philosophy in Germanic Studies (PhD) Laughter amidst wars and crises in German modernism",
+    "www.grad.ubc.ca/campus-community/meet-our-students/prado-dante"
    ],
    [
     "programme",
-    "Sasha McDowell Doctor of Philosophy in Zoology (PhD) Taste processing in Drosophila melanogaster",
-    "www.grad.ubc.ca/campus-community/meet-our-students/mcdowell-sasha"
+    "Tanzoom Ahmed Doctor of Philosophy in Asian Studies (PhD) Understanding Muslim Women in urban marginalized spaces of South Asia",
+    "www.grad.ubc.ca/campus-community/meet-our-students/ahmed-tanzoom"
+   ],
+   [
+    "programme",
+    "Jelena Todorovic Doctor of Philosophy in Classics (PhD) Disability Theatre and Roman Comedy",
+    "www.grad.ubc.ca/campus-community/meet-our-students/todorovic-jelena"
+   ],
+   [
+    "programme",
+    "Justin Wyss Doctor of Philosophy in Biomedical Engineering (PhD) Soft Sensing Technology Designed for Pressure Ulcer Prevention",
+    "www.grad.ubc.ca/campus-community/meet-our-students/wyss-justin"
    ]
   ]
  },
  "www.grad.ubc.ca/awards/killam-doctoral-scholarships": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "d2041452bca84779aac04255ef825c06c1ee490da2f51582b2acf6a1192fad84",
   "ok": true,
@@ -15942,28 +15965,33 @@
    ],
    [
     "programme",
-    "Nancy van Groll Doctor of Philosophy in Language and Literacy Education (PhD) Climate-responsive pedagogy in early childhood education",
-    "www.grad.ubc.ca/campus-community/meet-our-students/van-groll-nancy"
-   ],
-   [
-    "programme",
-    "Kerry Marshall Doctor of Philosophy in Nursing (PhD) Social Justice in Nursing Education",
-    "www.grad.ubc.ca/campus-community/meet-our-students/marshall-kerry"
-   ],
-   [
-    "programme",
     "Raquel Baldwinson Doctor of Philosophy in English (PhD) Global health doubt: Belief and the grammars of global health",
     "www.grad.ubc.ca/campus-community/meet-our-students/baldwinson-raquel"
    ],
    [
     "programme",
-    "Cassandra Elphinstone Doctor of Philosophy in Botany (PhD) Arctic Plant Genomics: Climate Adaptation",
-    "www.grad.ubc.ca/campus-community/meet-our-students/elphinstone-cassandra"
+    "Andy An Doctor of Medicine and Doctor of Philosophy (MDPhD) Temporal Transcriptomics and Epigenetic Changes in Sepsis Survivors",
+    "www.grad.ubc.ca/campus-community/meet-our-students/an-andy"
    ],
    [
     "programme",
-    "Terri-Lynn Williams-Davidson, KC Doctor of Philosophy in Law (PhD) Kil ‘yahda sing.Ga suu | Haida laws ceremony",
-    "www.grad.ubc.ca/campus-community/meet-our-students/williams-davidson-kc-terri-lynn"
+    "Gabrielle Berry Doctor of Philosophy in Cinema and Media Studies (PhD) [♪♪♪]: The Sonic Resonances of Captions",
+    "www.grad.ubc.ca/campus-community/meet-our-students/berry-gabrielle"
+   ],
+   [
+    "programme",
+    "Shoshana Schwebel Doctor of Philosophy in Germanic Studies (PhD) Metaphors of Trauma in German Cultural Texts",
+    "www.grad.ubc.ca/campus-community/meet-our-students/schwebel-shoshana"
+   ],
+   [
+    "programme",
+    "Rama El-khawaldeh Doctor of Philosophy in Chemistry (PhD) Computer vision for real-time monitoring and control of chemical processes",
+    "www.grad.ubc.ca/campus-community/meet-our-students/el-khawaldeh-rama"
+   ],
+   [
+    "programme",
+    "Alex Lukey Doctor of Philosophy in Population and Public Health (PhD) Preventing ovarian cancer: Human vs. machine intelligence",
+    "www.grad.ubc.ca/campus-community/meet-our-students/lukey-alex"
    ]
   ]
  },
@@ -22545,8 +22573,2030 @@
   "hash": "42a511763dda0483c926dd1146298c95e69f72b38ba2c6975ef5ee289dcb63b4",
   "ok": true
  },
+ "www.grad.ubc.ca/researcher/14727-zebehazy": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "fbf771c4e499277e9cce401e93e62cb8b587d48d83cb52ccf9c5450a13c24ab2",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14733-early": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "2e6ea55a221bb688389cf6b62d7ba04a8058ad24ae52aa12b0517b49ddc94054",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14735-meyers": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "f07350c5f1c8ab355349f76298b2b1a24bed805ac3ebf142f058289d7b402b17",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14737-creighton": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "f6ef4bd205f85bc0f5481cef672cb7fcb465ff280bb49d093fa1f0eb99ada828",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14738-nathan": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "db5315cad0afbbd0c56941c35d201e0a8490ecb4f0573150e870272a6b2cb1e4",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14740-keeling": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ec544f945a8f90e4f338507c9299fb124a426d462ceb57de76abc1c32b4acf20",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14742-lister": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14743-bablitz": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b0e5f3920826c866b6af4a3afe083d9a800c0e83993658414db3d16ec92aa4b9",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14744-drelichman": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "6515a5cb9a60cea4de4a53b7a9253f567b319c5b7cdc7a182497606e762340e6",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14745-eltis": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14749-taghipour": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1f612e5c974ab05586f3d9816610220d645b113b7259a3e3c71a8d77549ab7aa",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14750-haukaas": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14753-bowers": {
+  "attempt": "2026-12-27",
+  "error": "TimeoutError",
+  "ok": false
+ },
+ "www.grad.ubc.ca/researcher/14758-bouchard-cote": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1031dc5296ab79d6bb01139ac5df805e4c6accbf199a84559c1384050cc19aeb",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14759-ghaziani": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "d0f97b6a310ff98529c318029973ee5b9d9ea02e95be222795aec4b11a57f4d9",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14761-black": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14763-jatskevich": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "a87a2dae4513185e8a63785a01dbcb9e311ca0b92945fe964f53fa8742e6ebcb",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14764-hutchinson": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14765-bedke": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "f8d0cb052b501edac4982db5d014a16ca0259cbd101402c3f9e4a55ec557c501",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14767-bena": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "03942d0c866cf5b7481c3d5a7a111b73d682c1fc40d190589e534137da2d7404",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14768-hur": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5b0457fa1eaa9ab5b2b9d778677431b2377ce7f4de9d599845f40ca68b1bcf1d",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14773-hallam": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14775-baldwin": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae36e3db1009e035750fced1ddbe7b8842ccc7942b7f39b60c4e7b573532ad81",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14783-li": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "26f36bd8fa752c78bd1b0e72054a2b6f34f71042c78571e9ba2604bb6d0b46dc",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14786-wright": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14788-chandrashekaran": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "9a454581bfc454cc86892916c4e3a0cc3de0701716ba05d5ed0ad15d99ad20f9",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14796-byers": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "33e2f59afabac2f1d3a23591270b413d78376aad61a87e3a0ef6c4fca1529c30",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14797-lee": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "19e1a582438c2120811a26470b7e96eeec1140138c6ea2712758300b178c0688",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14798-gates": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "0b4f6fc5a49e82e2315e44c7096e78b190e2989bb5bf573af7c9300fd3d25969",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14800-dauvergne": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14803-matthew": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "74f3aef73e728f1fc000c94f72d1c2984b319425e50fb693daeba6bf8ceba0fb",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14808-elmo": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14809-gouzouasis": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "8d07caefc362b065f1c6a797b1e7d5b969cff8910a44b7948c805e8f424a0bf9",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14810-carvalho": {
+  "attempt": "2026-12-27",
+  "error": "TimeoutError",
+  "ok": false
+ },
+ "www.grad.ubc.ca/researcher/14812-churg": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "95e236004035a756eb3cb198ba5d7c1218b70ed0257b350abac6bb2c72a131aa",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14814-almeida": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14815-beristain": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "04701e3dd7552d1271ab55718b84f14ab2ccb5aa045f3e534c7efe6e50ebec2e",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14816-de-vera": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "0214d82fd0ca53c95232d9d2dc12b83e95118fa22e536b5c37d03eaa90c3ce35",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14818-kizhakkedathu": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14819-dummer": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ffd7e3451da17772d10e070722236c4bfe079832294f62b32c9a597514067a16",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14820-jarus": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14822-qian": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b83a9affcaa6f7ac89e99f6a71405f639c7cf964de7ae1cedaadbcdaf0823b54",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14823-harris": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "c420a537cdd3c0209b51c23667bc7023375aeddf327430e40c5776c59b15c3e4",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14826-grant": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "7b6f8ea09086a49ddfb676bf016c7e40204e66e316717d9c2de80a648831a728",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14830-bundon": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "03942d0c866cf5b7481c3d5a7a111b73d682c1fc40d190589e534137da2d7404",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14831-aitken": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "eaf3550a07802e32249531ed9176b9005eb4eac60bc66a015742aef02494c44c",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14832-ortiz-molina": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14833-hubley": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "d3574db3bad25a28eb7807d0f56bd3569edec714ba2faed35c2ec20e29f87429",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14835-diamond": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14836-jankowski": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "afb1bad38dbfd4c8186fffd498bab36f9d03f7d8056748b08ed83ba2559f2b4d",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14837-mole": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "d0f97b6a310ff98529c318029973ee5b9d9ea02e95be222795aec4b11a57f4d9",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14838-menkis": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14839-richardson": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "fd4757bca190d70451a4e7a2ec5cf699900e3b278628b7c7aef9395ee310d245",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14843-barnes": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "905925e14eb744a718e46fd8735096d7ddb64c78b7de657e891f157598c702cc",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14844-dempsey": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "d1847ca1100a8fbfb19cf76bbca44c98ee9041c12fb9a33c949dd9f1e338e4e6",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14845-lo": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "683988f80fc3b5042116a49454a8db46cd71d1d0bd60ec6d507f4f6ad662a8ac",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14848-rosenblum": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "666563c6382ecf361ff727c4a3ce0125fc105336ab70e9750aa955c74f3a74a6",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14849-bryson": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14854-kramer": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "70992e41c0cc301ea6ec8565942fae4207b4df9c962817a5d280d276b3a7d95f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14855-devereux": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "72f298d288ded4a7f246dd42186e66a048cdbb38089e212d4fc62a55b798d4e3",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14856-hall": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "d189d3ce643fd280a0a5f8185d546f0066f2404b5ae9ab48f91d9fb33196d1bb",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14857-gallipoli": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14858-baum": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14861-wu": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14862-ford": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5806e48f248573bd713aa69de344a6d24ee248dbe7d4661272de1bb0225aaff5",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14863-barton": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14864-laule": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae36e3db1009e035750fced1ddbe7b8842ccc7942b7f39b60c4e7b573532ad81",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14865-li": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "19a6fab4edf1f509a0db3fa056f0bb9f4fcb636a6e4b8a750df3834366872af9",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14867-altintas": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "2f6485deb03beae6367d13e252a63619003322a4e461bdae6ad781f01b9745a5",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14871-vincent": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14875-weary": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "4e18b574da6688c80f5ab08599634cb65c99508a1f4eec22fcb804a6275eb0b0",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14878-biesanz": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b0d0481679f7efa68eadc2737669e349303fef259858122dc5fa50d29610f3c0",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14879-laher": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14887-coombs": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14888-fels": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14891-karsan": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "841b2b1d34220aec675a2dd94b5f52346d25d9de419e17b7c2b3733e535b4018",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14893-badir": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "d0f97b6a310ff98529c318029973ee5b9d9ea02e95be222795aec4b11a57f4d9",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14894-momose": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "11a7ac67bba0354fc3afff9089695757705cc8ca81beddde3bbcd19c6d3a9dea",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14897-marshall": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14899-miran-khan": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14901-stull": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14902-sinclair": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "9dd33e6aaa52852516c60b4da3de2b70eccaa76cefe45427afbba3a44303bccd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14904-burgess": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14908-shahnaz": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "c1fa0195a73346da5d060b1f608f5ab51a131a24d743b73fa18422334009577f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14910-kassam": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14913-nislow": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14914-giaever": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "c30fd05916853b2a801d3d689685bbd4ce76018296993aa804196134bb725cc7",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14918-mohseni": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5c4a6f246ad68807a545db4b2561a7c6c85b27a80c3d01fefd5e94b4b061fc2f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14923-jean": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "9320a9bae84360c8a8aa1cce8553d5a467159d64d4cc427308dce785a32250ea",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14925-rosado-rey": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "c8b2187951931deea47629a0b70ed97c92e5395b0278cd501ae21f58048e840b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14931-lalji": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14932-boccassini": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "144eb8c706a0f620edec556366a45d4a967d3e60bf233d25ca1af6d74aa03fe8",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14939-chang": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "7d66bf68daca90917ac8fe21c3881bc3fef84f47bab5b383be65f50c3a3f7079",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14940-bryman": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14941-tortell": {
+  "attempt": "2026-12-27",
+  "error": "TimeoutError",
+  "ok": false
+ },
+ "www.grad.ubc.ca/researcher/14943-sathaye": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "a92b5ad1f8ae93a7cf584de311d73b783a131ad4bdf7282e4fac87c195e01d8c",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14946-dixon": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "6c63e833aad295b32df9ba30c3b3b4b99b04a63d09ab291c1928c21ce2a8d330",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14948-lynd": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "100980d7ee35407bce751dc1441f6ccd1b6e9db856634de5b40f7165b9e63c89",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14949-cynader": {
+  "attempt": "2026-12-27",
+  "error": "TimeoutError",
+  "ok": false
+ },
+ "www.grad.ubc.ca/researcher/14950-jenstad": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "8ad72f671aacaa298f45c5d9cc2c5ab5010c06c9446f82e552a4cd24bf462087",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14952-mohn": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "7d5f1b6cae794d65edc2a9658421ef25ec726dc7671ac5a301dc391f34d15c6c",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14953-carenini": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "bc898d1fe3a8bc3f4467f834487414c7888299623492df0724d26b2d403cae14",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14954-taiebat": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "18267c8396d3474cdb47b46ac1240f41121e5a2812009a1f28528fcf73341ce8",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14955-khan": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "0b4ba33813ae6551881eb3f320d18673f5cb9d2a83acbad5e575e00ffa4bd358",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14956-bennett": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "08ee1c8d94c6c7fce47786d16f6a328964c90f1e1722cbaac8be1da7a39cbf6a",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14958-menzies": {
+  "attempt": "2026-12-27",
+  "error": "TimeoutError",
+  "ok": false
+ },
+ "www.grad.ubc.ca/researcher/14959-gleason": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14960-bennewith": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "43b8d8ee3977047591a25ff46c0da63903392faffec4185488d46994eb67a4d4",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14967-lemieux": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "a1d92a8f562845df9987971555d5c9b8f1a95e3a6e27a4fbff1b4f7e4ad9899d",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14969-de-villiers": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "50245b73f1c85a80551754713077ad126a0af436f9a8a13792bb207b2c86474b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14975-lauer": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "527bb3d4e8a17b9831ad8d130b70c6e6767dbd982feadf3f99d6c5a51092a5df",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14978-castellarin": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5c4a6f246ad68807a545db4b2561a7c6c85b27a80c3d01fefd5e94b4b061fc2f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14982-pawlik": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e894998b47ac22b3c9956038fbc47ca7e306e8e2d5cd0239844d8da138953678",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14985-kuhl": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "f036f458632646a679b500710ce347b2964cb79e87fb7a05b903e9eed27ac1cc",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14986-fujita": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "c7a65621fe956afb2345099eb3754291794b54546a6c13cc82c5826cc282586e",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14988-friedlander": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b0b3cd764875c600a2f3400602849688da196570211071f3021e83bbc378f8b2",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14989-vanwynsberghe": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e9d515e9d77678b839967b36cdcac0f6565f27669e16c4fff3f1f849d4bbfab0",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14993-damascelli": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14996-vadeboncoeur": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "2d0f636296cd197edfea1bf6a02bb71caa2bfb91108bcceba071fed7b0b8c0f4",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/14999-kerr": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "12fff4930b4001012b899cd0474dab831555b387f47e784299f020e725c240c3",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15000-gerofsky": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "454a1c8354e626e5a3dcb4e7f74bd2ff4c779c8730da988c6f722ee4805b6faa",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15002-roecker": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "2d646aa6dccbca53742fb7c04e097562b0bb8c86a9f8daaa1d441a1a2ce47958",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15010-walker": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15011-harder": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "8006142bf7389d0c0ace138e838b4d8a3fca1dbdc6b332116120f74b17ec5541",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15014-kemple": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "adebdb5faf8cd39fac4e8c8c68a49a3e845aa09135f0dc06d2828a89c6c939f6",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15020-bloch": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15027-white": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15029-avramidis": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15034-barichello": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15037-mansfield": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "7ef5dad55abfc074a3546a34dfc78db2a3041411378ba5985c030f378dc6fa7d",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15039-chen": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "fca2bbe8fc7b1cb36acdd14959cd01a234f161127b8dbcce6235d4a1bcd709ad",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15041-vaziri": {
+  "attempt": "2026-12-27",
+  "error": "TimeoutError",
+  "ok": false
+ },
+ "www.grad.ubc.ca/researcher/15042-boushel": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15043-faulkner": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5c4a6f246ad68807a545db4b2561a7c6c85b27a80c3d01fefd5e94b4b061fc2f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15047-trites": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "a053164f1922485b67c5904059d8b464689821c076b9ef22471bdaf2c8ed3270",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15049-kirchen": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "c57c1492d71b29cae48c644633a30f8c07ae61f9c9782039010f798923f52160",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15050-gordon": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "6ae65a875f1437ffaeae85db54e47ada4fc9cce48db7e111e3f0e0fd336cf648",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15051-waterman": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15052-wang-kazun": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae36e3db1009e035750fced1ddbe7b8842ccc7942b7f39b60c4e7b573532ad81",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15054-guhn": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15056-hansson": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15057-green": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "3f082877c78cc102414533a1a2444143ba556dc9da62d9ffdccc4db86504ae23",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15058-frelick": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "bc898d1fe3a8bc3f4467f834487414c7888299623492df0724d26b2d403cae14",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15061-hein": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "9394a2cc3236c41e89539b4b45c4ad1dc2feec82b466c7c4c80117212c4db49a",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15062-daniels": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b10a6046f55abae4707f44e4d0f246d2c14a1eb3e7b17fa12fd1937a0c028ad2",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15064-kornelsen": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "53fac4a7bf38d92e22802eda87d8a03a0b72ffc083c3c1df07caa30d9b7b971f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15067-babel": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5c4a6f246ad68807a545db4b2561a7c6c85b27a80c3d01fefd5e94b4b061fc2f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15069-oxland": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "45e1a9156304a68a10dd57082b4076a7710365a56930b41de7ee69608ea6303c",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15070-poole": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15073-mayor": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15078-riano-alcala": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e03ac3912e9dca66d60c63895e53d9ad91b354add24d48fe0a647e3b5293fddd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15080-guenette": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15081-small": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15083-hunt": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae36e3db1009e035750fced1ddbe7b8842ccc7942b7f39b60c4e7b573532ad81",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15089-lee": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "aa4a8385bef4df30db24b5a6f13647cab5d0b399cb4d2c1d9139800984c26402",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15092-mcausland": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "52d159883405288185d605c87cf61be316203a368efd3a753b2f6565f61b521d",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15094-dahl": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "128b7e1e23a2d04d1ca6b9ac418ede6ad60fe592bb0282706169029cf63c47ac",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15096-zumbo": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15099-glassheim": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15102-murphy": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15104-joseph": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "cac7ded27f7583954bf0c7d238893639830a481113933856d7735d1e1776e97b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15107-nielsen": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15112-meyboom": {
+  "attempt": "2026-12-27",
+  "error": "TimeoutError",
+  "ok": false
+ },
+ "www.grad.ubc.ca/researcher/15116-kelleher": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "f5565acd7e317b1de2d276dec3f1ce09cfe12ce67bdc628669dfed7d68ecaec7",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15118-kitts": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "62a71dee1f0cd5f7cb048f9c512535efcddac5af7bd784300507720ae5e9d5be",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15122-bass": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "f3bf99e00f98d1f2c657a8d8784bbfb27f184368ca0693d8fb4e9709d61bb618",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15123-gibson": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15125-fedida": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1ee7943f371f0dad318addfbf113947b8ac324f4d55f0459e484c9cf6b3aea33",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15126-hurd": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5ba4d2db4740af4aa1acdcf43b7e120567842b010c018c0f36d888b5a522a49c",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15127-ellermann": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "6c8d2d777454d85b049483b33dcd74fb1d566af94bc4fa93e6738a76bab74a6c",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15129-holuszko": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "acbf49b7f29a3e3c56fc93b684a003429d9585d332131663bfdd21abc3962fa7",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15130-berryman": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15131-aparicio": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15133-antweiler": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15134-fulton": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "204fd34f22f1fbe8696c6aa01d2929bb26fb66bbc32f3a2b12f2c9322d80f4a8",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15135-beasley-murray": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5726d84c38aae87274853ff3102d66dd6ecaf816e6ec1ee5c332b28209a81363",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15139-cool": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "18c03234c0ff516aa29058ab2e8a1a44cdda1263bc390e84708ac5f6a801435b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15140-mawani": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ce53f9f031d6c30b4764dd1aad2732999811119e5037783de40292c35f65ba91",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15146-liu-ambrose": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5c4a6f246ad68807a545db4b2561a7c6c85b27a80c3d01fefd5e94b4b061fc2f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15147-kojevnikov": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "f738101008c3ae2fd02234c19e5e7777a04fc0be576c9b9b3b40e92aa49024f0",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15152-mui": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b7814a577013a5ab24abbb46c739c75f3198849f78a9efc6715145c2e77e5b1d",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15161-bartha": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "f8d0cb052b501edac4982db5d014a16ca0259cbd101402c3f9e4a55ec557c501",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15162-hanser": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "07c48dce776d654bddfefd2cb3f2981895f1734ca283a24be6809b60d564fd10",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15163-lam": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "36d825c826d7651c72f0d25f50f0b13364fee6598e611778271ba41babb69130",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15164-kindler": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1ec6e6d639f892b10d1ed721d89dcad86ae09b2f8cc93851f139e3fdbb077d47",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15165-johnson": {
+  "attempt": "2026-12-27",
+  "error": "TimeoutError",
+  "ok": false
+ },
+ "www.grad.ubc.ca/researcher/15166-cytrynbaum": {
+  "attempt": "2026-12-27",
+  "error": "TimeoutError",
+  "ok": false
+ },
+ "www.grad.ubc.ca/researcher/15169-lau": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "a74dda6c4369726d90ec1452d3d414670f98fceba4b75af630197b4ceddaf33a",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15172-gornall": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b90a98d6eb2d97ef7df8ca2f8e093d841636910d41b94d7af50eb9aa1dcd8b40",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15175-radic": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15182-feeley": {
+  "attempt": "2026-12-27",
+  "error": "TimeoutError",
+  "ok": false
+ },
+ "www.grad.ubc.ca/researcher/15184-adams": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ba1911d5f37dbdaa88ff679129cc3222d0da926f5eb199d1660208ff6db2cc50",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15191-suttle": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "f370f86f6c46d65b166345bd99164a3c6b563422f3bdeafea54409acac969935",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15194-testa": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "7b56ca8a6dfef3ecf92de840e3de42e294540c3bad22b73a886973936f102fef",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15195-colozzo": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "72f3db4753942991959e08cc3099063a575f7223a16a4544540ca37346a469c4",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15197-yan": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1283120da1eda2ef79fc72c62ebcbe803215328240ecdfe87ab5ca79c60fcfaa",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15202-el-kassaby": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15212-head": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ed273fbaffc613ad7a0b4e20a05cdb23dae0b69fcca054cddc0b69434b3fe00d",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15214-murphy": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15219-aleksejuniene": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "587953b87f0960fdb256443986555fa7a1b3fcf1261d9050c292d52ff3d94e41",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15220-enns": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15221-fortin": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b5cc833ebbb01b09acf36ae9d34af6cdc05bc5d5ae1fc5df6ad5c4b9127c4fcc",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15226-cutler": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15227-beauchesne": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15229-heyl": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5c4a6f246ad68807a545db4b2561a7c6c85b27a80c3d01fefd5e94b4b061fc2f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15230-lazrak": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15232-kobor": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15235-aquino": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "c8b710a993d85d4145c6731d763b9d40e47cfa3fc729c04c8c2249b87bf1fa0d",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15238-frank": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15239-wu": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "34a517fc484056eeb83e8481a60bf71db8945c0caa4a176b950b6dd7fda570dd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15240-smukler": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae36e3db1009e035750fced1ddbe7b8842ccc7942b7f39b60c4e7b573532ad81",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15243-asselin": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15245-moore": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e87eaf8484b6ff68527e9b655884d586fbb7830f413407ef6bbd350d84c1a7b2",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15246-li": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1dcade15338b938c3a414f4821ce492d7e0c7e60c67344d9be8d5972fa6a3010",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15247-johnson": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e8933bd2df38af96a725793992220475b795cb96d4441a292f7cd8b469287ebf",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15248-gulati": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15251-kramer": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "6080eeff90ca72a6b84abd7d658b957140173b994c2ad4c2076051c17340ff5d",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15252-miller": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15253-wang": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b84b9f67e2f4f7c66bccba05cda3e1c58d36e1f345a1f455f1edc28c2a3ee9e3",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15255-norton": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "f91861dd847f9bae1343418e85db7fdb7e1c3a19fd2038f56101f12cd9500967",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15256-fedorova": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "9b499667c3b158fe37884844996e70c9ab18540fa314f38afaae0e402246b158",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15258-jacobs": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "d0f97b6a310ff98529c318029973ee5b9d9ea02e95be222795aec4b11a57f4d9",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15260-rieseberg": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5c4a6f246ad68807a545db4b2561a7c6c85b27a80c3d01fefd5e94b4b061fc2f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15262-luo": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15264-berdahl": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "3aa3b9764654d6ebaffa0e0321318b43da706998659c990f635e7adca8c73dbc",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15269-ollivier-gooch": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "86f8ad74ddea78946a8927b21cd9013060a0542a57a863be8d11aa850da9eb9b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15274-mackenzie": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "6716dfc7870c3cb117f84aaf7063ec0219ff67df333d76d9007cb1acaa909e2e",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15277-ducharme": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15278-roy": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "61b69603e88f783c0d37c7bd794fd32a9cac702e4a39e56b1f9d4bd3c7aa59f7",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15279-brumer": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15280-von-keyserlingk": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "c6c7f825da6c89100b7cba6600006ee8871b2f2bfe9d167873d85e7074ae0f65",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15283-shakya": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "4b970b391e4497e304ff3e7e6567c5949f97d7a5567ffb39500d8eeaec0106ef",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15286-lam": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e3d962653ecd5dd7c7c8243b721cf527231ebf2d4d220631b56049d872be591b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15288-charles": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "d8ff7abaebc82fad61b27b2fab52a207fc88259d3758f726d038f1d735fdea05",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15289-hallensleben": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "d648c01f09e675e40f073dd4895e6824a51601f0ae91bf9af9889594ee743d2b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15290-bansback": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "957300a128dcd6d3a4616db8f2a994459be0f89fb69854ca03a564f46d994fdf",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15293-dumont": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ffc4f9b1a2c7e755541f6578d7e41ed9adc54a9f545cf152f5023676c5bfae18",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15295-measday": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "212de208884f08f715c776c62e691ff1b03db9cfc46650ab0ab4fe6a4b8e0933",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15310-krems": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "304f8b41b75e6b9cc12b9adf66f637351ea9891569a81cacfaad428a73714787",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15311-oliffe": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "0fa1ad9e12fe46703c6cf0edc8886f122a9a637af0f447b9d43606825bd883cd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15317-leung": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15318-mazawi": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "05e05882ff8b5356f83ee005ab1f9d8b574788c8f684d9f90b543e1707c70380",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15320-hasinoff": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "d7ff160d459c03e8b6ba4815f5a56dbcf69bc8aeacf53f90aae5498889dfbda9",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15322-frank": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15324-lemieux": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "bbe9109ac4a8f98a07b3004850ff56800a50d6971bed2a85b1dabc0eb405a8a4",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15326-angert": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5c4a6f246ad68807a545db4b2561a7c6c85b27a80c3d01fefd5e94b4b061fc2f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15328-nimmon": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5c4a6f246ad68807a545db4b2561a7c6c85b27a80c3d01fefd5e94b4b061fc2f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15330-poh": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "2436dd6024b0af6afc0d4527da198cc6573c58260bc2c1173b5459085af97958",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15333-piret": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "bd41c9516a971013b2a4f5988c5eb928688d43394d7cd55b3b05d2dc38e5bf53",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15339-beatty": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "dc3b8ed44d704767a08de9b96058d8e650ec66e7eebafe5324808020c6b9b980",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15340-jenkins": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15341-cherkasov": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15343-murphy": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15344-chen": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15345-schwarz": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15347-schabas": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b84b9f67e2f4f7c66bccba05cda3e1c58d36e1f345a1f455f1edc28c2a3ee9e3",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15348-ford": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "a82ec4c408c8cdc06078d20c1ec6ab9d369529df700c8f2f24306f8a7b64f736",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15353-kolind": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15354-maijer": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae36e3db1009e035750fced1ddbe7b8842ccc7942b7f39b60c4e7b573532ad81",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15355-li": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5f15bfac5e242ce26889fc63a920073aa177b6a4dff12179a3699f12fc4360af",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15360-fannin": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "225519add75c7c3aad212ca2f8e4dce848f4c375562b5d6f814612ef19356c52",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15362-staub-french": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "82e2d5286a10e4df91268406a1e511c2dc3fc69bdf1a5eedfb59f6bd82bc371d",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15364-gick": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "7451b6b82eca1fd2b91d61d2284e4131707a4644430f4b8c5c1723d91cc40f4d",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15369-militzer": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "dfb8f2045802e85589914e4b8b4f87c901424ff55ce7e338b2b3dc5b765eca16",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15370-madden": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ffe5cee89e21e663c6e8f200c85d21373bb17da131b4e900c3ea0520e910a923",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15373-hirst": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15377-maldonado": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "937f10e9d2993b37022ec34358fa5c54c468648270dd47558c6309f852b2bf49",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15378-conway": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15380-gleave": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "884317b2ddcb36ef7d769b1a6ba25d4a2d243e47f67138ebe787e800b850a511",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15381-eng": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "0b6363128c09188a57c5be3ddbbdb58f6fb0c3da1ea1bba00faec5e4958f7547",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15383-anderson": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15387-de-angelis": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "bc898d1fe3a8bc3f4467f834487414c7888299623492df0724d26b2d403cae14",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15389-hodges": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae36e3db1009e035750fced1ddbe7b8842ccc7942b7f39b60c4e7b573532ad81",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15390-tran": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "462ba5b168128c1c6fe1cedf2eb2da42a05e5b2b5f442f165d6265018a1363f9",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15391-gadermann": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "74d0c1fd1480a26995a0384cdb3d2ed692a57197073bc69c19eb91544ce4ee70",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15394-laval": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "84881724c74d9b64fbb2cedd11c4561090e1cc8e6d6ace18de19a380a51a8dae",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15395-belliveau": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "d648c01f09e675e40f073dd4895e6824a51601f0ae91bf9af9889594ee743d2b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15397-ballarin": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "7f184afdc5e33464b5f9b5e3e5ac486e7629650521a5d7a160239cf817e3cdb2",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15398-antwi": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "994061e85a8ef96a4a8851ddbf91768ad04d32dcc2be84ea8395376c6a24efa6",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15403-dong": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae36e3db1009e035750fced1ddbe7b8842ccc7942b7f39b60c4e7b573532ad81",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15406-harris": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "3b8a978ba0de084b57dfa63d6d322a2dd23fc8a7d5375df2a87d2697eea2ccb4",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15407-shechter": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "60dd38bb3bf3dd6d889d83f1a1c9270e77f4e9d37da858113a0ea367f1a49468",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15412-bromme": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1e38409e82b4081a76c9ade4d5b9c6794f2ba5a970c3fe191695d991cfb1d5f0",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15413-cautis": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15414-chen": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "669777968c0e917c5e17e97729f27bbccdb9a46c56ad9b6a27797481b8672549",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15416-aviles": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "bc898d1fe3a8bc3f4467f834487414c7888299623492df0724d26b2d403cae14",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15419-roehr": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "94a7dceabe77d240ed5a1bc5b9a5030f8eaaced7cf9e840c0963cab9b04410c2",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15420-gay": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "df5139f3025e510256ab147df59b5bfd1e3d322ad6580b97da769a50cf4a15a4",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15421-algar": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ea22b1171e6e167674eeb3c27b45b015703353aab04465a83fccf63dca7653e2",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15425-huebner": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1019d988be540411a98a6d21e60b07e45a0b684c1997cc0361dbcf9ea99d7612",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15428-gill": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ea1698dd5228ba4d953382e3b1926f404436d8fb64251c5c25450e098546bb72",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15434-fuller": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "0b5dcff40a1b22e0d1eae39bfaa67f34c89d7650018c6ad028f2d3cbc89a8f90",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15435-sossi": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "23034b0de2c223e63ac3df9acd83360dbe3180c5d2262cc723e74f68d8b271b4",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15438-duong": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae36e3db1009e035750fced1ddbe7b8842ccc7942b7f39b60c4e7b573532ad81",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15439-bakan": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "d171bc0480628754f70f428ba836ba58daa727fd188f91c637a3988d64a361c5",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15441-allen": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15442-howard": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "548634a9a96f572eea95f3eb7c1219f1d9e53c04ca179af15376c57ebcb1716d",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15444-milligan": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15446-kim": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "f4bc4339a6461f4a270720fafcb8856b56996cdf9b86d90d041d47b0b306e61a",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15447-altshuler": {
+  "attempt": "2026-12-27",
+  "error": "TimeoutError",
+  "ok": false
+ },
+ "www.grad.ubc.ca/researcher/15448-gunderson": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15449-frigaard": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "47819e0a508e67ba8c9e65e59c6bae9c4f1a476ea99cc33eaa043bf6038a871e",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15451-martinez": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15452-frankel": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15611-petherick": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15615-norman": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15617-carrillo": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15618-frostad": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "cd2e2f31f64ab5bcb5adcf0d23f44c229a26b18a8035c550c6e49e215f6a81b3",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15619-qian": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "f8d0cb052b501edac4982db5d014a16ca0259cbd101402c3f9e4a55ec557c501",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15620-miskovic": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae36e3db1009e035750fced1ddbe7b8842ccc7942b7f39b60c4e7b573532ad81",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15621-corella-morales": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15625-christopoulos": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15627-barbic": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15628-douglas": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15629-madiseh": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15631-katz": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15632-weber": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "0fa1ad9e12fe46703c6cf0edc8886f122a9a637af0f447b9d43606825bd883cd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15636-casas-aguilar": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15637-zhang": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "3b8a978ba0de084b57dfa63d6d322a2dd23fc8a7d5375df2a87d2697eea2ccb4",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15638-mcdougall": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15704-huemoeller": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15762-walsh": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15763-skoretz": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15765-sadarangani": {
+  "attempt": "2026-12-27",
+  "error": "TimeoutError",
+  "ok": false
+ },
+ "www.grad.ubc.ca/researcher/15802-abdul-mageed": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5c4a6f246ad68807a545db4b2561a7c6c85b27a80c3d01fefd5e94b4b061fc2f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15882-lockwood": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae36e3db1009e035750fced1ddbe7b8842ccc7942b7f39b60c4e7b573532ad81",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15884-hunt": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae36e3db1009e035750fced1ddbe7b8842ccc7942b7f39b60c4e7b573532ad81",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15931-conklin": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15932-burton": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ae36e3db1009e035750fced1ddbe7b8842ccc7942b7f39b60c4e7b573532ad81",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15933-karakochuk": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5c4a6f246ad68807a545db4b2561a7c6c85b27a80c3d01fefd5e94b4b061fc2f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15935-bacca": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "1630ebb11021abfbcde295045db85f1f77927d60d20e1d814d4c56649cd60a5b",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15936-jelovica": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "5c4a6f246ad68807a545db4b2561a7c6c85b27a80c3d01fefd5e94b4b061fc2f",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15957-orell": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/15959-daugaard": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/16104-lee": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "03942d0c866cf5b7481c3d5a7a111b73d682c1fc40d190589e534137da2d7404",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/16163-anglesio": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "ea46bf3458eac2310e5809716f544feb23e30fa3ea9ce28caabd7d1d06aed4b5",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/16195-rysanek": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "fe873432e8f8151f12ce24f624344b3a4c83181a5a9a87a24387adc384633308",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/16196-huot": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "e2cabe435766c2f1be7871eb242cfc4cf8e4aa9bae8b6679fe762b9aa60b9fbd",
+  "ok": true
+ },
+ "www.grad.ubc.ca/researcher/16197-stefanska": {
+  "checked": "2026-12-27",
+  "excerpt": null,
+  "hash": "b2f7dde9ae996cc9310e95544196b85b5b66a6b514d72a0328009298028fdf42",
+  "ok": true
+ },
  "www.gs.cuhk.edu.hk/admissions/scholarships-fees/VCPHD": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "d122b47cfe0167bdd08b7dda41af4d79b163a2bd9b63a827639620c7892ee448",
   "ok": true,
@@ -22566,7 +24616,7 @@
   ]
  },
  "www.gsas.columbia.edu/content/east-asian-languages-and-cultures-phd": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -22646,7 +24696,7 @@
   ]
  },
  "www.i.kyoto-u.ac.jp/assets/pdf/admission/application/doctor-2027-4-en.pdf": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -22712,7 +24762,7 @@
   ]
  },
  "www.imperial.ac.uk/study/fees-and-funding/scholarships-search/presidents-phd-scholarships-20272028.php": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "An annual stipend of £27,036 (2027-28 rate) to support living costs",
   "hash": "d9e504c3824a0a8f136b9bdf61d3834f0bb7b137d3af3841b22e5fc95685cb2f",
   "ok": true,
@@ -22806,7 +24856,7 @@
   ]
  },
  "www.isct.ac.jp/plugins/cms/component_download_file.php?contentsDataId=&contentsId=&fileName=School+of+Computing+Brochure&key=b8c842e4b04a3cbb8c2f2223576a1f01.pdf&pageId=3328&prevId=&type=1": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -22829,12 +24879,12 @@
   ]
  },
  "www.isek.uzh.ch/en/culturestudies/studies/phd.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ist.hokudai.ac.jp/eng/examinfo/files/2026PDEng.pdf": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -22880,17 +24930,17 @@
   ]
  },
  "www.kau.edu.sa/en/programs/phd-of-sharia-islamic-studies": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.kau.edu.sa/faculty/en/cis/programs?department=CPCS&program=PHD": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.kau.edu.sa/faculty/en/science/programs": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -23062,7 +25112,7 @@
   ]
  },
  "www.khist.uzh.ch/en/chairs/ostasien/studies-teaching/phd.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -24039,7 +26089,7 @@
   ]
  },
  "www.mgmt.ucl.ac.uk/node/2285": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -24051,17 +26101,17 @@
   "review": []
  },
  "www.monash.edu/study/courses/find-a-course/education-0079": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/international-tuition-scholarship": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/monash-graduate-scholarship-mgs": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -24456,7 +26506,7 @@
   "review": []
  },
  "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/npgs": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "Revised monthly stipend for students with effect from January 2026.",
   "hash": "39ad1cf602ac791acf8183c05f77a2ca3133b7a017ae87e1ce5ce72527851b6e",
   "ok": true,
@@ -24484,7 +26534,7 @@
   ]
  },
  "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/pga": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "Revised monthly stipend for students with effect from January 2026.",
   "hash": "52fe9ca2516b8c179921af39742eba412585f7acc3333428c22a0e10daec1de1",
   "ok": true,
@@ -24517,7 +26567,7 @@
   ]
  },
  "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/rss": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "Revised monthly stipend for students with effect from January 2026.",
   "hash": "c825f2d8201e0c18394df2403fcb76d0087d19671a468dabaff4d68078983483",
   "ok": true,
@@ -24660,152 +26710,152 @@
   ]
  },
  "www.otago.ac.nz/economics/study/undergraduate/major/postgraduate/phd-in-economics": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.otago.ac.nz/ncpacs/study": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.otago.ac.nz/ncpacs/study/phd-study": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-anthropology": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-biology": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-chemistry": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-clinical-medicine": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-computer-science": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-economics": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-education": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-engineering-science": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-english": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-experimental-psychology": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-history": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-interdisciplinary-life-environmental-science": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-international-development": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-international-relations": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-law": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-literature-and-arts": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-mathematics": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-pharmacology": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-philosophy": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-politics": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-public-policy": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-social-data-science": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-social-policy": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-sociology": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-statistics": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -24871,7 +26921,7 @@
   ]
  },
  "www.politicas.posgrado.unam.mx/doctorado-en-ciencias-politicas-y-sociales/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -25146,12 +27196,12 @@
   ]
  },
  "www.qub.ac.uk/courses/postgraduate-research/media-broadcast-phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.qub.ac.uk/courses/postgraduate-research/phd-opportunities/challenging-the-stereotype-media-framing-and-selfpresentation-of-women-athletes-in-northern-ireland.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -25750,7 +27800,7 @@
   ]
  },
  "www.sipa.columbia.edu/sipa-education/phd-sustainable-development": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -25914,7 +27964,7 @@
   "review": []
  },
  "www.sydney.edu.au/scholarships/australian-government-research-training-program/rtp-international.html": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "$44,293 p.a. stipend (2027 rate)",
   "hash": "304fcbd47205f576c0c9cc0cc90f6768a7cdf69fa2d9177e5724dda3eee545cc",
   "ok": true,
@@ -25942,7 +27992,7 @@
   ]
  },
  "www.tara.tcd.ie/tara8/server/api/core/bitstreams/2f142b18-5475-42cd-906e-9848fadbad8d/content": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -27219,37 +29269,37 @@
   ]
  },
  "www.ualberta.ca/en/anthropology/graduate-programs/phd-program/index.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ualberta.ca/en/drama/graduate/phd-in-performance-studies/index.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ualberta.ca/en/economics/graduate-programs/phd-in-economics.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ualberta.ca/en/graduate-programs/doctor-of-philosophy-in-rehabilitation-science-rehabilitation-medicine.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ualberta.ca/en/graduate-programs/doctor-of-philosophy-in-the-history-of-art-design-and-visual-culture-art-and-design.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ualberta.ca/en/graduate-programs/history-and-classics.html": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
  "www.ub.edu/business-school/?columns=1&font_size=normal&format=pdf&image_size=medium&links=include&pmb-post=321&post-type=page&print-my-blog=1&rendering_wait=0&show_categories=1&show_content=1&show_date=1&show_date_printed=1&show_featured_image=1&show_site_tagline=1&show_site_title=1&show_site_url=1&show_title=1&statuses%5B%5D=publish": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -27315,7 +29365,7 @@
   ]
  },
  "www.ucl.ac.uk/prospective-students/scholarships/research-excellence-scholarship": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": "Deadline: Friday, 8th January 2027",
   "hash": "b8704c52b7018a6aa14da916a9a69bdbeb803d8bbde4f2aab6a49992b38d4ddb",
   "ok": true,
@@ -27328,7 +29378,7 @@
   ]
  },
  "www.ucm.es/doctorado/phd-english-linguistics/file/documento-baremo-acceso?ver=": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -28123,7 +30173,7 @@
   ]
  },
  "www.universiteitleiden.nl/binaries/content/assets/science/liacs-phd-positions.pdf": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -28166,7 +30216,7 @@
   ]
  },
  "www.unsw.edu.au/research/hdr/scholarships/main-funding-schemes": {
-  "checked": "2026-12-26",
+  "checked": "2026-12-27",
   "excerpt": null,
   "hash": "e87c11b78cd5f16ad435aa5722abd2b4cddf76861649426d6ad52f3a2dd58346",
   "ok": true,
@@ -28368,7 +30418,7 @@
   "review": []
  },
  "www.waseda.jp/fpse/gse/news/2018/10/03/7651/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
@@ -28380,7 +30430,7 @@
   "review": []
  },
  "www.wur.nl/en/show/virtual-open-day-huji.htm": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "HTTPError",
   "ok": false
  },
@@ -28514,7 +30564,7 @@
   ]
  },
  "wwz.unibas.ch/en/gsbe/phd/": {
-  "attempt": "2026-12-26",
+  "attempt": "2026-12-27",
   "error": "ValueError",
   "ok": false
  },
