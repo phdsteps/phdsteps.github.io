@@ -11,7 +11,44 @@ psSet(psEnglish());function psLang(){psSet(!document.documentElement.classList.c
 @media(max-width:1150px){.ps{padding:0 2%}.psnav{margin-left:0;width:auto;flex:1}.psnav a{padding:.5em}.ps .signin{padding:.7em 1em}}
 @media(max-width:940px){.ps{flex-wrap:wrap;padding:10px 4% 0;gap:6px}.ps .logo{margin-right:auto;font-size:21px}.psnav{order:4;flex:1 1 100%;overflow:auto}.psnav a{min-height:49px;font-size:13px;flex:1}.psnav .gb{font-size:11px}.ps .lng{padding:5px}.ps .lens{display:none}}
 @media(max-width:560px){.psnav{display:grid;grid-template-columns:repeat(3,1fr)}.psnav a{padding:4px;min-height:43px}.ps .logo{font-size:18px}.ps .signin{padding:8px;font-size:12px}.ps .lng{font-size:12px}}
-</style><div class="ps"><a class="logo" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 8L12 3l11 5-11 5z M5 10v7q7 5 14 0v-7 M2 9v8"/></svg><span>PhDSteps<small>Your PhD Journey, Step by Step</small></span></a><div class="psnav"><a class="" href="/"><span class="cn">首页</span><span class="gb">Home</span></a><a class="" href="/apply.html"><span class="cn">博士申请</span><span class="gb">Apply</span></a><a class="" href="/apply.html#lab"><span class="cn">选校与资助</span><span class="gb">Funding</span></a><a class="sel" href="/academy.html"><span class="cn">博士成长</span><span class="gb">Development</span></a><a class="" href="/#forum"><span class="cn">学术社区</span><span class="gb">Community</span></a><a class="" href="/#plan:tools"><span class="cn">资源工具</span><span class="gb">Resources</span></a></div><button type=button class="lng" onclick="psLang()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 .01 0 M2 12h20 M12 2q-9 10 0 20 9-10 0-20"/></svg>中 / EN</button><a class="lens" href="/#find" aria-label="搜索 Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 2a8 8 0 1 0 .01 0 M16 16l6 6"/></svg></a><a class="signin" href="/#account"><span class="zh">登录 / 注册</span><span class="eng">Sign in / Join</span></a></div><main></main><section></section><footer></footer><dialog></dialog>
+</style><style>body .ps .psnav{width:auto;flex:1;gap:4px;align-items:stretch}
+body .ps .psnav a{flex:1;white-space:normal;line-height:1.28;text-align:center;padding:8px 3px;min-width:0}
+body .psnav .gb{font-size:12px;white-space:normal}
+body .psnav .cn{font-size:14px;white-space:normal}
+body .ps a{text-decoration:none}
+.go,#hub button,#hub .link,.old summary{cursor:pointer;background:#edf2f5;color:#123552;border-radius:10px;display:inline-block;padding:11px 15px;font:600 14px/1.5 Arial,sans-serif;border:0;text-decoration:none;margin:3px}
+#hub .on,#hub button:hover,#hub .link:hover,.go:hover{background:#10314f;color:#fff}
+.qs{font-size:12px}
+#hub,.old,.editorial{width:min(1140px,92%);margin:34px auto 68px;color:#132f47;line-height:1.8}
+#hub *,.editorial *{box-sizing:border-box;overflow-wrap:anywhere}
+#hub h1,.editorial h2{font:normal clamp(27px,3vw,44px)/1.32 Georgia,serif;margin:10px 0 16px;color:inherit}
+#hub h2{font-size:21px;margin:10px 0}
+#hub p,.editorial p{font-size:15px;line-height:1.9;color:inherit;margin:10px 0}
+#hub .banner,.editorial .about{background:linear-gradient(105deg,#091f36 10%,rgba(9,31,54,.89) 48%,rgba(9,31,54,.3)),url(campus.webp) 59% 12%/230% auto;color:#fff;padding:clamp(22px,4vw,58px);border-radius:20px}
+#hub .banner p,.about p{max-width:690px}
+#hub small,.editorial small{letter-spacing:.12em;color:#986d2e;font-weight:bold;font-size:12px}
+#hub .banner small,.about small{color:#edcf95}
+.letter{background:#fbf7ee;padding:6% 11%;border-radius:16px;margin-top:26px}
+.letter p{font:17px/2 Georgia,serif}
+#hub .strip{margin:19px 0;display:flex;flex-wrap:wrap;gap:4px}
+#hub .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr));gap:18px;margin:16px 0}
+#hub article{padding:23px;border:1px solid #dce4ea;border-radius:16px;background:white;min-width:0}
+#hub input:not([type=checkbox]),#hub select,#hub textarea{font:inherit;padding:10px 12px;background:#fafbfd;color:#132f47;border:1px solid #c9d6de;border-radius:9px;margin:5px 0;max-width:100%;min-width:0}
+#hub textarea,#hub input[type=search]{width:100%}
+#hub label{display:block;border-bottom:1px solid #eee;padding:10px 0}
+#hub input[type=checkbox]{appearance:auto;width:18px;height:18px;accent-color:#90642a;vertical-align:middle}
+#hub a:not(.link){color:#80591c;text-decoration:underline}
+#hub .scroll{overflow:auto}
+#hub table{border-collapse:collapse;width:100%}
+#hub td,#hub th{min-width:145px;max-width:340px;padding:14px;text-align:left;vertical-align:top;border-bottom:1px solid #dde5eb}
+#hub th{background:#f8f5ec}
+#hub details,.old details{margin:12px 0}
+#hub summary{cursor:pointer;font-weight:bold}
+#hub progress{width:100%;accent-color:#ad8241}
+@media(max-width:1170px){body .ps{flex-wrap:wrap;height:auto;padding:10px 3%}body .ps .psnav{order:5;flex:1 1 100%}body .ps .logo{margin-right:auto}}
+@media(max-width:740px){body .ps .psnav{display:grid;grid-template-columns:repeat(3,1fr)}body .psnav .gb{font-size:11px}.letter{padding:24px}}
+@media(max-width:720px){#hub .banner,.editorial .about{background-size:auto,auto 1100px}}
+</style><div class="ps"><a class="logo" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 8L12 3l11 5-11 5z M5 10v7q7 5 14 0v-7 M2 9v8"/></svg><span>PhDSteps<small>Your PhD Journey, Step by Step</small></span></a><div class="psnav"><a class="" href="/"><span class="cn">首页</span><span class="gb">Home</span></a><a class="" href="/apply.html"><span class="cn">博士申请中心</span><span class="gb">PhD Application Center</span></a><a class="" href="/development.html"><span class="cn">博士成长中心</span><span class="gb">PhD Development Center</span></a><a class="" href="/#forum"><span class="cn">学术社区</span><span class="gb">Academic Community</span></a><a class="" href="/career.html"><span class="cn">职业发展中心</span><span class="gb">Career Development Center</span></a><a class="sel" href="/resources.html"><span class="cn">资源工具中心</span><span class="gb">Academic Resources & Tools Center</span></a></div><button type=button class="lng" onclick="psLang()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 .01 0 M2 12h20 M12 2q-9 10 0 20 9-10 0-20"/></svg>中 / EN</button><a class="lens" href="/#find" aria-label="搜索 Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 2a8 8 0 1 0 .01 0 M16 16l6 6"/></svg></a><a class="signin" href="/#account"><span class="zh">登录 / 注册</span><span class="eng">Sign in / Join</span></a></div><main></main><section></section><footer></footer><dialog></dialog>
 <script>
 const $=x=>document.querySelector(x),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let en=+psEnglish(),L=(a,b)=>en?b:a

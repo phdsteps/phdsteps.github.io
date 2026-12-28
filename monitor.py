@@ -201,3 +201,25 @@ def run():
  path.write_text(json.dumps(data,sort_keys=True,ensure_ascii=False,indent=1)+'\n')
  print(len(data),sum(bool(r['ok']) for r in data.values()),'accessible')
 if __name__=='__main__':run()
+def qs_watch():
+ import urllib.request,os,html
+ from pathlib import Path
+ url='https://www.topuniversities.com/qs-top-uni-wur'
+ try:
+  with urllib.request.urlopen(url,timeout=18) as response:
+   if urlsplit(response.url).hostname!='www.topuniversities.com':raise ValueError()
+   page=response.read(6000000).decode()
+  clean=' '.join(html.unescape(re.sub('<[^>]*>',' ',page)).split())
+  versions=set(re.findall(r'QS World University Rankings[®™ ]+(20\d\d)\b',clean,re.I))
+  if not versions:raise ValueError()
+  current=max(versions)
+  if current!='2027':msg='New edition detected: '+current+'. Map university identities before publication.'
+  else:
+   rows=re.findall('<tr><td>([0-9]+)</td><td>[^<]+<br>([^<]+)</td>',Path('apply.html').read_text())
+   confirmed=sum(bool(re.search(r'(?<!\d)=?'+rank+r'\s+'+re.escape(html.unescape(name)),clean)) for rank,name in rows)
+   msg=f'2027: {confirmed}/200 rank and name pairs verified. '+('Review unmatched records.' if confirmed!=200 else 'No revision needed.')
+ except Exception as e: msg='Source unavailable or ambiguous. Retained last verified edition. '+type(e).__name__
+ print('QS check:',msg)
+ if os.getenv('GITHUB_STEP_SUMMARY'):
+  with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:print('### QS edition monitor\n'+msg+'\n'+url,file=out)
+if __name__=='__main__':qs_watch()
