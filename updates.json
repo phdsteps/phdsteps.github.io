@@ -1,16 +1,16 @@
 {
  "aap.cornell.edu/aap-editorial-style-guide/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_redirect_review",
   "ok": false
  },
  "aap.cornell.edu/architecture/graduate-architecture-programs/ph-d-in-history-of-architecture-and-urban-development/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_redirect_review",
   "ok": false
  },
  "aap.cornell.edu/planning/crp-academic-programs/doctor-of-philosophy-in-city-and-regional-planning/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_redirect_review",
   "ok": false
  },
@@ -22,12 +22,12 @@
   "review": []
  },
  "adelaideuni.edu.au/content/dam/adelaideuniversity/documents/research/graduate-research-school/pdfs/enhancing-acoustic-signals-for-underwater-communication-and-sonar.pdf": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_redirect_review",
   "ok": false
  },
  "admin.aprc.wustl.edu/academics/graduate-admissions/deadlines.html": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_gaierror",
   "ok": false
  },
@@ -960,7 +960,7 @@
   "review": []
  },
  "areas.fuqua.duke.edu/management/ph-d-program/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_TimeoutError",
   "ok": false
  },
@@ -978,7 +978,7 @@
   ]
  },
  "art.snu.ac.kr/en/admissions/degree/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_disallow",
   "ok": false
  },
@@ -1432,12 +1432,12 @@
   ]
  },
  "business.wisc.edu/phd/management-human-resources/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
  "catalog.cornell.edu/programs/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
@@ -1500,82 +1500,82 @@
   ]
  },
  "catalog.illinois.edu/graduate/aces/human-development-family-studies-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/bus/business-administration-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/education/education-policy-organization-leadership-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/education/educational-psychology-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/engineering/computer-science-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/engineering/industrial-engineering-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/faa/art-history-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/faa/landscape-architecture-phd/index.html": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/faa/musicology-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/biochemistry-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/biophysics-quantitative-biology-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/history-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/italian-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/linguistics-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/mathematics-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.illinois.edu/graduate/las/philosophy-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
@@ -3470,42 +3470,42 @@
   "review": []
  },
  "catalog.upenn.edu/graduate/perelman-medicine/programs/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/biology-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/chemistry-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/computer-information-science-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/education-policy-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/ethics-legal-studies-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/genomics-computational-biology-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
  "catalog.upenn.edu/graduate/programs/learning-sciences-technologies-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
@@ -3948,7 +3948,7 @@
   "review": []
  },
  "cds.nyu.edu/phd-admissions-requirements/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
@@ -3988,7 +3988,7 @@
   ]
  },
  "classics.fas.harvard.edu/ancient-history": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
@@ -4066,7 +4066,7 @@
   "review": []
  },
  "communication.yonsei.ac.kr/communication/admissions.do": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_TimeoutError",
   "ok": false
  },
@@ -4252,12 +4252,12 @@
   ]
  },
  "cscience.skku.edu/eng_cscience/faculty_math.do?mode=download&sqProfessor=&sqProfessorAttach=2985": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_TimeoutError",
   "ok": false
  },
  "datasciences.utoronto.ca/search-ds-programs/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
@@ -4965,7 +4965,7 @@
   ]
  },
  "ealc.fas.harvard.edu/phd-history-and-east-asian-languages": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
@@ -5138,12 +5138,12 @@
   ]
  },
  "education.jhu.edu/doctoral-programs/doctor-of-philosophy-in-education/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "education.jhu.edu/doctoral-programs/doctor-of-philosophy-in-education/doctor-of-philosophy-in-education-admission-details/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
@@ -5340,7 +5340,7 @@
   ]
  },
  "epsy.tamu.edu/academics/learning-design-technology-doctoral/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "redirect_review",
   "ok": false
  },
@@ -5563,7 +5563,7 @@
   "review": []
  },
  "ftsm.ukm.my/v6/doctoral-programme": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_TimeoutError",
   "ok": false
  },
@@ -5601,7 +5601,7 @@
   ]
  },
  "ggis.illinois.edu/academics/graduate-programs/phd-geography": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
@@ -5674,7 +5674,7 @@
   ]
  },
  "gradsch.hku.hk/prospective_students/fees_scholarships_and_financial_support/hong_kong_phd_fellowship_scheme": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": null,
   "hash": "1dc18d22114adc68abbedfbb01a342c09ed69986f2d6b15b97258ae9f31c9862",
   "ok": true,
@@ -5687,7 +5687,7 @@
   ]
  },
  "gradschool.princeton.edu/academics/degrees-requirements/fields-study": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
@@ -5755,7 +5755,7 @@
   "review": []
  },
  "greekandromanstudies.humanities.mcmaster.ca/graduate-programs/phd-in-greek-and-roman-studies/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_disallow",
   "ok": false
  },
@@ -6595,12 +6595,12 @@
   ]
  },
  "ice.skku.edu/eng_enc/systems_intro.do": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_TimeoutError",
   "ok": false
  },
  "iczu.zju.edu.cn/_upload/article/files/2b/3b/e20929be480ba21faedb2a0198ed/8d00a6ca-b5f1-49de-8317-5e44cb7a2f73.pdf": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
@@ -6904,7 +6904,7 @@
   ]
  },
  "knight-hennessy.stanford.edu/admission/before-you-apply": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": null,
   "hash": "67634f4cf19e9f0a194eebf0f856beda72fb3482626be26f8f862b68e3ef9626",
   "ok": true,
@@ -6953,7 +6953,7 @@
   "review": []
  },
  "lifesciencesphd.unige.ch/?trk=public_post_main-feed-card_reshare-text": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_OSError",
   "ok": false
  },
@@ -7012,7 +7012,7 @@
   ]
  },
  "marsal.umich.edu/academics-admissions/degrees/doctoral": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
@@ -7309,7 +7309,7 @@
   ]
  },
  "new.business.purdue.edu/phd/programs/strategic-management/home.php": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
@@ -7369,10 +7369,12 @@
   ]
  },
  "nusgs.nus.edu.sg/scholarships/commonwealth-scholarship": {
+  "attempt": "2026-12-28",
   "checked": "2026-12-27",
+  "error": "short_content",
   "excerpt": "The above stipend rates will take effect from 1 January 2026. Subsidy for full tuition fees at the University.",
   "hash": "0be70bee51f8ca5b280be7ffd40ecc0c18628a20d5f79fb9ce55cf3704476417",
-  "ok": true,
+  "ok": false,
   "review": [
    [
     "funding",
@@ -7382,10 +7384,12 @@
   ]
  },
  "nusgs.nus.edu.sg/scholarships/nus-research-scholarship": {
+  "attempt": "2026-12-28",
   "checked": "2026-12-27",
+  "error": "short_content",
   "excerpt": "The above stipend rates will take effect from 1 January 2026.",
   "hash": "67f2510249822cadc57f0adb3707de45f72bc4a042e430bd8d0d7e895786deea",
-  "ok": true,
+  "ok": false,
   "review": [
    [
     "degree",
@@ -7400,10 +7404,12 @@
   ]
  },
  "nusgs.nus.edu.sg/scholarships/presidents-graduate-fellowship/": {
+  "attempt": "2026-12-28",
   "checked": "2026-12-27",
+  "error": "short_content",
   "excerpt": null,
   "hash": "86621d4d1b9bc80d6a90955c597cee71f020225d62dee500f5b517da81315ee4",
-  "ok": true,
+  "ok": false,
   "review": [
    [
     "degree",
@@ -7418,12 +7424,12 @@
   ]
  },
  "oge.mit.edu/graduate-admissions/programs/doctoral-degrees/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
  "oge.mit.edu/programs/philosophy/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
@@ -7801,7 +7807,7 @@
   ]
  },
  "philos.humanities.mcmaster.ca/graduate-programs/phd-philosophy/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_disallow",
   "ok": false
  },
@@ -7839,7 +7845,7 @@
   ]
  },
  "physics.hkust.edu.hk/programs/postgraduate-programs/pg-research-awards": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": null,
   "hash": "79a26fd76f746e45af85ec0b9217f6b82f57007607bc72e568f848bfabb549aa",
   "ok": true,
@@ -7890,7 +7896,7 @@
   ]
  },
  "polyomics.gla.ac.uk/postgraduate/research/precisionmedicine/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_SSLCertVerificationError",
   "ok": false
  },
@@ -8345,12 +8351,12 @@
   ]
  },
  "qrssc.qu.edu.qa/en-us/students/admission/graduate/program-requirements": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_ConnectionResetError",
   "ok": false
  },
  "rackham.umich.edu/programs-of-study/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
@@ -8393,7 +8399,7 @@
   ]
  },
  "registryservices.ed.ac.uk/student-funding/postgraduate/international/doctoral-college": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": null,
   "hash": "79300ea1a180e9988377d0316a4fc471d91966dd7bda25486c4763aef29c2f7b",
   "ok": true,
@@ -8599,7 +8605,7 @@
   ]
  },
  "research.unimelb.edu.au/study/experience/researcher-life": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
@@ -8667,17 +8673,17 @@
   ]
  },
  "rsidea.whu.edu.cn/e-enroll.html": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_444",
   "ok": false
  },
  "sap-dev.mit.edu/overview": {
-  "attempt": "2026-12-27",
-  "error": "robots_disallow",
+  "attempt": "2026-12-28",
+  "error": "robots_TimeoutError",
   "ok": false
  },
  "scholarships.unimelb.edu.au/awards/graduate-research-scholarships": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "checked": "2026-12-23",
   "error": "robots_HTTP_403",
   "excerpt": null,
@@ -8685,7 +8691,7 @@
   "ok": false
  },
  "scholarships.unimelb.edu.au/awards/melbourne-research-scholarship": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "checked": "2026-12-23",
   "error": "robots_HTTP_403",
   "excerpt": null,
@@ -8693,7 +8699,7 @@
   "ok": false
  },
  "scholarships.uq.edu.au/scholarship/graduate-school-scholarships-uqgss-%E2%80%93-includes-rtp": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": "Living stipend of $40,600 per annum tax free (2027 rate), indexed annually, Single Overseas Student Health Cover (OSHC)",
   "hash": "f7dbcf6047649d3edece7e8480d636195526736d242d959887ef66e0b18217ca",
   "ok": true,
@@ -8924,17 +8930,17 @@
   "review": []
  },
  "smtd.umich.edu/degree/doctor-of-philosophy-in-musicology-historical-emphasis/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
  "smtd.umich.edu/department/music-theory/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
  "smtd.umich.edu/faculty-directory/?department=musicology": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
@@ -8946,7 +8952,7 @@
   "review": []
  },
  "solar.anu.edu.au/node/2330": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
@@ -9132,17 +9138,17 @@
   ]
  },
  "special.lib.gla.ac.uk/postgraduate/research/appliedlinguistics/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_SSLCertVerificationError",
   "ok": false
  },
  "sph.tamu.edu/departments/hb/doctoral/phd.html": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_404",
   "ok": false
  },
  "sph.tamu.edu/departments/phd-phs.html": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_404",
   "ok": false
  },
@@ -9267,7 +9273,7 @@
   ]
  },
  "study.anu.edu.au/scholarships/find-scholarship/anu-university-research-scholarships": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": "Domestic application deadline: 26 October 2026",
   "hash": "91d4694bb6dbe5a53dcd52996ecba9eab4ed0d26dfaedc65df160c2517038f30",
   "ok": true,
@@ -11659,7 +11665,7 @@
   ]
  },
  "study.nus.edu.sg/arts-and-humanities": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
@@ -11718,7 +11724,7 @@
   "review": []
  },
  "uchile.cl/english-version/education/doctoral-programs": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_RemoteDisconnected",
   "ok": false
  },
@@ -12333,8 +12339,8 @@
   ]
  },
  "w1.origin.smith.queensu.ca/grad_studies/PHD/program-details/areas-of-specialization/strategy.php": {
-  "attempt": "2026-12-27",
-  "error": "robots_TimeoutError",
+  "attempt": "2026-12-28",
+  "error": "robots_OSError",
   "ok": false
  },
  "warwick.ac.uk/fac/arts/ren/prospective/": {
@@ -12498,19 +12504,19 @@
   ]
  },
  "welcome.kaznu.kz/en/education_programs/foreign/speciality/1356": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_404",
   "ok": false
  },
  "wiwi.univie.ac.at/en/studies/during-the-studies/phd/admission/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_500",
   "ok": false
  },
  "www.ai.hku.hk/programmes/research-based": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "effective": "ai.hku.hk/index.php/programmes/research-based",
-  "error": "robots_redirect_review",
+  "error": "robots_TimeoutError",
   "ok": false,
   "previous_error": "HTTP_404"
  },
@@ -12778,12 +12784,12 @@
   ]
  },
  "www.arts.cuhk.edu.hk/web/postgraduate-admissions": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_SSLCertVerificationError",
   "ok": false
  },
  "www.auckland.ac.nz/en/study/scholarships-and-awards/scholarship-types/scholarships-for-international-students/doctoral-scholarships-for-international-students.html": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": null,
   "hash": "8ccdf8315341b04b939d5f0ab81bf0e031eee1125e1efa30f05d19e9d3e953cb",
   "ok": true,
@@ -12814,7 +12820,7 @@
   ]
  },
  "www.aud.ucla.edu/academics/m-a-ph-d-in-architecture": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_SSLCertVerificationError",
   "ok": false
  },
@@ -13638,7 +13644,7 @@
   ]
  },
  "www.bme.columbia.edu/biomedical-engineering/academics/graduate/phd": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
@@ -14258,24 +14264,24 @@
   ]
  },
  "www.cambridgetrust.org/scholarship/cambridge-international-scholarship/": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": null,
   "hash": "2ed113b15ead13f29347e6a98c7ad54283987ad096de8479cacefb3b1517a6dd",
   "ok": true,
   "review": []
  },
  "www.cardiff.ac.uk/study/postgraduate/subjects/business-full-time-programmes": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.cardiff.ac.uk/study/postgraduate/subjects/computer-science-and-informatics": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.cardiff.ac.uk/study/postgraduate/subjects/law": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
@@ -14676,8 +14682,8 @@
   ]
  },
  "www.das.uchile.cl/web_en/das_docencia_doctorado.html": {
-  "attempt": "2026-12-27",
-  "error": "HTTP_403",
+  "attempt": "2026-12-28",
+  "error": "robots_SSLCertVerificationError",
   "ok": false
  },
  "www.design.cmu.edu/design-cmu": {
@@ -14699,22 +14705,22 @@
   ]
  },
  "www.design.upenn.edu/architecture/phd/phd-architecture": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
  "www.durham.ac.uk/business/programmes/phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.durham.ac.uk/departments/academic/anthropology/postgraduate-study/research-degrees/phd-in-anthropology/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.durham.ac.uk/departments/academic/mathematical-sciences/postgraduate-study/postgraduate-research-degrees/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
@@ -14806,7 +14812,7 @@
   "review": []
  },
  "www.egr.msu.edu/~jmendoza/join.html": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_redirect_review",
   "ok": false
  },
@@ -15675,12 +15681,12 @@
   ]
  },
  "www.fed.cuhk.edu.hk/cri/programmes/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.gatescambridge.org/apply/eligibility/": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": null,
   "hash": "e6a300d0432b0c91cf6eb5824bdbe37886b109122aa9d17648ada3b0a7eb4fa0",
   "ok": true,
@@ -15869,7 +15875,7 @@
   ]
  },
  "www.grad.ubc.ca/awards/affiliated-fellowships-doctoral-program": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": null,
   "hash": "04c2b44d4a4ee2413f13ad289e42abcd95e5e26ca4931a72694077434e3fd49a",
   "ok": true,
@@ -15897,7 +15903,7 @@
   ]
  },
  "www.grad.ubc.ca/awards/four-year-doctoral-fellowship-4yf": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": null,
   "hash": "273e1d7db5ecac8c7bd190bf26179cff9f61b4b74d220b136190e5dcd03e4eb1",
   "ok": true,
@@ -15919,23 +15925,13 @@
    ],
    [
     "programme",
-    "Ekaterina Filatov Doctor of Philosophy in Cell and Developmental Biology (PhD) Regulatory T cell migration to stem cell-derived islets",
-    "www.grad.ubc.ca/campus-community/meet-our-students/filatov-ekaterina"
-   ],
-   [
-    "programme",
-    "Cassandra Hesse Doctor of Philosophy in Human Development, Learning, and Culture (PhD) The influence of pornography on adolescents",
-    "www.grad.ubc.ca/campus-community/meet-our-students/hesse-cassandra"
-   ],
-   [
-    "programme",
-    "Orkhon Gantogtokh Doctor of Philosophy in Educational Studies (PhD) Envisioning doctoral education in Mongolia",
-    "www.grad.ubc.ca/campus-community/meet-our-students/gantogtokh-orkhon"
+    "Kate Peterson Doctor of Philosophy in Forestry (PhD) Climate-sensitive forest growth and yield modelling",
+    "www.grad.ubc.ca/campus-community/meet-our-students/peterson-kate"
    ]
   ]
  },
  "www.grad.ubc.ca/awards/international-tuition-award": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": null,
   "hash": "387576b96d7bcfeba2587929fbaedcaf23c2499164ddd4286a7f5ac057997019",
   "ok": true,
@@ -15957,23 +15953,8 @@
    ],
    [
     "programme",
-    "Xueqing (Rose) Zhang Doctor of Philosophy in Sociology (PhD) Health and gender inequality and social stratification",
-    "www.grad.ubc.ca/campus-community/meet-our-students/zhang-xueqing-rose"
-   ],
-   [
-    "programme",
-    "Ismália De Sousa Doctor of Philosophy in Nursing (PhD) Towards equitable stroke care: learning from young women's experiences",
-    "www.grad.ubc.ca/campus-community/meet-our-students/de-sousa-ismalia"
-   ],
-   [
-    "programme",
-    "Dante Prado Doctor of Philosophy in Germanic Studies (PhD) Laughter amidst wars and crises in German modernism",
-    "www.grad.ubc.ca/campus-community/meet-our-students/prado-dante"
-   ],
-   [
-    "programme",
-    "Tanzoom Ahmed Doctor of Philosophy in Asian Studies (PhD) Understanding Muslim Women in urban marginalized spaces of South Asia",
-    "www.grad.ubc.ca/campus-community/meet-our-students/ahmed-tanzoom"
+    "Ana Laura Arrieta Zamudio Doctor of Philosophy in Linguistics (PhD) Modality in San Pablo Güilá Zapotec",
+    "www.grad.ubc.ca/campus-community/meet-our-students/arrieta-zamudio-ana-laura"
    ],
    [
     "programme",
@@ -15982,13 +15963,18 @@
    ],
    [
     "programme",
-    "Justin Wyss Doctor of Philosophy in Biomedical Engineering (PhD) Soft Sensing Technology Designed for Pressure Ulcer Prevention",
-    "www.grad.ubc.ca/campus-community/meet-our-students/wyss-justin"
+    "Dante Prado Doctor of Philosophy in Germanic Studies (PhD) Laughter amidst wars and crises in German modernism",
+    "www.grad.ubc.ca/campus-community/meet-our-students/prado-dante"
+   ],
+   [
+    "programme",
+    "Sasha McDowell Doctor of Philosophy in Zoology (PhD) Taste processing in Drosophila melanogaster",
+    "www.grad.ubc.ca/campus-community/meet-our-students/mcdowell-sasha"
    ]
   ]
  },
  "www.grad.ubc.ca/awards/killam-doctoral-scholarships": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": null,
   "hash": "d2041452bca84779aac04255ef825c06c1ee490da2f51582b2acf6a1192fad84",
   "ok": true,
@@ -16010,33 +15996,33 @@
    ],
    [
     "programme",
-    "Raquel Baldwinson Doctor of Philosophy in English (PhD) Global health doubt: Belief and the grammars of global health",
-    "www.grad.ubc.ca/campus-community/meet-our-students/baldwinson-raquel"
-   ],
-   [
-    "programme",
     "Andy An Doctor of Medicine and Doctor of Philosophy (MDPhD) Temporal Transcriptomics and Epigenetic Changes in Sepsis Survivors",
     "www.grad.ubc.ca/campus-community/meet-our-students/an-andy"
    ],
    [
     "programme",
-    "Gabrielle Berry Doctor of Philosophy in Cinema and Media Studies (PhD) [♪♪♪]: The Sonic Resonances of Captions",
-    "www.grad.ubc.ca/campus-community/meet-our-students/berry-gabrielle"
+    "Alex Hagler Doctor of Philosophy in Classics (PhD) The Ritual of Eating: Sacred and Everyday Meals in Roman Britain",
+    "www.grad.ubc.ca/campus-community/meet-our-students/hagler-alex"
    ],
    [
     "programme",
-    "Shoshana Schwebel Doctor of Philosophy in Germanic Studies (PhD) Metaphors of Trauma in German Cultural Texts",
-    "www.grad.ubc.ca/campus-community/meet-our-students/schwebel-shoshana"
+    "Nancy van Groll Doctor of Philosophy in Language and Literacy Education (PhD) Climate-responsive pedagogy in early childhood education",
+    "www.grad.ubc.ca/campus-community/meet-our-students/van-groll-nancy"
    ],
    [
     "programme",
-    "Rama El-khawaldeh Doctor of Philosophy in Chemistry (PhD) Computer vision for real-time monitoring and control of chemical processes",
-    "www.grad.ubc.ca/campus-community/meet-our-students/el-khawaldeh-rama"
+    "Raquel Baldwinson Doctor of Philosophy in English (PhD) Global health doubt: Belief and the grammars of global health",
+    "www.grad.ubc.ca/campus-community/meet-our-students/baldwinson-raquel"
    ],
    [
     "programme",
-    "Alex Lukey Doctor of Philosophy in Population and Public Health (PhD) Preventing ovarian cancer: Human vs. machine intelligence",
-    "www.grad.ubc.ca/campus-community/meet-our-students/lukey-alex"
+    "Ben Nadeau Doctor of Philosophy in Chemistry (PhD) First-row transition metal catalysis",
+    "www.grad.ubc.ca/campus-community/meet-our-students/nadeau-ben"
+   ],
+   [
+    "programme",
+    "Kerry Marshall Doctor of Philosophy in Nursing (PhD) Social Justice in Nursing Education",
+    "www.grad.ubc.ca/campus-community/meet-our-students/marshall-kerry"
    ]
   ]
  },
@@ -30338,7 +30324,7 @@
   "ok": true
  },
  "www.gs.cuhk.edu.hk/admissions/scholarships-fees/VCPHD": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": null,
   "hash": "d122b47cfe0167bdd08b7dda41af4d79b163a2bd9b63a827639620c7892ee448",
   "ok": true,
@@ -30358,7 +30344,7 @@
   ]
  },
  "www.gsas.columbia.edu/content/east-asian-languages-and-cultures-phd": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
@@ -30438,7 +30424,7 @@
   ]
  },
  "www.i.kyoto-u.ac.jp/assets/pdf/admission/application/doctor-2027-4-en.pdf": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "oversize",
   "ok": false
  },
@@ -30504,7 +30490,7 @@
   ]
  },
  "www.imperial.ac.uk/study/fees-and-funding/scholarships-search/presidents-phd-scholarships-20272028.php": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": "An annual stipend of £27,036 (2027-28 rate) to support living costs",
   "hash": "d9e504c3824a0a8f136b9bdf61d3834f0bb7b137d3af3841b22e5fc95685cb2f",
   "ok": true,
@@ -30626,7 +30612,7 @@
   ]
  },
  "www.isek.uzh.ch/en/culturestudies/studies/phd.html": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_TimeoutError",
   "ok": false
  },
@@ -30681,17 +30667,17 @@
   ]
  },
  "www.kau.edu.sa/en/programs/phd-of-sharia-islamic-studies": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "redirect_review",
   "ok": false
  },
  "www.kau.edu.sa/faculty/en/cis/programs?department=CPCS&program=PHD": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "redirect_review",
   "ok": false
  },
  "www.kau.edu.sa/faculty/en/science/programs": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "redirect_review",
   "ok": false
  },
@@ -30863,7 +30849,7 @@
   ]
  },
  "www.khist.uzh.ch/en/chairs/ostasien/studies-teaching/phd.html": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_TimeoutError",
   "ok": false
  },
@@ -31840,7 +31826,7 @@
   ]
  },
  "www.mgmt.ucl.ac.uk/node/2285": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_TimeoutError",
   "ok": false
  },
@@ -31852,17 +31838,17 @@
   "review": []
  },
  "www.monash.edu/study/courses/find-a-course/education-0079": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/international-tuition-scholarship": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship/monash-graduate-scholarship-mgs": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
@@ -32257,7 +32243,7 @@
   "review": []
  },
  "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/npgs": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": "Revised monthly stipend for students with effect from January 2026.",
   "hash": "39ad1cf602ac791acf8183c05f77a2ca3133b7a017ae87e1ce5ce72527851b6e",
   "ok": true,
@@ -32285,7 +32271,7 @@
   ]
  },
  "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/pga": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": "Revised monthly stipend for students with effect from January 2026.",
   "hash": "52fe9ca2516b8c179921af39742eba412585f7acc3333428c22a0e10daec1de1",
   "ok": true,
@@ -32318,7 +32304,7 @@
   ]
  },
  "www.ntu.edu.sg/admissions/graduate/financialmatters/scholarships/rss": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": "Revised monthly stipend for students with effect from January 2026.",
   "hash": "c825f2d8201e0c18394df2403fcb76d0087d19671a468dabaff4d68078983483",
   "ok": true,
@@ -32461,152 +32447,152 @@
   ]
  },
  "www.otago.ac.nz/economics/study/undergraduate/major/postgraduate/phd-in-economics": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.otago.ac.nz/ncpacs/study": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.otago.ac.nz/ncpacs/study/phd-study": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-anthropology": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-biology": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-chemistry": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-clinical-medicine": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-computer-science": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-economics": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-education": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-engineering-science": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-english": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-experimental-psychology": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-history": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-interdisciplinary-life-environmental-science": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-international-development": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-international-relations": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-law": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-literature-and-arts": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-mathematics": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-pharmacology": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-philosophy": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-politics": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-public-policy": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-social-data-science": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-social-policy": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-sociology": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/courses/dphil-statistics": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ox.ac.uk/admissions/graduate/fees-and-funding/funding/clarendon/applicants": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
@@ -32672,7 +32658,7 @@
   ]
  },
  "www.politicas.posgrado.unam.mx/doctorado-en-ciencias-politicas-y-sociales/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_disallow",
   "ok": false
  },
@@ -32947,12 +32933,12 @@
   ]
  },
  "www.qub.ac.uk/courses/postgraduate-research/media-broadcast-phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.qub.ac.uk/courses/postgraduate-research/phd-opportunities/challenging-the-stereotype-media-framing-and-selfpresentation-of-women-athletes-in-northern-ireland.html": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
@@ -33551,7 +33537,7 @@
   ]
  },
  "www.sipa.columbia.edu/sipa-education/phd-sustainable-development": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
@@ -33715,7 +33701,7 @@
   "review": []
  },
  "www.sydney.edu.au/scholarships/australian-government-research-training-program/rtp-international.html": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": "$44,293 p.a. stipend (2027 rate)",
   "hash": "304fcbd47205f576c0c9cc0cc90f6768a7cdf69fa2d9177e5724dda3eee545cc",
   "ok": true,
@@ -33743,7 +33729,7 @@
   ]
  },
  "www.tara.tcd.ie/tara8/server/api/core/bitstreams/2f142b18-5475-42cd-906e-9848fadbad8d/content": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_403",
   "ok": false
  },
@@ -35020,37 +35006,37 @@
   ]
  },
  "www.ualberta.ca/en/anthropology/graduate-programs/phd-program/index.html": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ualberta.ca/en/drama/graduate/phd-in-performance-studies/index.html": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ualberta.ca/en/economics/graduate-programs/phd-in-economics.html": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ualberta.ca/en/graduate-programs/doctor-of-philosophy-in-rehabilitation-science-rehabilitation-medicine.html": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ualberta.ca/en/graduate-programs/doctor-of-philosophy-in-the-history-of-art-design-and-visual-culture-art-and-design.html": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ualberta.ca/en/graduate-programs/history-and-classics.html": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
  "www.ub.edu/business-school/?columns=1&font_size=normal&format=pdf&image_size=medium&links=include&pmb-post=321&post-type=page&print-my-blog=1&rendering_wait=0&show_categories=1&show_content=1&show_date=1&show_date_printed=1&show_featured_image=1&show_site_tagline=1&show_site_title=1&show_site_url=1&show_title=1&statuses%5B%5D=publish": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "short_content",
   "ok": false
  },
@@ -35116,7 +35102,7 @@
   ]
  },
  "www.ucl.ac.uk/prospective-students/scholarships/research-excellence-scholarship": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": "Deadline: Friday, 8th January 2027",
   "hash": "b8704c52b7018a6aa14da916a9a69bdbeb803d8bbde4f2aab6a49992b38d4ddb",
   "ok": true,
@@ -35928,7 +35914,7 @@
   ]
  },
  "www.universiteitleiden.nl/binaries/content/assets/science/liacs-phd-positions.pdf": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_404",
   "ok": false
  },
@@ -35971,7 +35957,7 @@
   ]
  },
  "www.unsw.edu.au/research/hdr/scholarships/main-funding-schemes": {
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "excerpt": null,
   "hash": "e87c11b78cd5f16ad435aa5722abd2b4cddf76861649426d6ad52f3a2dd58346",
   "ok": true,
@@ -36173,7 +36159,7 @@
   "review": []
  },
  "www.waseda.jp/fpse/gse/news/2018/10/03/7651/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_HTTP_403",
   "ok": false
  },
@@ -36185,7 +36171,7 @@
   "review": []
  },
  "www.wur.nl/en/show/virtual-open-day-huji.htm": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "HTTP_404",
   "ok": false
  },
@@ -36319,7 +36305,7 @@
   ]
  },
  "wwz.unibas.ch/en/gsbe/phd/": {
-  "attempt": "2026-12-27",
+  "attempt": "2026-12-28",
   "error": "robots_TimeoutError",
   "ok": false
  },
