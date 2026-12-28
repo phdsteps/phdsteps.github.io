@@ -124,7 +124,7 @@ function set(k,v){s[k]=v;save()}
 function toggle(k,x){let a=s[k]||[];set(k,a.includes(x)?a.filter(v=>v!==x):[...a,x])}
 const strip=(names,idx,fn='go')=>'<div class="strip">'+names.map((v,i)=>btn(v,fn+'('+i+')',i===idx)).join('')+'</div>'
 let tab=0,part=0
-function go(i){tab=i;part=0;history.replaceState(null,'','#'+['guide','progress','library','dashboard'][i]);render()}
+function go(i){if(i!==0)trial=null;tab=i;part=0;history.replaceState(null,'','#'+['guide','progress','library','dashboard'][i]);render()}
 function sub(i){part=i;history.replaceState(null,'','#'+['overview','requirements','schedule','standards'][i]);render()}
 function check(k,labels){let a=s[k]||[],n=labels.filter((_,i)=>a.includes(i)).length;return `<b>${n} / ${labels.length} · ${t('个人清单','Personal checklist')}</b><progress max="${labels.length}" value="${n}"></progress>`+labels.map((l,i)=>`<label><input type=checkbox ${a.includes(i)?'checked':''} onchange="toggle('${k}',${i})"> ${L(l)}</label>`).join('')}
 const search=(id,ph,fn)=>`<input type=search aria-label="${L(ph)}" id="${id}" placeholder="${L(ph)}" oninput="${fn}"><div id="${id}out"></div>`
@@ -175,7 +175,7 @@ function assignGuide(f){
  save()
 }
 function setup(i){
- const d=s['profile'+i]||{}
+ const d=(tab===0&&trial)||s['profile'+i]||{}
  return '<form oninput="previewRules(this)" onsubmit="event.preventDefault();assignGuide(this)">'+schoolPicker().replace('onchange="set(&quot;school&quot;,+this.value)"','name="school" required onchange="loadProfile(+this.value)"').replace(/<p>[^<]*<\/p>$/,'').replace('<option value=',(i<0?'<option selected disabled value="">'+t('选择项目','Select programme')+'</option>':'')+'<option value=').replace(i<0?' selected>QS':'NEVER','>QS')+
  '<p id="matchScope" role="status"></p><div id=presets>'+presets(i)+'</div><div class="tiles">'+['faculty','field','degree','year'].map((k,j)=>'<label>'+L(['学院|Faculty','专业|Discipline','学位类型|Degree','入学学年起始年（如 2025/26 填 2025）|Entry academic year (2025 for 2025/26)'][j])+'<input name="'+k+'" required maxlength="90" '+(j===3?'type=number min=1900 max=2100':'pattern=".*\\S.*"')+' value="'+esc(d[k]||'')+'"></label>').join('')+'</div>'+optionalFields(d)+btn('保存培养档案|Save profile','',true)+'</form>'
 }
@@ -289,7 +289,7 @@ const quality=card(t('博士研究质量矩阵','Doctoral quality rubric'),t('�
 ['问题 · 研究将改变哪项认识？|Question · What understanding changes?','理论 · 区分竞争解释|Theory · Distinguish competing explanations','文献 · 解释矛盾证据|Literature · Reconcile conflicting evidence','设计 · 问题与方法一致|Design · Align question and method','证据 · 排除替代解释|Evidence · Address alternatives','贡献 · 明确知识增量|Contribution · Specify new knowledge','论证 · 限定结论范围|Argument · Limit claims'].map((v,k)=>fold('0'+(k+1)+'　'+L(v),L(['对照已有结论，说明未解决的矛盾|Identify unresolved tensions','说明哪些观察可以区分两个理论|Identify discriminating observations','按情境与样本比较结论|Contrast samples and settings','指出设计无法回答的问题|State design limits','报告反例和敏感性检验|Report counterexamples and sensitivity','区分理论机制、方法改进与新情境证据|Separate mechanism, method and context','检查每项主张能否追溯到数据|Trace claims to data'][k]))).join('')+
 fold(t('教育学 · 学校文化','Education · School culture'),t('纵向多案例研究如何区分时间变化与学校差异？','How does longitudinal comparison separate time and school differences?')+ref('https://www.repository.cam.ac.uk/items/a86bc633-44d9-43d0-9bbc-7bba8acf785f'))+
 fold(t('管理学 · 项目组合管理','Management · Portfolio management'),t('区分流程正式化、整合和评估三个构念，检查各自证据。','Separate evidence for formalisation, integration and assessment.')+ref('https://www.repository.cam.ac.uk/items/6f156a43-8d2c-4f97-b537-ca5b9d29d4af')))
-return strip(['培养路线|Roadmap','培养要求|Requirements','毕业规划|Graduation planning','博士学术标准|Doctoral standards'],part,'sub')+[roadmap()+guide,guide,grad,quality][part]
+return strip(['培养路线|Roadmap','培养要求|Requirements','毕业规划|Graduation planning','博士学术标准|Doctoral standards'],part,'sub')+[(i===undefined?roadmap():'<!--personal-->'),guide,grad,'<!--lens-->'+quality][part]
 }
 const types=['论文|Paper','会议|Conference','项目|Project','奖励|Award','导师指导|Supervision','考核|Assessment','其他|Other']
 function logItem(f,u){
@@ -392,10 +392,43 @@ function welcomeView(form){
  return board()
 }
 
+let trial=null
+function saveTrial(){
+ if(!trial)return
+ const f=document.querySelector('#schoolList').form
+ for(const [k,v] of Object.entries(trial))f.elements[k].value=v
+ trial=null;assignGuide(f)
+}
+function tryGuide(f){
+ const d=Object.fromEntries(new FormData(f))
+ if(d.admission&&![+d.year,+d.year+1].includes(+d.admission.slice(0,4))){document.querySelector('#rulePreview').textContent=t('请核对实际入学日期与学年','Check your entry date and cohort');return}
+ trial=d;sub(0);document.querySelector('#mine').scrollIntoView({block:'start'})
+}
+function personal(i,d){
+ const p=trial||d,k=trial?+trial.school:d?i:-1
+ let form=setup(k).replace('assignGuide(this)','tryGuide(this)').replace(t('保存培养档案','Save profile'),t('生成我的培养指南','Generate my guide'))
+ if(trial)form=form.replace(/<option value="(\d+)" (selected)?>/g,(v,z)=>v).replace(/(<select id="schoolList".*?<\/select>)/,v=>v.replaceAll(' selected>','>').replace('value="'+k+'"','value="'+k+'" selected'))
+ const box='<div id="mine" style="scroll-margin-top:100px">'+(p?fold(t('重新选择学校、学院或专业','Choose another programme'),form):card(t('找到我的博士项目','Find my PhD programme'),t('选择学校和专业，填写入学学年。可先预览，再决定是否保存到个人档案。','Choose your school, programme and cohort to preview before saving.')+form))+'</div>'
+ if(!p)return box+fold(t('浏览通用指南','Browse general guidance'),handbook()).replace('<details>',part?'<details open>':'<details>') 
+ const m=matchRules(k,p),{j,status,items,url}=m
+ const title=[schoolData[k][1],p.faculty,p.field,p.degree,p.year,L(['就读方式待确认|Mode unknown','全日制|Full-time','非全日制|Part-time'][+p.mode||0])].map(esc).join(' · ')
+ const top=card(title,'<p>'+m.message+' '+(url?ref(url):'')+'</p>'+(trial?btn('保存为我的培养档案|Save as my profile',"saveTrial()",true)+btn('退出预览|Exit preview','trial=null;render()'):btn('进入进度管理|Manage progress','go(1)')),trial?t('试选预览 · 未保存','Unsaved preview'):t('我的项目','My programme'))
+ const points=[
+ [[0,1],[2],[3],[4]],[[0],[1],[],[2]],[[0,1,2,3],[4,5],[6],[7]],...Array(3).fill([[1],[2],[0],[3]]),[[0,1],[2,3],[4,5],[]]
+ ]
+ const track=j===0&&m.y>=2026?[[0,1],[2],[],[3]]:points[j]
+ const field=norm(p.field)
+ const lens=/金融|finance/.test(field)?'说明风险度量、时间窗口与识别假设|Justify risk measures, windows and identification':/会计|accounting/.test(field)?'核对会计口径变化与样本可比性|Check reporting changes and comparability':/管理|management|business|商业/.test(field)?'区分个人与组织层面的机制，说明替代解释与适用情境|Distinguish individual and organisational mechanisms and test alternatives':/计算机|computer|信息系统|information systems/.test(field)?'明确对照基线、评价指标和可复现条件|Specify baselines, evaluation metrics and reproducibility':/教育|education/.test(field)?'区分教师与学校层级，说明证据适用的教育情境|Separate teacher and school levels and define context':'说明本学科的证据标准与原创贡献|Clarify disciplinary evidence and original contribution'
+ const tips=['核对学分认定和注册要求，整理成绩单。|Check credit recognition and keep a transcript.','准备研究计划和考核证明，与导师核对评审时间。|Prepare the proposal and confirm review dates.','保留研究日志、阶段报告与成果证明。|Keep a research log, progress reports and output evidence.','核对送审资格，准备论文版本与答辩修改记录。|Check submission eligibility and record corrections.']
+ const route=status?'<div class="charts">'+track.map((ids,b)=>card(L(['基础与注册|Foundation','资格与开题|Candidacy','研究与成果|Research','论文与答辩|Thesis'][b]),'<p><b>'+t('建议 · ','Suggested · ')+'</b>'+L(tips[b])+'</p>'+ (ids.map(n=>items[n]?'<p>'+ (Array.isArray(items[n])?L(items[n][0])+' · '+items[n][1]:L(items[n]))+'</p>':'').join('')||t('本阶段暂无已收录条款，请查阅手册。','Check the handbook for this stage.')),'0'+(b+1)+' · '+t('阶段建议','Suggested grouping'))).join('')+'</div>':card(t('尚未匹配本专业和届别','Programme and cohort unconfirmed'),t('请向学院索取本届培养手册。下方仅为通用参考，其他专业的规定不会套用到你的档案。','Request your cohort handbook. The following guidance is general.')+evidence(k))+roadmap()
+ return box+top+handbook(m,p,k).replace('<!--personal-->',route).replace('<!--lens-->',card(t('专业研究建议 · ','Research guidance · ')+esc(p.field),L(lens)))
+}
+
 function development(){
  let i=s.school??(s.progress0?0:-1),d=s['profile'+i],k='progress'+i
  const landing=false;if(!location.hash&&!owner)tab=2
  const nav='<div class="modules">'+[2,0,1,3].map((v,j)=>{const [z,e]=['全球博士培养方案库|Global Doctoral Programme Database','个人博士培养指南|Personal PhD Development Guide','博士进度管理|PhD Progress Management','博士成长工作台|PhD Development Dashboard'][j].split('|');return `<button aria-current="${!landing&&tab===v}" onclick="go(${v})"><b>0${j+1}</b>${en()?e:z+'<small>'+e+'</small>'}</button>`}).join('')+'</div>'
+ if(tab===0)return nav+personal(i,d)
  if(landing)return nav+card(t('从哪里开始？','Where to start?'),t('先了解培养阶段，查阅院校规定，再建立档案。工作台将根据已保存的任务提示下一步。','Explore stages and school rules, then create a profile for personalised next steps.')+'<p>'+btn('预览成长路线|Preview roadmap','go(0)')+btn('进入我的工作台|Open dashboard','go(3)',true)+'</p>')
  if(tab===2)return nav+'<p>'+t('按学校、专业或考核检索，选择最多四所学校对照。查看其他方案不会改变个人档案。','Search by university, field or assessment. Compare up to four without changing your profile.')+'</p>'+'<div class="row"><select aria-label="地区 Region" onchange="region=this.value;findG(term)"><option value="">'+t('全部地区','All regions')+'</option>'+[...new Set(schoolData.map(x=>x[2].split(',').pop().trim()).filter(Boolean))].sort().map(v=>'<option '+(region===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select><label><input type=checkbox '+(limitRules?'checked':'')+' onchange="limitRules=this.checked;findG(term)">'+t('有院系规则的项目','Curated programme rules')+'</label></div>'+search('guides','检索学校、学科或考核|Find schools or milestones','findG(this.value)')
  const form=()=>card(t('个人培养档案','Your doctoral profile'),setup(i))
@@ -516,7 +549,7 @@ function schoolPicker(){
  return '<p>'+t('QS 2027 前 200 所 · 下列资料为特定院系或阶段的官方节选，不是全校统一毕业清单。按入学年份核对现行条例。','QS 2027 Top 200 · Selected faculty and milestone rules. Check your cohort and program handbook.')+'</p><label>'+t('快速定位院校','Find a university')+' · <span id="schoolCount">200 / 200</span><input type="search" placeholder="'+t('输入校名，再从下方选择','Type a name then select below')+'" oninput="narrowSchool(this.value)"></label><select id="schoolList" style="width:100%;max-width:100%" aria-label="'+t('学校与项目','University and program')+'" onchange="set(&quot;school&quot;,+this.value)">'+guides.map((g,i)=>i).sort((a,b)=>schoolData[a][0]-schoolData[b][0]).map(i=>'<option value="'+i+'" '+(s.school===i?'selected':'')+'>'+esc(schoolData[i][1]+' · '+L(scope[i]).split(' · ')[0])+'</option>').join('')+'</select><p>'+esc(schoolData[id][1])+' · '+esc(schoolData[id][2].replace(',,',','))+'</p>'
 }
 function prefill(i,j){
- go(1)
+ trial=null;go(0)
  const box=document.querySelector('#schoolList')
  const details=box.closest('details')
  if(details)details.open=true
