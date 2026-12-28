@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28T08:12+00:00",
+ "checked": "2026-12-28T16:46+00:00",
  "stats": {
   "CA": {
    "status": "ok",
@@ -32,9 +32,9 @@
    "missing": 0
   },
   "SG": {
-   "status": "ok",
-   "seen": 7,
-   "dates": 6,
+   "status": "ReadTimeout",
+   "seen": 0,
+   "dates": 0,
    "missing": 0
   },
   "FI": {
@@ -44,21 +44,21 @@
    "missing": 0
   },
   "DK": {
-   "status": "HTTPError",
+   "status": "empty",
    "seen": 0,
    "dates": 0,
    "missing": 0
   },
   "US": {
-   "status": "HTTPError",
-   "seen": 0,
-   "dates": 0,
+   "status": "ok",
+   "seen": 10,
+   "dates": 10,
    "missing": 0
   },
   "HK": {
    "status": "ok",
-   "seen": 100,
-   "dates": 100,
+   "seen": 94,
+   "dates": 94,
    "missing": 0
   },
   "EU": {
@@ -186,6 +186,13 @@
    "c": "CN",
    "t": "中华人民共和国出入境管理局关于全面实施往来港澳人才签注政策的公告",
    "u": "https://www.nia.gov.cn/n741440/n741542/c1833368/content.html",
+   "d": "2026-12-28",
+   "g": 0
+  },
+  {
+   "c": "HK",
+   "t": "HKSAR Government welcomes the expansion of application of \"exit endorsement for talents\" nationwide by Mainland authorities",
+   "u": "https://www.info.gov.hk/gia/general/202612/28/P2026122800607.htm",
    "d": "2026-12-28",
    "g": 0
   },
