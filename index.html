@@ -124,14 +124,63 @@ links.forEach(b=>b.onclick=()=>{const k=+b.dataset.story;show(+articles[k].datas
 <p><em>Your journey matters. Your research matters. And so do you.</em></p><p class="zh">愿你始终保有好奇心，也保有继续探索的勇气。</p><p class="eng">May you keep your curiosity and the courage to explore.</p><p>PhDSteps Team</p></details></div></section></main>
 <footer>© PhDSteps · <a style="color:inherit" href="https://phdsteps.phdguide.workers.dev/legacy">原站与旧版个人记录 / Legacy records</a></footer>
 <style>#space{position:fixed;inset:0;z-index:999;background:white;height:100vh;height:100dvh;display:flex;flex-direction:column}#space[hidden]{display:none}#space iframe{flex:1;min-height:0;width:100%;border:none}#space div{padding:8px 4%;background:#f1f5f7}#wait{padding:10px 4%}#space a{color:#21576a;font-size:14px}</style>
-<section id="space" hidden><div><button id="back">← 返回首页 / Home</button>　<a id="journeyLink" hidden style="display:none;background:#8b3425;color:#ffefce;padding:5px 10px;border-radius:15px;text-decoration:none" href="https://phdsteps.github.io/journey.html">学术西游</a> <a id="outside" target="_blank" rel="noopener">在独立窗口打开 / Open separately ↗</a></div><p id="wait" role="status">正在连接… / Connecting…</p><iframe title="博士规划与交流"></iframe></section>
+<style>
+#psGate{position:fixed;inset:0;z-index:5000;background:radial-gradient(ellipse at 50% 20%,#326265,#0d2539 80%);color:#fff4db;display:grid;place-items:center;text-align:center;overflow:auto;padding:16px}
+#psGate[hidden],#psPlay[hidden]{display:none!important}
+#psPlay{position:fixed;inset:0;width:100%;height:100dvh;z-index:5001;border:none;background:#102e32}
+#psGate article{width:min(100%,420px);margin:auto;animation:psRise .65s ease-out}
+#psGate h2{font:600 clamp(26px,5vw,38px) Georgia,serif;margin:16px 0;color:#fff4db}
+#psGate button,#psTools button{background:#ffffff14;color:inherit;border:1px solid #daba8266;border-radius:14px;padding:13px 16px;font:inherit;cursor:pointer}
+#psGate article>button{display:block;width:100%;margin:10px auto}
+#psGate #psCard{background:#f6d7a1;color:#112d38;font-weight:bold}
+#psGate small{color:#f3d29c;letter-spacing:3px}
+#psGate svg{height:min(23vh,155px);display:block;margin:15px auto;animation:psFloat 2s infinite alternate ease-in-out}
+#psGate button:hover,#psTools button:hover{outline:2px solid #dfa94e}
+#psTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#15354a}
+#psTools button{font-size:14px;padding:7px 10px;background:white}
+#psTools #journeyLink{background:#843828;color:white}
+@keyframes psRise{from{opacity:0;transform:translateY(35px)}}@keyframes psFloat{to{transform:translateY(-9px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){#psGate *{animation:none!important}}
+</style>
+<section id="psGate" hidden><article><small>PhDSteps</small>
+<svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="77" fill="#f1ce8b"/><circle cx="80" cy="80" r="71" fill="#fff4d4"/><g transform="translate(20 11) scale(1.2)"><ellipse cx="50" cy="109" rx="31" ry="5" fill="#462c224d"/><g stroke="#583320" stroke-width="3" fill="#cb894d"><path d="M35 98v10m30-10v10" stroke-width="11" stroke-linecap="round"/><path d="M34 62L18 96Q46 111 82 96L66 62Z" fill="#b43b28"/><path d="M30 73L70 96M66 72L43 84" stroke="#ffda72" stroke-width="5"/><circle cx="21" cy="85" r="7"/><circle cx="79" cy="85" r="7"/><circle cx="20" cy="32" r="12"/><circle cx="80" cy="32" r="12"/><rect x="14" y="17" width="72" height="57" rx="29"/><path fill="#b43b28" stroke="#ffcd64" d="M21 29L17 10L36 16L50 3L64 16L83 10L79 29Q50 21 21 29Z"/><circle cx="50" cy="17" r="4" fill="#ffdf87" stroke="none"/><path d="M35 44v5m30-5v5" stroke-width="6" stroke-linecap="round"/><path d="M44 56q6 8 12 0" fill="none"/><path d="M23 56h9m36 0h9" stroke="#ef8974" stroke-width="5"/><path d="M80 104V50" stroke="#ffc14b" stroke-width="5"/><circle cx="80" cy="43" r="7" fill="none" stroke="#ffc14b"/></g></g></svg>
+<h2 id="gTitle"></h2><p id="gNote" style="color:#ffeed1"></p>
+<button id="psCard"></button><button id="psGame"></button><button id="psBrowse"></button><button id="psSwitch"></button></article></section>
+<iframe hidden id="psPlay" title="PhDSteps"></iframe>
+<section id="space" hidden><div id="psTools"><button id="back">← 返回首页 / Home</button>　<button id="journeyLink"></button><button id="cardPS"></button><button id="psToggle"></button> <a id="outside" target="_blank" rel="noopener">在独立窗口打开 / Open separately ↗</a></div><p id="wait" role="status">正在连接… / Connecting…</p><iframe title="博士规划与交流"></iframe></section>
 <script>
 const box=document.getElementById('space'),fr=box.querySelector('iframe'),msg=document.getElementById('wait'),host='https://phdsteps-hub.pages.dev'
 let timer
+const elPS=id=>document.getElementById(id),gatePS=elPS('psGate'),playPS=elPS('psPlay'),gameHost='https://phdsteps.github.io'
+function labelsPS(){
+ const en=psEnglish()
+ for(const [id,z,e] of [
+ ['back','← 首页','← Home'],['outside','独立打开 ↗','Open separately ↗'],['gTitle','欢迎来到学术社区','Welcome to the research community'],['gNote','无需登录，名片可以稍后再做。','No sign-in needed. You can make a card later.'],['psCard','设计我的科研名片','Design my research card'],['psGame','直接试玩学术西游','Play Journey West'],['psBrowse','进入社区讨论 →','Browse discussions →'],['psSwitch','English','中文'],['psToggle','English','中文'],['journeyLink','学术西游','Journey West'],['cardPS','我的名片','My card']])elPS(id).textContent=en?e:z
+}
+function portalPS(mode){
+ gatePS.hidden=true;playPS.hidden=false
+ playPS.src=gameHost+'/journey.html?v=card3&ui='+(psEnglish()?'en':'zh')+'&mode='+mode
+}
+function closePS(){gatePS.hidden=playPS.hidden=true;playPS.removeAttribute('src')}
+function togglePS(){
+ psSet(!psEnglish());labelsPS()
+ if(location.hash==='#forum')fr.src=host+'/?ui='+(psEnglish()?'en':'zh')+'#forum'
+}
+elPS('psSwitch').onclick=elPS('psToggle').onclick=togglePS
+elPS('psCard').onclick=elPS('cardPS').onclick=()=>portalPS('card')
+elPS('psGame').onclick=elPS('journeyLink').onclick=()=>portalPS('play')
+elPS('psBrowse').onclick=closePS
+window.addEventListener('message',e=>{
+ if(e.source!==playPS.contentWindow||e.origin!==gameHost||playPS.hidden)return
+ if(e.data==='psReturn')closePS()
+ if(['en','zh'].includes(e.data?.journeyLocale)&&psEnglish()!==(e.data.journeyLocale==='en'))togglePS()
+})
+
 function route(){
  const hash=location.hash
- const j=document.getElementById('journeyLink')
- j.hidden=hash!=='#forum';j.style.display=j.hidden?'none':'inline-block';j.textContent=psEnglish()?'Journey West':'学术西游';j.href='https://phdsteps.github.io/journey.html'+(psEnglish()?'?en':'')
+ closePS()
+ for(const id of ['journeyLink','cardPS','psToggle'])elPS(id).hidden=hash!=='#forum'
+ if(hash==='#forum'){labelsPS();gatePS.hidden=false;elPS('psCard').focus()}
  const target=/^#plan:[a-z]+$/.test(hash)?'/plan#'+hash.slice(6):['#account','#forum','#news'].includes(hash)?'/'+hash:''
  box.hidden=!target;document.body.style.overflow=target?'hidden':''
  clearTimeout(timer)
@@ -144,7 +193,7 @@ function route(){
 }
 window.addEventListener('message',e=>{
  if(e.source!==fr.contentWindow||e.origin!==host)return
- if(['en','zh'].includes(e.data?.locale)){psSet(e.data.locale==='en');window.onPS?.()}
+ if(['en','zh'].includes(e.data?.locale)){psSet(e.data.locale==='en');labelsPS();window.onPS?.()}
  if(e.data==='ready'){clearTimeout(timer);msg.hidden=true}
  if(e.data==='home')location.hash=''
 })
