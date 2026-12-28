@@ -155,16 +155,18 @@ const elPS=id=>document.getElementById(id),gatePS=elPS('psGate'),playPS=elPS('ps
 function labelsPS(){
  const en=psEnglish()
  for(const [id,z,e] of [
- ['back','← 首页','← Home'],['outside','独立打开 ↗','Open separately ↗'],['gTitle','欢迎来到学术社区','Welcome to the research community'],['gNote','无需登录，名片可以稍后再做。','No sign-in needed. You can make a card later.'],['psCard','设计我的科研名片','Design my research card'],['psGame','直接试玩学术西游','Play Journey West'],['psBrowse','进入社区讨论 →','Browse discussions →'],['psSwitch','English','中文'],['psToggle','English','中文'],['journeyLink','学术西游','Journey West'],['cardPS','我的名片','My card']])elPS(id).textContent=en?e:z
+ ['back','← 首页','← Home'],['outside','独立打开 ↗','Open separately ↗'],['gTitle','欢迎来到学术社区','Welcome to the research community'],['gNote','无需登录，名片可以稍后再做。','No sign-in needed. You can make a card later.'],['psCard','设计我的科研名片','Design my research card'],['psGame','直接试玩学术西游','Play Journey West'],['psBrowse','进入社区讨论 →','Browse discussions →'],['psSwitch','English','中文'],['psToggle','English','中文'],['journeyLink','学术西游','Journey West'],['cardPS','游戏名片','Game card']])elPS(id).textContent=en?e:z
 }
 function portalPS(mode){
  gatePS.hidden=true;playPS.hidden=false
  playPS.src=gameHost+'/journey.html?v=card66&ui='+(psEnglish()?'en':'zh')+'&mode='+mode
 }
 function closePS(){gatePS.hidden=playPS.hidden=true;playPS.removeAttribute('src')}
+const communityOrigin='https://phdsteps.phdguide.workers.dev'
+function communityURL(){return communityOrigin+'/community?ui='+(psEnglish()?'en':'zh')}
 function togglePS(){
  psSet(!psEnglish());labelsPS()
- if(location.hash==='#forum')fr.src=host+'/?ui='+(psEnglish()?'en':'zh')+'#forum'
+ if(location.hash==='#forum'){fr.src=communityURL();elPS('outside').href=communityURL()}
 }
 elPS('psSwitch').onclick=elPS('psToggle').onclick=togglePS
 elPS('psCard').onclick=elPS('cardPS').onclick=()=>portalPS('card')
@@ -185,14 +187,14 @@ function route(){
  box.hidden=!target;document.body.style.overflow=target?'hidden':''
  clearTimeout(timer)
  if(!target)return
- document.getElementById('outside').href=host+target
+ document.getElementById('outside').href=hash==='#forum'?communityURL():host+target
  if(fr.getAttribute('src')===host+target&&msg.hidden)return
  msg.hidden=false;msg.textContent='正在连接… / Connecting…'
- timer=setTimeout(()=>{msg.textContent='连接较慢，请尝试独立窗口。返回首页仍可查询博士项目。 / Slow connection. Try opening separately or return home to browse programmes.'},15000)
- fr.src=host+target.replace('#','?ui='+(psEnglish()?'en':'zh')+'#')
+ timer=setTimeout(()=>{if(location.hash==='#forum'){msg.textContent=psEnglish()?'Slow connection. ':'连接较慢。';const fallback=document.createElement('a');fallback.href=host+(host===location.origin?'/legacy':'/')+'?ui='+(psEnglish()?'en':'zh')+'#forum';fallback.textContent=psEnglish()?'Open original forum':'打开原论坛';fallback.target='_blank';fallback.rel='noopener';msg.append(fallback);return}msg.textContent='连接较慢，请尝试独立窗口。返回首页仍可查询博士项目。 / Slow connection. Try opening separately or return home to browse programmes.'},15000)
+ fr.src=hash==="#forum"?communityURL():host+target.replace('#','?ui='+(psEnglish()?'en':'zh')+'#')
 }
 window.addEventListener('message',e=>{
- if(e.source!==fr.contentWindow||e.origin!==host)return
+ if(e.source!==fr.contentWindow||e.origin!==(location.hash==='#forum'?communityOrigin:host))return
  if(['en','zh'].includes(e.data?.locale)){psSet(e.data.locale==='en');labelsPS();window.onPS?.()}
  if(e.data==='ready'){clearTimeout(timer);msg.hidden=true}
  if(e.data==='home')location.hash=''
