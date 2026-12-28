@@ -157,9 +157,10 @@ function labelsPS(){
  for(const [id,z,e] of [
  ['back','← 首页','← Home'],['outside','独立打开 ↗','Open separately ↗'],['gTitle','欢迎来到学术社区','Welcome to the research community'],['gNote','无需登录，名片可以稍后再做。','No sign-in needed. You can make a card later.'],['psCard','设计我的科研名片','Design my research card'],['psGame','直接试玩学术西游','Play Journey West'],['psBrowse','进入社区讨论 →','Browse discussions →'],['psSwitch','English','中文'],['psToggle','English','中文'],['journeyLink','学术西游','Journey West'],['cardPS','游戏名片','Game card']])elPS(id).textContent=en?e:z
 }
+let earnedPS='0000'
 function portalPS(mode){
  gatePS.hidden=true;playPS.hidden=false
- playPS.src=gameHost+'/journey.html?v=card66&ui='+(psEnglish()?'en':'zh')+'&mode='+mode
+ playPS.src=gameHost+'/journey.html?v=seals2&ui='+(psEnglish()?'en':'zh')+'&mode='+mode+'&seals='+earnedPS
 }
 function closePS(){gatePS.hidden=playPS.hidden=true;playPS.removeAttribute('src')}
 const communityOrigin='https://phdsteps.phdguide.workers.dev'
@@ -175,12 +176,13 @@ elPS('psBrowse').onclick=closePS
 window.addEventListener('message',e=>{
  if(e.source!==playPS.contentWindow||e.origin!==gameHost||playPS.hidden)return
  if(e.data==='psReturn')closePS()
+ if(e.data==='psSealsReady')playPS.contentWindow.postMessage({seals:earnedPS},gameHost)
  if(['en','zh'].includes(e.data?.journeyLocale)&&psEnglish()!==(e.data.journeyLocale==='en'))togglePS()
 })
 
 function route(){
  const hash=location.hash
- closePS()
+ earnedPS='0000';closePS()
  for(const id of ['journeyLink','cardPS','psToggle'])elPS(id).hidden=hash!=='#forum'
  if(hash==='#forum'){labelsPS();gatePS.hidden=false;elPS('psCard').focus()}
  const target=/^#plan:[a-z]+$/.test(hash)?'/plan#'+hash.slice(6):['#account','#forum','#news'].includes(hash)?'/'+hash:''
@@ -195,6 +197,14 @@ function route(){
 }
 window.addEventListener('message',e=>{
  if(e.source!==fr.contentWindow||e.origin!==(location.hash==='#forum'?communityOrigin:host))return
+ if(location.hash==='#forum'){
+ const mask=e.data?.communitySeals||e.data?.seals
+ if(typeof mask==='string'&&/^[01]{4}$/.test(mask)){
+ earnedPS=mask
+ if(!playPS.hidden)playPS.contentWindow.postMessage({seals:mask},gameHost)
+ if(e.data?.playCommunity===true)portalPS('play')
+ }
+ }
  if(['en','zh'].includes(e.data?.locale)){psSet(e.data.locale==='en');labelsPS();window.onPS?.()}
  if(e.data==='ready'){clearTimeout(timer);msg.hidden=true}
  if(e.data==='home')location.hash=''
