@@ -124,14 +124,14 @@ links.forEach(b=>b.onclick=()=>{const k=+b.dataset.story;show(+articles[k].datas
 <p><em>Your journey matters. Your research matters. And so do you.</em></p><p class="zh">愿你始终保有好奇心，也保有继续探索的勇气。</p><p class="eng">May you keep your curiosity and the courage to explore.</p><p>PhDSteps Team</p></details></div></section></main>
 <footer>© PhDSteps · <a style="color:inherit" href="https://phdsteps.phdguide.workers.dev/legacy">原站与旧版个人记录 / Legacy records</a></footer>
 <style>#space{position:fixed;inset:0;z-index:999;background:white;height:100vh;height:100dvh;display:flex;flex-direction:column}#space[hidden]{display:none}#space iframe{flex:1;min-height:0;width:100%;border:none}#space div{padding:8px 4%;background:#f1f5f7}#wait{padding:10px 4%}#space a{color:#21576a;font-size:14px}</style>
-<section id="space" hidden><div><button id="back">← 返回首页 / Home</button>　<a id="journeyLink" hidden style="display:none;background:#8b3425;color:#ffefce;padding:5px 10px;border-radius:15px;text-decoration:none" href="/journey.html">学术西游</a> <a id="outside" target="_blank" rel="noopener">在独立窗口打开 / Open separately ↗</a></div><p id="wait" role="status">正在连接… / Connecting…</p><iframe title="博士规划与交流"></iframe></section>
+<section id="space" hidden><div><button id="back">← 返回首页 / Home</button>　<a id="journeyLink" hidden style="display:none;background:#8b3425;color:#ffefce;padding:5px 10px;border-radius:15px;text-decoration:none" href="https://phdsteps.github.io/journey.html">学术西游</a> <a id="outside" target="_blank" rel="noopener">在独立窗口打开 / Open separately ↗</a></div><p id="wait" role="status">正在连接… / Connecting…</p><iframe title="博士规划与交流"></iframe></section>
 <script>
 const box=document.getElementById('space'),fr=box.querySelector('iframe'),msg=document.getElementById('wait'),host='https://phdsteps-hub.pages.dev'
 let timer
 function route(){
  const hash=location.hash
  const j=document.getElementById('journeyLink')
- j.hidden=hash!=='#forum';j.style.display=j.hidden?'none':'inline-block';j.textContent=psEnglish()?'Journey West':'学术西游';j.href='/journey.html'+(psEnglish()?'?en':'')
+ j.hidden=hash!=='#forum';j.style.display=j.hidden?'none':'inline-block';j.textContent=psEnglish()?'Journey West':'学术西游';j.href='https://phdsteps.github.io/journey.html'+(psEnglish()?'?en':'')
  const target=/^#plan:[a-z]+$/.test(hash)?'/plan#'+hash.slice(6):['#account','#forum','#news'].includes(hash)?'/'+hash:''
  box.hidden=!target;document.body.style.overflow=target?'hidden':''
  clearTimeout(timer)
