@@ -3,7 +3,29 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10243a">
-<title>博士成长中心 · PhD Development Center | PhDSteps</title>
+<title>博士成长中心 · PhD Development Center | PhDSteps</title><style>#hub .banner{padding:24px 32px}#hub .banner h1{font-size:32px;margin:6px 0}#hub .banner p{margin:0}
+#hub .strip:first-of-type{display:flex}
+#hub .strip button{flex:1;min-width:135px}
+.phead,.line,.metrics{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.phead{background:#faf6eb;border-left:4px solid #bb9348;padding:16px;margin-top:12px}
+#hub details{padding:12px 0}
+.rail{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:20px 0}
+#hub .rail button{border-radius:5px;margin:0;border-bottom:4px solid #d9e3e7;padding:12px 5px}
+#hub .rail .on{border-color:#cb9c4e}
+.heroGrid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+#hub article.focus{background:#102f4a;color:#fff;padding:28px}
+#hub article.focus small{color:#f4ce88}
+.ring{width:142px;aspect-ratio:1;margin:12px auto 20px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#197465 var(--pct),#e8eff2 0)}
+.ring b{background:white;border-radius:50%;width:116px;line-height:116px;text-align:center;font-size:25px}
+.metrics{gap:1px}#hub .metrics button{flex:1;padding:10px 4px}
+.line{padding:13px 0;border-top:1px solid #91a3b74a}
+.line>div{flex:1 1 180px}.tag{font-size:13px;background:#fff2d2;color:#805815;border-radius:7px;padding:4px 10px}
+.red{background:#ffe8e4;color:#992f24}.green{background:#dff4ec;color:#176353}
+.task{border:1px solid #dce4ea;border-radius:14px;padding:5px 20px 15px;margin:10px 0}
+.task .line{border:0}.task .row label{flex:1 1 185px;min-width:0}#hub .task select,#hub form select{width:100%}
+#guidesout th:first-child{position:sticky;left:0;background:#f6f8fa;color:#123552}#guidesout td{min-width:175px}
+@media(max-width:760px){.heroGrid{grid-template-columns:1fr}.rail{grid-template-columns:repeat(2,1fr)}#hub .banner{padding:18px}#hub .banner h1{font-size:25px}#hub .strip button{min-width:120px}}
+</style>
 <style>*{box-sizing:border-box}body{margin:0;background:#f6f7f5;color:#182a3a;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 max(6vw,22px);background:#fff;border-bottom:1px solid #e5e9e7;position:sticky;top:0;z-index:5}.brand{font-size:24px;font-weight:800;letter-spacing:-1px;color:#172b3d;text-decoration:none}.brand span{color:#d18a45}nav{display:flex;gap:26px}nav a{color:#536575;text-decoration:none;font-size:14px}.hero{padding:100px max(10vw,24px) 90px;background:linear-gradient(120deg,#10283d,#24475a);color:#fff}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:#c58b50}.hero h1{font-size:clamp(42px,6vw,70px);line-height:1.12;letter-spacing:-2px;margin:20px 0}.hero h1 em{font-style:normal;color:#e7bd8a}.hero p{max-width:620px;color:#d4e0e5;font-size:18px;margin-bottom:32px}.primary,button{display:inline-block;border:0;border-radius:8px;padding:13px 20px;background:#d18a45;color:#152b3d;font-weight:750;text-decoration:none;cursor:pointer}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e3e7e4;padding:1px}.stats div{background:#fff;padding:24px 8vw;display:flex;align-items:center;gap:16px}.stats b{font-size:25px;color:#c18448}.stats span{color:#596b78}.section{padding:75px max(7vw,22px)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:28px}.section h2{font-size:34px;line-height:1.2;margin:8px 0}.section-head p,.section>div>p{max-width:470px;color:#657582}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cards article,.panel{background:#fff;border:1px solid #e3e8e5;border-radius:13px;padding:23px;box-shadow:0 8px 24px #152b3d08}.cards small{color:#b67b3e;font-weight:750}.cards h3{margin:10px 0}.cards p,.cards li{color:#647582;font-size:14px}.cards ul{padding-left:18px}.split{display:grid;grid-template-columns:1fr 1fr;gap:50px;background:#edf1ee}.panel{display:flex;flex-direction:column;gap:12px}label{font-size:13px;font-weight:700;color:#526574}input,textarea{width:100%;border:1px solid #d8e0dc;border-radius:8px;padding:12px;font:inherit;background:#fff;color:#182a3a}button.secondary{background:#294b5c;color:#fff}.message{font-size:13px;color:#667681;min-height:20px}.post{border-top:1px solid #e6ebe8;padding:17px 0}.post h3{margin:0 0 4px}.post small{color:#8a969e}.post p{white-space:pre-wrap;color:#4e606d}footer{text-align:center;padding:30px;color:#81909a;font-size:12px}@media(max-width:760px){nav{gap:12px}nav a{font-size:12px}.hero{padding-top:70px}.stats{grid-template-columns:1fr}.stats div{padding:16px 8vw}.cards{grid-template-columns:1fr}.split{grid-template-columns:1fr}.section-head{display:block}}
 [hidden]{display:none!important}section,article{scroll-margin-top:86px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row input{flex:1;min-width:140px}select{max-width:100%;border:1px solid #cedbd8;color:#264758;background:white;border-radius:9px;padding:12px;font:inherit}button{font-size:14px;min-height:42px}button:hover{filter:brightness(.93)}button:disabled{opacity:.55}input[type=checkbox]{width:auto;margin-right:9px}.tools{margin:20px 0}.panel{min-width:0;overflow-wrap:anywhere}dialog{border:0;border-radius:18px;padding:0;width:min(94%,620px);color:inherit}dialog::backdrop{background:#10283da8}#toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#10283d;color:white;border-radius:10px;z-index:20}.topic{margin-bottom:16px}.topic p{white-space:pre-wrap;margin:0}.topic h3{margin:0;font-size:22px}.topic small,small{color:#526979}.topic button,#alerts button{background:#edf3f4;color:#264758;padding:8px 12px}.topic button.on,#alerts button.on{background:#234b5d;color:#fff}.reply{margin-top:12px;border-left:3px solid #ddb789;padding:10px 14px;background:#f6f8f8;border-radius:5px}.reply p{padding:8px 0}#news{padding-bottom:0}#alerts{max-height:260px;overflow:auto}#alerts button{display:block;margin:6px 0;text-align:left;overflow-wrap:anywhere}#people article{padding:14px 0;border-top:1px solid #dde5e8}nav{gap:15px}nav a{white-space:nowrap}#badge{color:#9b5318;font-weight:bold}#posts{margin-bottom:16px}@media(max-width:600px){header{padding:8px 12px;height:auto;flex-wrap:wrap;gap:6px}nav{gap:10px}.section{padding:40px 15px}.panel{padding:15px}.tools>*{flex:1 1 42%}.row{gap:6px}.row button{padding:10px}.brand{font-size:21px}section{scroll-margin-top:100px}}
 </style>
@@ -143,6 +165,8 @@ function assignGuide(f){
  const i=+f.elements.school.value
  if(!guides[i]||f.elements.school.value==='')return
  const d=Object.fromEntries(new FormData(f))
+ if(d.admission&&![+d.year,+d.year+1].includes(+d.admission.slice(0,4))){document.querySelector('#rulePreview').textContent=t('入学日期与学年不符，请核实。','Check the start date against the academic year.');return}
+
  if(s.school===undefined && s.progress0)s.school=0
  s.school=i
  const k='profile'+i
@@ -152,44 +176,165 @@ function assignGuide(f){
 }
 function setup(i){
  const d=s['profile'+i]||{}
- return '<form onsubmit="event.preventDefault();assignGuide(this)">'+schoolPicker().replace('onchange="set(&quot;school&quot;,+this.value)"','name="school" required onchange="loadProfile(+this.value)"').replace(/<p>[^<]*<\/p>$/,'').replace('<option value=',(i<0?'<option selected disabled value="">'+t('选择项目','Select programme')+'</option>':'')+'<option value=').replace(i<0?' selected>QS':'NEVER','>QS')+
- '<p id="matchScope" role="status"></p><div class="tiles">'+['faculty','field','degree','year'].map((k,j)=>'<label>'+L(['学院|Faculty','专业|Discipline','学位类型|Degree','入学年份|Entry year'][j])+'<input name="'+k+'" required maxlength="90" '+(j===3?'type=number min=1900 max=2100':'pattern=".*\\S.*"')+' value="'+esc(d[k]||'')+'"></label>').join('')+'</div>'+btn('保存培养档案|Save profile','',true)+'</form>'
+ return '<form oninput="previewRules(this)" onsubmit="event.preventDefault();assignGuide(this)">'+schoolPicker().replace('onchange="set(&quot;school&quot;,+this.value)"','name="school" required onchange="loadProfile(+this.value)"').replace(/<p>[^<]*<\/p>$/,'').replace('<option value=',(i<0?'<option selected disabled value="">'+t('选择项目','Select programme')+'</option>':'')+'<option value=').replace(i<0?' selected>QS':'NEVER','>QS')+
+ '<p id="matchScope" role="status"></p><div id=presets>'+presets(i)+'</div><div class="tiles">'+['faculty','field','degree','year'].map((k,j)=>'<label>'+L(['学院|Faculty','专业|Discipline','学位类型|Degree','入学学年起始年（如 2025/26 填 2025）|Entry academic year (2025 for 2025/26)'][j])+'<input name="'+k+'" required maxlength="90" '+(j===3?'type=number min=1900 max=2100':'pattern=".*\\S.*"')+' value="'+esc(d[k]||'')+'"></label>').join('')+'</div>'+optionalFields(d)+btn('保存培养档案|Save profile','',true)+'</form>'
 }
 function loadProfile(i){
  let f=document.querySelector('#schoolList').form,d=s['profile'+i]||{}
- document.getElementById('matchScope').textContent=L(scope[i])
- for(let k of ['faculty','field','degree','year'])f.elements[k].value=d[k]||''
+ document.getElementById('presets').innerHTML=presets(i);document.getElementById('matchScope').textContent=schoolData[i][1]
+ for(let k of ['faculty','field','degree','year'])f.elements[k].value=d[k]||'';f.elements.mode.value=d.mode||0;f.elements.admission.value=d.admission||'';previewRules(f)
 }
 function compareGuide(i){
- comparing=comparing.includes(i)?comparing.filter(j=>j!==i):[...comparing,i].slice(0,4)
+ if(comparing.length>=4&&!comparing.includes(i)){alert(t('最多四所，请先移除一所。','Remove a selection before adding a fifth.'));return} comparing=comparing.includes(i)?comparing.filter(j=>j!==i):[...comparing,i].slice(0,4)
  findG(term)
 }
+const tracks=[
+ [33,'工学院|School of Engineering','计算机科学与工程|Computer Science and Engineering','engineering,工学,工程学院,seng','cse,计算机科学及工程,computer science & engineering'],
+ [33,'工商管理学院|School of Business and Management','管理学|Management','商学院,business school,sbm','管理,mgmt'],
+ [10,'计算机学院|School of Computing','信息系统|Information Systems','计算学院,soc,computing','is,信息系统学'],
+ ...['管理学|Management','会计学|Accounting','金融学|Finance'].map(x=>[null,'管理学院|School of Management',x,'som,管理学学院',x.split('|')[0].slice(0,-1)]),
+ [null,'商学研究生院|Graduate School of Business','商业研究|Business','gsb,商学研究院,商学研究所','商学,business research']
+]
+const norm=v=>String(v??'').normalize('NFKC').toLowerCase().replace(/[.\s·-]/g,'')
+const choices=i=>i<0?[]:tracks.map((x,j)=>j).filter(j=>tracks[j][0]===null?i===2:schoolData[i][0]===tracks[j][0]&&/Hong Kong University of Science|National University of Singapore/.test(schoolData[i][1]))
+function identify(i,d){
+ return choices(i).find(j=>[1,2].every(m=>[...tracks[j][m].split('|'),...tracks[j][m+2].split(',')].map(norm).includes(norm(m===1?d.faculty:d.field)))&&['phd','doctorofphilosophy','哲学博士'].includes(norm(d.degree)))
+}
+function presets(i){
+ let ids=choices(i)
+ return ids.length?'<label>'+t('快速填写学院与专业 · 仅列已整理项目','Programme shortcuts · curated entries')+'<select style="width:100%" onchange="applyPreset(this)"><option value="">'+t('手动填写或选择','Enter manually or select')+'</option>'+ids.map(j=>'<option value="'+j+'">'+L(tracks[j][1])+' · '+L(tracks[j][2])+' · PhD</option>').join('')+'</select></label>':''
+}
+function applyPreset(el){
+ if(el.value==='')return
+ let x=tracks[+el.value],f=el.form.elements
+ f.faculty.value=L(x[1]);f.field.value=L(x[2]);f.degree.value='PhD'
+ previewRules(el.form)
+}
+function optionalFields(d){
+ return '<div class="tiles"><label>'+t('就读方式','Study mode')+'<select name="mode">'+['待确定|Unknown','全日制|Full-time','非全日制|Part-time'].map((x,j)=>'<option value="'+j+'" '+(+d.mode===j?'selected':'')+'>'+L(x)+'</option>').join('')+'</select></label><label>'+t('实际入学日期（选填，用于估算考核时间）','Start date (optional, for estimates)')+'<input type=date name="admission" value="'+esc(d.admission)+'"></label></div><p id="rulePreview" role=status></p>'
+}
+function previewRules(f){
+ const d=Object.fromEntries(new FormData(f)),el=document.getElementById('rulePreview')
+ if(!el||!d.school)return
+ const m=matchRules(+d.school,d)
+ el.textContent=m.message
+}
+function matchRules(i,d){
+ const j=identify(i,d),y=+d.year,mode=+d.mode||0
+ const yearOK=Number.isInteger(y)&&y>=1900&&y<=new Date().getFullYear()
+ const start=d.admission||'',sy=+start.slice(0,4)
+ let url='',items=[],status=0,months=0
+ if(j!==undefined&&yearOK){
+ const viva='完成博士论文陈述与口头答辩|Present and orally defend the doctoral thesis'
+ if(j<=1&&[2024,2025,2026].includes(y)){
+ url='https://prog-crs.hkust.edu.hk/pgprog/'+y+'-'+String(y+1).slice(-2)+'/mphil-phd-'+(j?'mgmt':'cse')
+ status=2
+ if(j===0){
+ months=y<2026?22:mode===1?18:mode===2?36:0
+ items=[['修满课程学分（含获批认定）|Meet coursework credits including approved recognition',16],'两个学期内完成 COMP 6911 与 6912|Complete COMP 6911 and 6912 in two terms',months?t('入学后 '+months+' 个月内通过资格考试，最多两次','Pass QE within '+months+' months, at most two attempts'): '资格考试 · 全日制 18 个月，非全日制 36 个月，最多两次|QE within 18 months full-time or 36 months part-time, two attempts maximum',...(y<2026?['提交开题报告并公开口试|Submit and publicly defend the proposal']:[]),viva]
+ }else items=[['达到最低课程学分，另核对导师增修要求|Meet minimum credits and check additional supervisor requirements',36],'通过资格考试，按入学路径核对时限|Pass QE and check timing by admission route',viva]
+ }else if(j===2&&mode!==2&&y>=2018&&(y>2018||start>='2018-08-01')){
+ status=mode===1?2:1;months=18;url='https://www.comp.nus.edu.sg/programmes/pg/phdis/'
+ items=[['基础课五选四，累计学分|Foundation units across four of five courses',16],['选修学分|Elective units',24],['其中 6000 级选修学分|Of those, level 6000 elective units',16],['其中计算机学院选修学分|Of those, Computing elective units',8],'入学后 18 个月内通过资格考试，最多两次|Pass QE within 18 months, two attempts maximum','完成开题|Complete the thesis proposal','提交前报告|Give the pre-submission presentation',viva]
+ }else if(j>=3&&j<=5){
+ status=1;url=guides[2][1]
+ items=['参加研究生研讨会并报告进度|Attend the colloquium and report progress',mode===1?'最低修读期内全程驻校|Reside throughout the minimum candidature period':mode===2?'每年满足 15 天驻校要求|Complete 15 days of residence per year':'核对就读方式与驻校要求|Check residence requirements by mode','提交研究计划并通过学院开题答辩|Submit and defend the proposal before the school committee','完成并提交学位论文，参加最终口试|Submit the thesis and attend the final viva']
+ }else if(j===6&&y===2026){
+ url='https://gsb.usm.my/wp-content/uploads/2026/04/PhD-Handbook-13-April-2026.pdf';status=1
+ items=['开题前完成 AGW716，至少 B|Complete AGW716 before proposal defence with B or higher','开题前完成 AGW717，至少 B|Complete AGW717 before proposal defence with B or higher','参加基础教学培训|Attend Fundamental Pedagogical Training','参加商业可持续发展课程|Attend Nurturing Business Sustainability','参加年度商业研讨会|Attend the annual business seminar','核对并满足 IPS 发表要求|Verify and meet IPS publication rules']
+ }
+ }
+ let message=status===2?t('项目与入学学年匹配 · 仅覆盖下列规则','Programme and cohort matched · selected requirements only'):status===1?t('项目匹配 · 须核实手册适用年份或就读方式','Programme found · verify cohort or mode'):j===undefined?t('暂无对应院系、专业或学位的规则，保留个人规划。','No matching faculty, programme or degree rules. Personal planning remains available.'):t('该学年或就读方式暂无可用版本。','No version for this cohort or study mode.')
+ return {j,y,items,message,status,url,months,start}
+}
+let bucket='all',region='',limitRules=false
+function taskSave(f,id){
+ const data=Object.fromEntries(new FormData(f))
+ if(data.amount!==undefined)data.state=data.amount===''?'0':+data.amount>=+f.elements.amount.dataset.goal?'2':'1'
+ set(id,data)
+}
+const dayNo=date=>Date.parse(date+'T00:00:00Z')/86400000
+function forecast(start,n){
+ if(!start||!n)return ''
+ let x=new Date(start+'T00:00:00Z'),v=x.getUTCDate()
+ x.setUTCDate(1);x.setUTCMonth(x.getUTCMonth()+n)
+ x.setUTCDate(Math.min(v,new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate()))
+ return x.toISOString().slice(0,10)
+}
+function hubView(i,d,nav,form){
+ let m=matchRules(i,d),{j,y,status,items,url}=m
+ const identity=[i,j??[d.faculty,d.field,d.degree].map(norm),y,d.mode||0]
+ const uid='p2_'+encodeURIComponent(JSON.stringify(identity)).replaceAll("'",'%27')
+ const stage=s[uid+'phase']??0
+ const approved=status===2||status===1&&s[uid+'ok']
+ const today=new Date(),now=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000
+ const selected=guides[i][2].map((v,b)=>b).filter(b=>!status&&s[uid+'ref'+b])
+ const base=approved?items:selected.map(b=>guides[i][2][b]),review=!approved?[status?'核对本届手册与项目规则|Check the handbook for your cohort':'向学院确认本届培养与毕业规定|Obtain your cohort requirements from the faculty']:[]
+ const records=[...base,...review,...stageList.map(v=>v[2])].map((item,z)=>{
+ const official=z<base.length,isReview=!official&&z<base.length+review.length
+ const id=uid+(official?(approved?'r'+z:'manual'+selected[z]):isReview?'check':'plan'+(z-base.length-review.length))
+ const a=s[id]||{},num=Array.isArray(item)?item[1]:0,name=L(num?item[0]:item)
+ const estimate=official&&m.months&&z===(j===2?4:2)?forecast(m.start,m.months):''
+ const date=a.date||estimate,days=date?dayNo(date)-now:Infinity,done=a.state==='2'
+ return {official,isReview,name,id,a,num,done,estimate,date,days,priority:isReview?-1:official?1:z-base.length-review.length===stage?0:2}
+ })
+ const unresolved=records.filter(x=>!x.done).sort((a,b)=>a.days-b.days||a.priority-b.priority)
+ const real=records.filter(x=>x.official),gap=real.filter(x=>!x.done)
+ const count=records.length-unresolved.length,late=unresolved.filter(x=>x.days<0),soon=unresolved.filter(x=>x.days>=0&&x.days<=90)
+ const next=unresolved[0],meta=[schoolData[i][1],d.faculty,d.field,d.degree,y+'/'+String(y+1).slice(-2),L(['就读方式待确认|Mode unspecified','全日制|Full-time','非全日制|Part-time'][+d.mode||0])].map(esc).join(' · ')
+ const profile='<div class="phead"><div><b>'+meta+'</b><br><span>'+m.message+'</span> '+(url?ref(url):'')+'</div>'+btn('编辑档案|Edit profile',"document.querySelector('#editP').open=true;document.querySelector('#editP').scrollIntoView()")+'</div><details id=editP><summary>'+t('切换项目或入学学年','Change programme or intake')+'</summary>'+form()+'</details>'
+ const rail='<div class="rail">'+stageList.map((v,b)=>btn('0'+(b+1)+' · '+L(v[0]),"set('"+uid+"phase',"+b+")",stage===b)).join('')+'</div>'
+ const label=x=>x.done?t('已完成','Done'):x.days<0?t('已过目标日期','Past target'):x.days===0?t('今天','Today'):x.days<=90?t('剩 '+x.days+' 天',x.days+' days left'):x.a.state==='1'?t('进行中','Active'):t('待完成','Open')
+ const line=x=>'<div class="line"><div><small>'+ (x.official?(approved?t('项目条目','Programme'):t('个人核实','Self-verified')):t('平台建议','Guidance'))+'</small><br><b>'+x.name+'</b>'+(x.num?' · '+esc(x.a.amount||0)+' / '+x.num+' '+t('学分','units')+(x.done?'':' · '+t('还差 ','Remaining ')+Math.max(0,x.num-(+x.a.amount||0))):'')+'</div><span class="tag '+(x.done?'green':x.days<0?'red':'')+'">'+label(x)+' '+esc(x.date)+(x.date&&!x.a.date?t(' 估算',' est.'):'')+'</span></div>'
+ const manual=status?'':card(t('逐条核对学校资料','Review individual extracts'),esc(schoolName(i))+' · '+evidence(i)+'<p>'+t('仅勾选已从本届手册确认适用的条目。它们将独立列为个人核实项，取消勾选会隐藏对应任务并保留记录。','Only select items confirmed in your handbook. Deselecting hides a task without deleting its history.')+'</p>'+guides[i][2].map((v,b)=>'<label><input type=checkbox '+(selected.includes(b)?'checked':'')+' onchange="set(&quot;'+uid+'ref'+b+'&quot;,this.checked)">'+L(v)+'</label>').join(''))
+ const audit=card(t('毕业差距诊断','Graduation gap review'),(approved?'<p>'+t('项目条目尚余 ','Outstanding programme items · ')+gap.length+' / '+real.length+'</p>'+gap.map(line).join(''):t('适用规则尚未确认，无法判断毕业差距。','No applicable rules confirmed. Degree gaps remain unknown.')+gap.map(line).join(''))+'<p>'+t('仅计算已收录条目。未录入的发表、学分及其他条件需另查手册，完成清单不代表毕业审核通过。','Only listed items are assessed. Verify other rules separately. Completion does not certify eligibility.')+'</p>',t('根据个人填报','Self-reported'))
+ const acceptance=status===1?'<label><input type=checkbox '+(approved?'checked':'')+' onchange="set(\''+uid+'ok\',this.checked)">'+t('我已向学院核实下列条目适用于本届，纳入个人自查','I verified these requirements with my faculty for this intake')+'</label>':''
+ const overview=card(t('培养规则与来源','Programme rules'),m.message+' '+(url?ref(url):'')+'<ol>'+items.map(x=>'<li>'+L(Array.isArray(x)?x[0]:x)+(Array.isArray(x)?' · '+x[1]:'')+'</li>').join('')+'</ol>'+acceptance+(status?'':t('已生成阶段建议，请先向学院索取对应手册。','Stage guidance is available. Request your specific handbook.')))
+ const baseUI=nav+profile
+ const action=btn('更新任务|Update tasks',"bucket='all';go(1)",true)
+ if(tab===3)return baseUI+rail+'<div class="heroGrid"><article class="focus"><small>'+t('当前阶段 · ','Current stage · ')+L(stageList[stage][0])+'</small><h2>'+L(stageList[stage][1])+'</h2><p>'+t('建议交付 · ','Deliverable · ')+L(stageList[stage][2])+'</p>'+ (next?line(next):t('已完成当前清单，请复核其他要求。','Checklist complete. Review other rules.'))+(!approved?btn('核对培养要求|Check applicability','go(0)'):action)+'</article><article><small>'+t('个人任务进度','Task completion')+'</small><div class="ring" style="--pct:'+100*count/records.length+'%"><b>'+count+' / '+records.length+'</b></div><div class="metrics">'+[['open','待完成|Open',unresolved.length],['soon','90 天内|90 days',soon.length],['late','逾期|Overdue',late.length]].map(([b,n,v])=>btn(v+' · '+L(n),"bucket='"+b+"';go(1)")).join('')+'</div></article></div>'+tiles([audit,card(t('未来 90 天与逾期提醒','Next 90 days and overdue'),[...late,...soon].map(line).join('')||t('暂无近期日期。在任务中设置个人目标日期。','Set target dates in Progress.'))])
+ if(tab===0)return baseUI+strip(['学业概览|Overview','培养要求|Requirements','毕业规划|Graduation plan','博士学术水平|Doctoral standards'],part,'sub')+(part===3?guideBody().replace(/^.*?<article>/,'<article>'):part===2?audit+action+steps():overview+manual+(part===0?rail+steps():real.map(line).join('')+action))+link('原档案|Previous records','/#plan:'+['overview','requirements','schedule','overview'][part])
+ const tasks=({all:records,open:unresolved,soon,late,done:records.filter(x=>x.done),rules:real})[bucket]
+ const controls=['all','open','soon','late','done','rules'].map((b,j)=>btn(['全部|All','待完成|Open','90 天内|90 days','逾期|Overdue','已完成|Complete','项目条目|Programme'][j],"bucket='"+b+"';render()",bucket===b)).join('')
+ const forms=tasks.map(x=>'<form class="task" onsubmit="event.preventDefault();taskSave(this,\''+x.id+'\')">'+line(x)+'<div class="row">'+(x.num?'<label>'+t('已获得学分','Earned units')+'<input name=amount type=number step=0.1 min=0 max=999 data-goal="'+x.num+'" value="'+esc(x.a.amount)+'"></label>':'<label>'+t('状态','Status')+'<select name=state>'+['待完成|Open','进行中|In progress','已完成|Complete'].map((n,z)=>'<option value="'+z+'" '+(+x.a.state===z?'selected':'')+'>'+L(n)+'</option>').join('')+'</select></label>')+'<label>'+t('目标日期','Target date')+'<input type=date name=date value="'+esc(x.a.date)+'"></label><label>'+t('成果或备注','Evidence or notes')+'<input name=note maxlength=240 value="'+esc(x.a.note)+'"></label>'+btn('保存任务|Save task','',true)+'</div></form>').join('')
+ return baseUI+controls+'<p>'+t('逐项保存。估算日期根据入学日计算，具体截止日请以学院通知为准。','Save each task. Estimated dates use your start date. Verify deadlines with your department.')+'</p>'+(forms||t('本组暂无任务','No tasks in this view'))+memo(uid+'feedback','导师反馈|Supervisor feedback')+memo(uid+'grad','毕业准备|Graduation preparation')
+}
+function welcomeView(form){
+ const map='<div class="rail">'+stageList.map((v,j)=>btn('0'+(j+1)+' · '+L(v[0]),'part='+j+';render()',j===part)).join('')+'</div>'
+ const st=stageList[part]||stageList[0]
+ const intro=card(L(st[0]),L(st[1])+'<p><b>'+t('阶段成果 · ','Deliverable · ')+L(st[2])+'</b></p>',t('阶段预览 · 平台建议','Preview · Guidance'))
+ if(tab===0)return steps()+form()
+ if(tab===1)return card(t('个人进度尚未关联项目','Link a programme to track progress'),t('保存档案后将自动生成任务。历史记录保留在下方。','Save a profile to generate tasks. Existing records remain available below.'))+form()
+ return map+intro+form()
+}
+
 function development(){
  let i=s.school??(s.progress0?0:-1),d=s['profile'+i],k='progress'+i
  const nav='<div class="strip">'+[3,0,2,1].map((v,j)=>btn(['博士成长工作台|PhD Growth Dashboard','博士培养指南|Doctoral Guide','全球博士培养方案库|Global Programme Library','博士进度管理|PhD Progress'][j],'go('+v+')',tab===v)).join('')+'</div>'
- if(tab===2)return nav+'<p>'+t('按学校、专业或考核检索，选择最多四所学校对照。查看其他方案不会改变个人档案。','Search by university, field or assessment. Compare up to four without changing your profile.')+'</p>'+search('guides','检索学校、学科或考核|Find schools or milestones','findG(this.value)')
+ if(tab===2)return nav+'<p>'+t('按学校、专业或考核检索，选择最多四所学校对照。查看其他方案不会改变个人档案。','Search by university, field or assessment. Compare up to four without changing your profile.')+'</p>'+'<div class="row"><select aria-label="地区 Region" onchange="region=this.value;findG(term)"><option value="">'+t('全部地区','All regions')+'</option>'+[...new Set(schoolData.map(x=>x[2].split(',').pop().trim()).filter(Boolean))].sort().map(v=>'<option '+(region===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select><label><input type=checkbox '+(limitRules?'checked':'')+' onchange="limitRules=this.checked;findG(term)">'+t('有院系规则的项目','Curated programme rules')+'</label></div>'+search('guides','检索学校、学科或考核|Find schools or milestones','findG(this.value)')
  const form=()=>card(t('个人培养档案','Your doctoral profile'),setup(i))
- if(i<0)return nav+form()+steps()
- let title=esc(schoolName(i)),r=guides[i][2],done=s[k]||[],a=s['stage'+i]??0,st=stageList[a],ok=s['verified'+i]
- let active=areas.filter((v,j)=>s['track'+i+'_'+j]===2).map(L),open=areas.filter((v,j)=>s['track'+i+'_'+j]===1).map(L)
- let profile='<p>'+title+' · '+(d?[d.faculty,d.field,d.degree,d.year].map(esc).join(' · '):t('待补全档案','Profile incomplete'))+'</p>'
- let scopeCheck=profile+'<p>'+t('院校节选仅供核对。学院、专业、学位及入学年份需本人核实。','Verify these extracts against your faculty, programme, degree and entry year.')+'</p>'+evidence(i)+(d?'<label><input type=checkbox '+(ok?'checked':'')+' onchange="set(\'verified'+i+'\',this.checked)">'+t('我已核对本届手册，确认这些条目适用','I checked these items against my cohort handbook')+'</label>':'')
- let stagePick='<label>'+t('当前阶段','Current stage')+' '+pick('stage'+i,stageList.map(v=>v[0]))+'</label>'
- let pendingRows=r.map((v,j)=>({v:L(v),j,date:s['deadline'+i+'_'+j]||''})).filter(x=>!done.includes(x.j)).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'))
- let today=new Date();today.setHours(0,0,0,0)
- const within=pendingRows.filter(x=>x.date&&Date.parse(x.date+'T00:00:00')-today<=90*86400000)
- const agenda=within.map(x=>'<p><b style="color:#983f25">'+(Date.parse(x.date+'T00:00:00')<today?t('个人计划已逾期 · ','Past target · '):'')+x.date+'</b>　'+x.v+'</p>').join('')||t('暂无近期目标日期。可在进度管理中设置。','No upcoming dates. Set targets in Progress.')
- if(tab===3)return nav+(!d?form():'')+tiles([
- card(L(st[0]),stagePick+'<p>'+L(st[1])+'</p><b>'+L(st[2])+'</b>',t('当前阶段 · 平台建议','Current stage · Guidance')),
- card(t('下一步','Next step'),'<p>'+(!ok?t('先核对项目要求与本届手册。','Check your programme handbook first.'):pendingRows[0]?.v||t('与学院复核其他毕业条件。','Verify remaining degree conditions.'))+'</p>'+btn(ok?'更新进度|Update progress':'核对培养要求|Review requirements',ok?'go(1)':'go(0);sub(1)',true),title),
- card(t('待完成清单','Outstanding items'),'<b>'+(r.length-pendingRows.length)+' / '+r.length+t(' 已完成',' complete')+'</b><progress max="'+r.length+'" value="'+(r.length-pendingRows.length)+'"></progress>'+pendingRows.map(x=>'<p>· '+x.v+'</p>').join(''),t('个人记录 · 不代表毕业资格','Personal tracking only'))])+
- card(t('阶段任务','Stage tasks'),'<p>'+t('进行中 · ','In progress · ')+(active.join(' / ')||'—')+'</p><p>'+t('未开始 · ','Not started · ')+(open.join(' / ')||'—')+'</p>'+btn('管理阶段记录|Manage records','go(1)'))+
- card(t('未来 90 天与逾期提醒','Next 90 days and overdue targets'),agenda)+
- (d?'<details><summary>'+t('编辑培养档案','Edit profile')+'</summary>'+form()+'</details>':'')
- if(tab===0)return nav+scopeCheck+guideBody()
- return nav+scopeCheck+stagePick+card(t('校方节选与个人目标日期','Extracts and personal target dates'),check(k,r)+r.map((v,j)=>'<label>'+L(v)+'<input type=date value="'+esc(s['deadline'+i+'_'+j])+'" onchange="set(\'deadline'+i+'_'+j+'\',this.value)"></label>').join(''))+
+ if(!d)return nav+welcomeView(form)+(i>=0?legacy(i):'');return hubView(i,d,nav,form)+(tab===1?legacy(i):'')}
+function legacy(i){let k='progress'+i,p=schoolName(i),r=guides[i][2];return '<details><summary>'+t('原版院校记录与笔记 · 不计入诊断','Legacy records and notes · excluded from diagnosis')+'</summary>'+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+pick('stage'+i,stageList.map(v=>v[0]))+card(t('校方节选与个人目标日期','Extracts and personal target dates'),check(k,r)+r.map((v,j)=>'<label>'+L(v)+'<input type=date value="'+esc(s['deadline'+i+'_'+j])+'" onchange="set(\'deadline'+i+'_'+j+'\',this.value)"></label>').join(''))+
  card(t('阶段记录','Stage records'),areas.map((v,j)=>'<label>'+L(v)+' '+pick('track'+i+'_'+j,['待核对|Check applicability','未开始|Not started','进行中|In progress','已完成|Complete','不适用|Not applicable'])+'</label>').join(''),t('个人自查 · 非统一要求','Self-review only'))+
- memo('report','阶段成果和下一步|Outcomes and next steps')+memo('supervision'+i,'导师反馈|Supervisor feedback')+memo('graduation'+i,'毕业准备|Graduation preparation')+link('原博士进度与个人记录|Existing milestones and records','/#plan:overview')+link('毕业时间与费用|Graduation and costs','/#plan:schedule')
+ memo('report','阶段成果和下一步|Outcomes and next steps')+memo('supervision'+i,'导师反馈|Supervisor feedback')+memo('graduation'+i,'毕业准备|Graduation preparation')+link('原博士进度与个人记录|Existing milestones and records','/#plan:overview')+link('毕业时间与费用|Graduation and costs','/#plan:schedule')+'</details>'
 }
 
 function guideBody(){
@@ -282,13 +427,23 @@ function narrowSchool(v){
 }
 function schoolPicker(){
  let id=s.school||0
- return '<p>'+t('QS 2027 前 200 所 · 下列资料为特定院系或阶段的官方节选，不是全校统一毕业清单。按入学年份核对现行条例。','QS 2027 Top 200 · Selected faculty and milestone rules. Check your cohort and program handbook.')+'</p><label>'+t('快速定位院校','Find a university')+' · <span id="schoolCount">200 / 200</span><input type="search" placeholder="'+t('输入校名，再从下方选择','Type a name then select below')+'" oninput="narrowSchool(this.value)"></label><select id="schoolList" style="width:100%;max-width:100%" aria-label="'+t('学校与项目','University and program')+'" onchange="set(&quot;school&quot;,+this.value)">'+guides.map((g,i)=>i).sort((a,b)=>schoolData[a][0]-schoolData[b][0]).map(i=>'<option value="'+i+'" '+(id===i?'selected':'')+'>'+esc(schoolName(i))+'</option>').join('')+'</select><p>'+esc(schoolData[id][1])+' · '+esc(schoolData[id][2].replace(',,',','))+'</p>'
+ return '<p>'+t('QS 2027 前 200 所 · 下列资料为特定院系或阶段的官方节选，不是全校统一毕业清单。按入学年份核对现行条例。','QS 2027 Top 200 · Selected faculty and milestone rules. Check your cohort and program handbook.')+'</p><label>'+t('快速定位院校','Find a university')+' · <span id="schoolCount">200 / 200</span><input type="search" placeholder="'+t('输入校名，再从下方选择','Type a name then select below')+'" oninput="narrowSchool(this.value)"></label><select id="schoolList" style="width:100%;max-width:100%" aria-label="'+t('学校与项目','University and program')+'" onchange="set(&quot;school&quot;,+this.value)">'+guides.map((g,i)=>i).sort((a,b)=>schoolData[a][0]-schoolData[b][0]).map(i=>'<option value="'+i+'" '+(s.school===i?'selected':'')+'>'+esc(schoolData[i][1]+' · '+L(scope[i]).split(' · ')[0])+'</option>').join('')+'</select><p>'+esc(schoolData[id][1])+' · '+esc(schoolData[id][2].replace(',,',','))+'</p>'
+}
+function prefill(i,j){
+ go(3)
+ const box=document.querySelector('#schoolList')
+ const details=box.closest('details')
+ if(details)details.open=true
+ box.value=i;loadProfile(i)
+ const selector=document.querySelector('#presets select')
+ selector.value=j;applyPreset(selector);box.scrollIntoView({block:'center'})
 }
 function findG(v,offset=0){
  term=v; const terms=v.toLowerCase().trim().split(/\s+/)
- const matches=guides.map((g,i)=>i).filter(i=>terms.every(x=>JSON.stringify([guides[i],scope[i],schoolData[i]]).toLowerCase().includes(x))).sort((a,b)=>schoolData[a][0]-schoolData[b][0])
+ const matches=guides.map((g,i)=>i).filter(i=>(!region||schoolData[i][2].split(",").pop().trim()===region)&&(!limitRules||choices(i).length)&&terms.every(x=>JSON.stringify([guides[i],scope[i],schoolData[i],choices(i).map(j=>tracks[j])]).toLowerCase().includes(x))).sort((a,b)=>schoolData[a][0]-schoolData[b][0])
  const nav=(offset?btn('上一组|Previous',`findG(document.querySelector('#guides').value,${offset-4})`):'')+(offset+4<matches.length?btn('下一组|Next',`findG(document.querySelector('#guides').value,${offset+4})`):'')
- document.querySelector('#guidesout').innerHTML=matches.length?nav+' '+(offset+1)+'–'+Math.min(offset+4,matches.length)+' · '+'<p>'+matches.length+' '+t('条匹配 · 可输入院校、国家英文名或考核关键词缩小范围','matches · filter by institution, country or requirement')+'</p>'+table([['项目|Program',0],['阶段一|Stage one',1],['阶段二|Stage two',2],['考核或提交节点|Review or submission',3],['出处|Sources',4]].map(([l,j])=>[L(l),...matches.slice(offset,offset+4).map(i=>j===0?esc(schoolName(i))+btn(comparing.includes(i)?"移除|Remove":"加入比较|Compare","compareGuide("+i+")",comparing.includes(i)):j===4?evidence(i):L(guides[i][2][j-1]))])):t('暂无已核验方案','No verified guide')
+ document.querySelector('#guidesout').innerHTML=matches.length?nav+' '+(offset+1)+'–'+Math.min(offset+4,matches.length)+' · '+'<p>'+matches.length+' '+t('条匹配 · 可输入院校、国家英文名或考核关键词缩小范围','matches · filter by institution, country or requirement')+'</p>'+table([['项目|Program',0],['阶段一|Stage one',1],['阶段二|Stage two',2],['考核或提交节点|Review or submission',3],['出处|Sources',4]].map(([l,j])=>[L(l),...matches.slice(offset,offset+4).map(i=>j===0?esc(schoolName(i))+'<br><small>'+esc(schoolData[i][2])+'</small><br>'+btn(comparing.includes(i)?"移除|Remove":"加入比较|Compare","compareGuide("+i+")",comparing.includes(i)):j===4?evidence(i):L(guides[i][2][j-1]))])):t('暂无已核验方案','No verified guide')
+ if(limitRules)document.querySelector('#guidesout').insertAdjacentHTML('afterbegin',tiles(matches.map(i=>card(esc(schoolData[i][1]),choices(i).map(j=>'<p>'+L(tracks[j][1])+' · '+L(tracks[j][2])+'<br>'+btn('填写该项目|Use programme','prefill('+i+','+j+')')+'</p>').join(''),t('项目匹配 · 下方为原院校节选','Programme options · original extracts below')))))
  if(comparing.length)document.querySelector('#guidesout').insertAdjacentHTML('afterbegin','<h2>'+t('跨校比较','Compare programmes')+'</h2>'+table(['院校|Institution','节点一|Milestone 1','节点二|Milestone 2','考核或提交|Review or submission','来源|Sources'].map((l,j)=>[L(l),...comparing.map(i=>j===0?esc(schoolName(i))+btn(del,'compareGuide('+i+')'):j===4?evidence(i):L(guides[i][2][j-1]))])))
 
 }
