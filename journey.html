@@ -58,7 +58,7 @@ function edit(){
  }
  render()
 }
-profile.onclick=()=>s.n?card():edit;play.onclick=()=>quiz(s.i)
+profile.onclick=()=>s.n?card():edit();play.onclick=()=>quiz(s.i)
 lang.onclick=()=>{s.en=!s.en;draw();save();tell({journeyLocale:s.en?'en':'zh'})}
 draw();if(params.get('mode')==='card')profile.click()
 </script></html>
