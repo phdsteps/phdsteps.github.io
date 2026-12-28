@@ -1,0 +1,40 @@
+name: Daily government policy updates
+on:
+  schedule:
+    - cron: '43 21 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/policy.yml','policy_daily.py','policy-picks.txt']
+permissions:
+  contents: write
+concurrency: phdsteps-policy
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m pip install --quiet beautifulsoup4==4.14.3 requests==2.32.5 python-dateutil==2.9.0.post0 defusedxml==0.7.1
+      - name: Refresh and validate government announcements
+        run: |
+          python3 policy_daily.py
+          python3 - <<'PY'
+          import policy_daily as p
+          data=p.json.loads(p.Path('policy-feed.json').read_text())
+          rows=data['items']
+          assert rows and len(rows)==len({x['u'] for x in rows})
+          for x in rows:
+            assert p.dt.date.fromisoformat(x['d'])<=p.today and x['g'] in (0,1)
+            assert x['c'] in p.names and p.valid(x['u'],p.host(x['u']))
+            assert p.host(x['u']) in {p.host(v) for v in p.feeds.values()} | {'www.migrationsverket.se'}
+          assert p.classify('Post-study work visa extended')==1 and p.classify('Doctoral visa eligibility')==0
+          assert not p.valid('https://example.org/news','www.gov.uk')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add policy-feed.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Update dated government policy feed'
+          git pull --rebase origin main
+          git push origin HEAD:main
