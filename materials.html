@@ -172,7 +172,7 @@ function render(){
 let kind=screenName,txt={career:'从真实履历中认识不同职业，选择下一步行动。|Explore real career moves and decide what to do next.',development:'了解培养要求，找到本阶段的任务和学术标准。|Find your milestones, academic expectations and next steps.',compare:'对照项目公开摘要。缺失字段须回到校方原文核实。|Compare published summaries. Verify missing details at the source.',calendar:'牛津教育学博士试点 · 时间以英国校方通知为准。|Oxford Education pilot · check official deadlines.',materials:'逐项准备材料，按意向项目保存进度。|Track documents separately for each shortlisted program.',resources:'课程、评阅和研究工具|Courses, reviews and research tools'}
 let app=['compare','calendar','materials'].includes(kind)
 root.innerHTML='<div class="banner"><small>PHDSTEPS　 /　 '+(app?'APPLICATIONS':kind.toUpperCase())+'</small><h1>'+heading[+en()]+'</h1><p>'+L(txt[kind])+'</p></div><p>'+'<span id="syncLabel">'+statusLine()+'</span> '+(!cloud?link('进入账号同步版|Open synced version','https://phdsteps.phdguide.workers.dev/'+screenName+'.html'+location.search):'')+'</p>'+(app?link('博士项目库|PhD Programs','/apply.html')+link('意向学校对比|PhD University Comparison','/compare.html')+link('申请时间表|Global PhD Application Timeline','/calendar.html')+link('材料中心|PhD Application Materials Center','/materials.html'):'')+({development,career,compare,materials,calendar:()=>strip(['全部日期|All dates','个人日历|My calendar'],tab)+search('dates','国家、学校或学科|Country, institution or field','cal(this.value)'),resources:()=>link('文献综述学习中心|Literature Review Learning Center','/academy.html')+link('学术评阅|Academic review','/academy.html#review')+link('科研工具|Research tools','/#plan:tools')}[kind])()
-if(kind==='compare')findP('')
+if(kind==='compare')findP('');if(kind==='materials'&&document.querySelector('#coursesOut'))findCourse('')
 if(kind==='calendar')cal()
 if(kind==='career'&&tab===1)jobList('')
 if(kind==='development'&&tab===0&&part===3)findG('')
@@ -186,6 +186,112 @@ scope.push('瑞士 苏黎世联邦理工学院 Switzerland','澳大利亚 墨尔
 cases.push(['Indermit Gill','芝加哥大学经济学博士|PhD in Economics, University of Chicago','2016–2021 杜克大学公共政策教授，同时在布鲁金斯学会任非驻院高级研究员|2016–2021 Duke public policy professor and Brookings nonresident senior fellow','曾任世界银行副行长，2022 年出任首席经济学家|From World Bank vice president to chief economist in 2022','对照学术与政策岗位，把一篇论文压缩为一页政策简报，列明决策选项和证据边界。|Practice turning a paper into a policy brief with options and limits of evidence.','https://www.worldbank.org/en/about/people/indermit-gill'])
 cases.push(['Jörg Burzer','2000 年工程博士|Engineering doctorate, 2000','1999 年进入戴姆勒克莱斯勒，2016 年负责乘用车质量管理|Joined DaimlerChrysler in 1999. Led car quality management in 2016','2019 年管理生产与供应链，2021 年进入集团管理董事会|Production and supply chain leadership in 2019, group board in 2021','入职早于取得博士学位。准备制造业面试时，可以用一次质量改进说明你如何协调研发与生产。|Employment preceded graduation. Prepare a quality improvement example linking research and production teams.','https://group.mercedes-benz.com/company/corporate-governance/board-of-management/burzer/'])
 
-start()
+const previousMaterials=materials
+let deadlines=[],schools=[],courses=[],checks={},active=null,selected=null,failed=false
+const plans=()=>s.programmePlans||[], current=()=>plans()[active??s.planIndex??0]
+const nameOf=r=>schools[r[1]][en()?1:2]+' · '+r[2]
+const safeURL=u=>{try{let x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password?x.href:''}catch{return ''}}
+const officialPlan=r=>'https://'+r[3]
+function selectCourse(j){
+ selected=courses.find(r=>r[0]===j)
+ render()
+ document.getElementById('roundName')?.focus()
+}
+function makePlan(f){
+ const r=selected,u=r?officialPlan(r):safeURL(f.source.value),n=r?r[2]:f.course.value.trim(),round=f.cycle.value.trim()
+ if(!safeURL(u)||!round||!n)return alert(t('请核对项目、轮次与 HTTPS 网址','Check programme, round and HTTPS URL'))
+ const list=s.programmePlans??=[]
+ let i=list.findIndex(p=>p.u===u&&p.n===n&&p.round===round)
+ if(i<0)i=list.push({u,n,round,custom:!r,items:[],states:{},snapshot:r?.[6]||'',hash:checks[r?.[3]]?.hash||''})-1
+ history.replaceState(null,'',location.pathname);selected=null;active=i;set('planIndex',i)
+}
+const stages=['待准备|To do','草稿|Draft','修改中|Revising','已完成|Ready','已提交|Submitted','不适用|N/A']
+function findCourse(v){
+ let words=v.toLowerCase().trim().split(/\s+/)
+ let hits=courses.filter(r=>words.every(w=>(schools[r[1]].slice(0,4).join(' ')+' '+r[2]+' '+r[3]).toLowerCase().includes(w)))
+ if(failed){document.querySelector('#coursesOut').textContent=t('项目库暂不可用，请刷新或手动添加。','Catalogue unavailable. Reload or add manually.');return}
+ if(!v.trim())hits=[...new Set([...courses.filter(r=>s.compare?.includes(r[3])),...courses.filter(r=>[ox,'https://gsb.usm.my/programme/doctorate/phd/'].includes(officialPlan(r))),...hits])]
+ document.querySelector('#coursesOut').innerHTML='<small>'+hits.length+' '+t('条匹配 · 最多显示 12 条','matches · showing up to 12')+'</small>'+hits.slice(0,12).map(r=>'<div><button type="button" onclick="selectCourse('+r[0]+')">'+(s.compare?.includes(r[3])?'★ ':'')+esc(nameOf(r))+'</button></div>').join('')
+}
+function rules(p,r){
+ const items=[]
+ if(!p.custom&&p.u===ox&&/^2027\b/.test(p.round)){
+ items.push(['refs','必需 · 登记三位推荐人，包括最近的学术导师；在职者留意雇主推荐要求。|Required · Register three referees including your latest academic tutor. Check employer reference rules if working.'],
+ ['grades','必需 · 正式成绩单，非英文附认证译本。|Required · Official transcripts with certified translations if not in English.'],
+ ['ps','必需 · 英文个人陈述 ≤ 1,000 词，说明动机与相关经历。|Required · English personal statement ≤ 1,000 words on motivation and experience.'],
+ ['rp','必需 · 英文研究计划 ≤ 2,500 词，参考书目除外。交代问题、方法与数据，与个人陈述合并为一个文件，分标题标字数。|Required · English proposal ≤ 2,500 words excluding bibliography. Explain questions, methods and data. Combine with statement in one file with headings and separate word counts.'],
+ ['essay','必需 · 两篇学术写作样本，每篇 ≤ 2,000 词。|Required · Two essays, ≤ 2,000 words each.'],
+ ['cv','申请表填写履历，不单独上传 CV。建议填写两位意向导师。|Enter CV details in the form. Do not upload a CV. Two proposed supervisors recommended.'],
+ ['lang','条件性 · 如用 IELTS Academic，总分 7.5，单项 7.0，核对豁免。|Conditional · IELTS Academic option 7.5 overall, 7.0 each. Check waiver.'])
+ }else if(!p.custom&&p.u==='https://gsb.usm.my/programme/doctorate/phd/'){
+ items.push(['rp','必需 · 两页研究计划（Two-Page Research Proposal）。|Required · Two-page research proposal.'],['lang','条件性 · 国际申请人核对英语证明及豁免，IELTS 最低 6 分为选项之一。|Conditional · International applicants should check exemptions. IELTS 6 minimum is one option.'])
+ }
+ const verified=items.length>0
+ if(!verified&&r?.[6]){
+ const seen=new Set()
+ for(const line of r[6].split(/。|；| · (?=\w+ — )/)){
+ if(!line.trim()||seen.has(line))continue
+ seen.add(line)
+ items.push(['note'+line,'',line])
+ }
+ }
+ return {verified,items:[...items,...p.items.map((v,i)=>['my'+i,'',v,true])]}
+}
+function reminder(p){
+ const day=p.due.replaceAll('-','')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PhDSteps//Plan//EN','BEGIN:VEVENT','UID:'+crypto.randomUUID()+'@phdsteps','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;VALUE=DATE:'+day,'SUMMARY:'+p.n.replace(/[\r\n,;\\]/g,' '),'BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY','DESCRIPTION:PhDSteps','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')],{type:'text/calendar'}))
+ a.download='PhDSteps.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function planView(p){
+ const r=courses.find(x=>officialPlan(x)===p.u&&x[2]===p.n),{items,verified}=rules(p,r),check=checks[r?.[3]]
+ const tracked=items.filter(([id])=>p.states[id]!==5),done=tracked.filter(([id])=>[3,4].includes(p.states[id])).length
+ let html='<p>'+esc(p.round)+'　'+(safeURL(p.u)?ref(p.u):'')+'</p>'
+ if(verified)html+='<b>'+t('部分条款已核验 · 2026-12-29，提交前核对本轮完整要求','Selected rules checked 2026-12-29. Confirm full requirements for this round.')+'</b>'
+ else html+='<b>'+t('本轮要求待核实。摘要仅供核对，未列出不代表免交。','Round unverified. Check any summary against the source. Omission does not imply exemption.')+'</b>'
+ if(r&&((p.hash&&check?.hash&&p.hash!==check.hash)||p.snapshot!==r[6]||check?.review===true))html+='<p role="alert">⚠ '+t('来源或项目摘要有变化，请重新核对。','Source or summary changed. Recheck before submission.')+'</p>'
+ if(check)html+='<p>'+t('自动检查','Automated check')+' '+esc(check.checked||check.attempt)+' · '+(check.ok?t('可访问','Accessible'):t('未成功，请手动核对','Failed, check manually'))+'</p>'
+ const dates=deadlines.filter(x=>x[6]===p.u&&p.round.startsWith(x[2].slice(0,4)))
+ if(dates.length)html+='<p>'+t('时间表 · 学校当地时间，核对适用轮次','Calendar · local time, check applicable round')+'</p>'+dates.map(x=>'<p>'+esc(L(x[5]))+' · '+esc(x[2].replace('T',' '))+btn(s.dates?.includes(deadlines.indexOf(x))?'移出个人日历|Remove from calendar':'加入个人日历|Save to calendar',"toggle('dates',"+deadlines.indexOf(x)+")")+'</p>').join('')+link('管理提醒|Manage reminders','/calendar.html')
+ else html+='<p>'+t('本轮暂无匹配日期，请在项目官网核对。','No matching date. Check the programme page.')+'</p>'
+ if(!items.length)html+='<p>'+t('暂无可核验的材料条款。可从上方原文记录项目要求。','No documented items yet. Add requirements from the linked source.')+'</p>'
+ if(verified&&r?.[6])html+='<details><summary>'+t('项目库摘要 · 待复核','Catalogue notes · verify')+'</summary>'+esc(r[6])+'</details>'
+ html+='<p>'+t('准备进度','Progress')+' '+done+' / '+tracked.length+'</p><progress max="'+(tracked.length||1)+'" value="'+done+'"></progress>'
+ html+=items.map(([id,label,v,mine],i)=>'<div class="docrow"><div><small>'+(mine?t('个人补充','Personal'):label?t('官网要求','Official'):t('项目库 · 待核实','Catalogue · verify'))+'</small><br>'+esc(v||L(label))+'</div><select aria-label="'+esc(v||L(label))+'" onchange="changeStage('+i+',+this.value)">'+stages.map((x,j)=>'<option value="'+j+'" '+(p.states[id]===j?'selected':'')+'>'+L(x)+'</option>').join('')+'</select></div>').join('')
+ html+='<form onsubmit="event.preventDefault();if(this.item.value.trim()){current().items.push(this.item.value.trim());save()}"><input name="item" maxlength="600" required placeholder="'+t('记录本轮必需、可选或条件材料及格式','Record required, optional or conditional items and format')+'">'+btn('补充材料|Add item','')+'</form>'
+ html+='<label>'+t('个人准备截止日','Personal due date')+' <input type="date" value="'+esc(p.due)+'" onchange="current().due=this.value;save()"></label>'
+ if(p.due){let days=Math.ceil((Date.parse(p.due+'T23:59:59')-Date.now())/86400000);html+=days>0?' '+days+t(' 天',' days')+btn('导出提前七天提醒|Export 7-day reminder','reminder(current())'):t('已过期','Past due')}
+ return card(esc(r?nameOf(r):p.n),html,'PROGRAMME　 /　 '+esc(p.round))
+}
+function changeStage(i,v){
+ const p=current(),r=courses.find(x=>officialPlan(x)===p.u&&x[2]===p.n)
+ p.states[rules(p,r).items[i][0]]=v;save()
+}
+materials=function(){
+ let p=current(),r=selected
+ let h='<style>#hub .docrow{display:grid;grid-template-columns:1fr minmax(108px,20%);align-items:center;gap:16px;padding:17px 0;border-bottom:1px solid #ded9ca;overflow-wrap:anywhere}#hub article{margin-block:20px;overflow-wrap:anywhere}#hub input,#hub select,#hub button{max-width:100%}#hub button{white-space:normal}#hub form{margin:20px 0}#hub summary{cursor:pointer;padding:12px 0}#hub progress{accent-color:#987331;width:100%}@media(max-width:560px){#hub .docrow{grid-template-columns:1fr}}</style>'
+ if(plans().length)h+='<p>'+plans().map((x,i)=>'<button class="'+(x===p?'on':'')+'" onclick="active='+i+';selected=null;render()">'+esc(x.n+' · '+x.round)+'</button>').join('')+'</p>'
+ h+='<details '+(!p||r?'open':'')+'><summary><b>＋ '+t('选择学校与博士项目 · ★ 意向对比','Choose a programme · ★ Shortlist')+'</b></summary>'
+ if(r)h+='<h2>'+esc(nameOf(r))+'</h2>'+ref(officialPlan(r))+btn('重选|Change','selected=null;render()')
+ else h+='<input type="search" placeholder="'+t('搜索学校、学院或项目','Search university, department or programme')+'" oninput="findCourse(this.value)"><div id="coursesOut"></div><details><summary>'+t('手动添加未收录项目','Add an unlisted programme')+'</summary>'
+ h+='<form onsubmit="event.preventDefault();makePlan(this)">'+(r?'':'<input required name="course" placeholder="'+t('大学 · 学院 · 项目','School · Department · Programme')+'"><input required type="url" name="source" placeholder="https://…">')+'<label>'+t('入学年份与轮次','Entry year and round')+'<input required id="roundName" name="cycle" maxlength="70" placeholder="2027 · Round 1" value="'+(r&&officialPlan(r)===ox?'2027 · ':'')+'"></label>'+btn('建立或打开方案|Create or open plan','')+'</form>'+(r?'':'</details>')+'</details>'
+ if(p)h+=planView(p)
+ return h+'<details><summary>'+t('旧版记录与通用写作参考（非申请要求）','Legacy records and writing tips (not requirements)')+'</summary>'+previousMaterials()+'</details>'
+}
+async function loadPlans(){
+ try{
+ const raw=await (await fetch('/apply.html',{cache:'no-cache'})).text()
+ schools=JSON.parse(raw.split('const institutions=')[1].split(';\nconst disciplines=')[0].trimEnd().replace(/;$/,''))
+ courses=JSON.parse(raw.split('catalogue=')[1].split(';const [criteria')[0]).map((r,i)=>[i,...r]).filter(r=>r[4])
+ }catch{
+ try{[schools,courses]=JSON.parse((await (await fetch('/compare.html')).text()).split(',db=')[1].split(';const root')[0])}catch{failed=true}
+ }
+ try{deadlines=JSON.parse((await (await fetch('/calendar.html')).text()).split('const datesData=')[1].split('\n')[0].replace(/;$/,''))}catch{}
+ selected=courses.find(r=>String(r[0])===q.get('program'))||null
+ await start()
+ fetch('/updates.json').then(x=>x.json()).then(x=>{checks=x;if(current()&&!selected&&!root.querySelector('input:focus')&&!root.querySelector('details[open]'))render()}).catch(()=>{})
+}
+
+loadPlans()
 
 </script></body></html>

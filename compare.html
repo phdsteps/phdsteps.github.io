@@ -117,7 +117,7 @@ function compare(){
 let rows=chosen(),unknown=t('待核实','Unverified')
 return search('program','搜索学校或项目，添加至下表|Find a university or project','findP(this.value)')+(!rows.length?'':table(['项目|Program','院校|University','入学要求摘要|Entry requirements','学历与 GPA|Degree and GPA','语言|Language','费用与资助|Costs and funding','截止时间|Deadlines','来源|Source','操作|Actions'].map((l,i)=>[L(l),...rows.map(([j,a,n,u,k,c,h])=>{
 let lines=(h||'').split(/[。；]/),extract=re=>esc(lines.filter(v=>re.test(v)).join(' · ')||unknown)
-return [esc(n),esc(db[0][a][en()?1:2])+' · QS 2026 #'+db[0][a][0],esc(h||unknown),extract(/本科|硕士|学历|GPA|degree/i),extract(/英语|雅思|语言|IELTS|TOEFL/i),extract(/奖学金|学费|资助|tuition|funding/i),u.includes('dphil-education')?'2027-03-02 12:00 UK':extract(/截止|deadline/i),ref('https://'+u),btn(del,'toggle(&quot;compare&quot;,db[1].find(x=>x[0]==='+j+')[3])')][i]
+return [esc(n),esc(db[0][a][en()?1:2])+' · QS 2026 #'+db[0][a][0],esc(h||unknown),extract(/本科|硕士|学历|GPA|degree/i),extract(/英语|雅思|语言|IELTS|TOEFL/i),extract(/奖学金|学费|资助|tuition|funding/i),u.includes('dphil-education')?'2027-03-02 12:00 UK':extract(/截止|deadline/i),ref('https://'+u),link('准备材料|Prepare documents','/materials.html?program='+j)+btn(del,'toggle(&quot;compare&quot;,db[1].find(x=>x[0]==='+j+')[3])')][i]
 })])))+link('核对奖学金|Explore funding','/apply.html?tool=2#lab')+link('查看申请时间表|Application timeline','/calendar.html')
 }
 const events=[['Oxford · DPhil in Education','奖学金评选截止|Scholarship consideration','2027-01-07T12:00Z',ox,'英国 UK 教育 Education'],['Oxford · DPhil in Education','最终申请截止|Final deadline','2027-03-02T12:00Z',ox,'英国 UK 教育 Education']]
