@@ -48,11 +48,58 @@ body .ps a{text-decoration:none}
 @media(max-width:1170px){body .ps{flex-wrap:wrap;height:auto;padding:10px 3%}body .ps .psnav{order:5;flex:1 1 100%}body .ps .logo{margin-right:auto}}
 @media(max-width:740px){body .ps .psnav{display:grid;grid-template-columns:repeat(3,1fr)}body .psnav .gb{font-size:11px}.letter{padding:24px}}
 @media(max-width:720px){#hub .banner,.editorial .about{background-size:auto,auto 1100px}}
-</style><div class="ps"><a class="logo" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 8L12 3l11 5-11 5z M5 10v7q7 5 14 0v-7 M2 9v8"/></svg><span>PhDSteps<small>Your PhD Journey, Step by Step</small></span></a><div class="psnav"><a class="" href="/"><span class="cn">首页</span><span class="gb">Home</span></a><a class="" href="/apply.html"><span class="cn">博士申请中心</span><span class="gb">PhD Application Center</span></a><a class="" href="/development.html"><span class="cn">博士成长中心</span><span class="gb">PhD Development Center</span></a><a class="" href="/#forum"><span class="cn">学术社区</span><span class="gb">Academic Community</span></a><a class="" href="/career.html"><span class="cn">职业发展中心</span><span class="gb">Career Development Center</span></a><a class="sel" href="/resources.html"><span class="cn">资源工具中心</span><span class="gb">Academic Resources & Tools Center</span></a></div><button type=button class="lng" onclick="psLang()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 .01 0 M2 12h20 M12 2q-9 10 0 20 9-10 0-20"/></svg>中 / EN</button><a class="lens" href="/#find" aria-label="搜索 Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 2a8 8 0 1 0 .01 0 M16 16l6 6"/></svg></a><a class="signin" href="/#account"><span class="zh">登录 / 注册</span><span class="eng">Sign in / Join</span></a></div><main></main><section></section><footer></footer><dialog></dialog>
+</style><div class="ps"><a class="logo" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 8L12 3l11 5-11 5z M5 10v7q7 5 14 0v-7 M2 9v8"/></svg><span>PhDSteps<small>Your PhD Journey, Step by Step</small></span></a><div class="psnav"><a class="" href="/"><span class="cn">首页</span><span class="gb">Home</span></a><a class="" href="/apply.html"><span class="cn">博士申请中心</span><span class="gb">PhD Application Center</span></a><a class="" href="/development.html"><span class="cn">博士成长中心</span><span class="gb">PhD Development Center</span></a><a class="" href="/#forum"><span class="cn">学术社区</span><span class="gb">Academic Community</span></a><a class="" href="/career.html"><span class="cn">职业发展中心</span><span class="gb">Career Development Center</span></a><a class="sel" href="/resources.html"><span class="cn">资源工具中心</span><span class="gb">Academic Resources & Tools Center</span></a></div><button type=button class="lng" onclick="psLang()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 .01 0 M2 12h20 M12 2q-9 10 0 20 9-10 0-20"/></svg>中 / EN</button><a class="lens" href="/#find" aria-label="搜索 Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 2a8 8 0 1 0 .01 0 M16 16l6 6"/></svg></a><a class="signin" href="/#account"><span class="zh">登录 / 注册</span><span class="eng">Sign in / Join</span></a></div><style>.studio main:before{display:none}
+.studio main{background:radial-gradient(ellipse at 98% 120%,#24605f,transparent 54%),#092842}
+.studio main .wrap{padding:29px 0 32px;width:min(1040px,92%);margin:auto}
+.studio main a{color:#f0d6a4;background:none;padding:0;font-size:14px}
+.studio main h1{margin:14px 0 5px;font:500 clamp(25px,4vw,40px)/1.28 Georgia,serif}
+.studio main p{color:#c9d9e3;margin:0}
+.studio section{width:min(1040px,92%);margin:0 auto 50px}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);margin:15px auto 24px;scroll-margin-top:85px}
+#steps button{border-bottom:2px solid #dededc;border-radius:0;padding:16px 3px;color:#596978}
+#steps button[aria-current]{color:#0b2c46;border-color:#b28b4d}
+#steps i{font:italic 19px Georgia;color:#956e31;margin-right:6px}
+#steps button:disabled{opacity:.62;cursor:default}
+.paper{padding:clamp(18px,4vw,44px);box-shadow:0 8px 30px #0b29400a;border-radius:18px;background:white;border:1px solid #e1e3df;overflow-wrap:anywhere}
+.paper h2{font-size:24px;margin:0 0 10px}
+.paper :is(input:not([type=checkbox]),select,textarea){min-width:0;width:100%;font:inherit;color:#14334f;background:#f8fafb;border:1px solid #ccd6dd;border-radius:9px;padding:13px;margin:8px 0 16px}
+.paper input[type=file]{padding:28px 14px!important;border:1px dashed #9a8056!important;background:#fcf9f1!important}
+.paper textarea{resize:vertical}
+.paper small{font-size:14px;line-height:1.75;color:#526271}
+.paper button{background:#edf3f5;color:#153b56;margin:5px 4px 5px 0}
+.paper button:hover{background:#dbe9ec}
+.paper button.next,.paper button[onclick="desk.analyse()"]{background:#0d3451;color:white;padding:13px 22px;margin-top:20px}
+.paper a{display:inline-block;color:#835d20;text-decoration:underline;padding:5px}
+.paper details{border-top:1px solid #e3e5e6;padding:17px 0;margin:12px 0}
+.paper summary{font-weight:bold;cursor:pointer}
+.paper .issue{padding:17px;border-left:3px solid #c49c5d;background:#f6f8fa;margin:12px 0}
+.paper blockquote{margin:10px}
+.paper #rubric:not(:empty){padding:22px;background:#faf7ee;border-radius:12px;line-height:1.9}
+.paper #rubric p{font-size:13px;color:#586478}
+.paper #reviewmsg{color:#885b1b}
+.paper #paragraph{scroll-margin-top:100px}
+.paper .pick{margin-bottom:18px}.paper .pick button{font-size:14px;border-radius:24px;padding:8px 14px;font-weight:400}.paper .metric{display:grid;grid-template-columns:30% 1fr 32px;align-items:center;gap:8px;margin:10px 0}
+.paper meter{width:100%;height:20px}
+.paper meter::-webkit-meter-optimum-value{background:#b2894c}
+.paper [hidden]{display:none!important}
+.paper[data-phase="0"] #reviewmsg{display:none}
+@media(min-width:730px){.paper .scholar :is(input,#discipline){width:49%}.paper #discipline{margin-left:2%}}
+@media(max-width:729px){#steps i{display:block;margin:0 0 6px}#steps button{font-size:13px}.paper .row{flex-wrap:wrap}.paper .metric{font-size:13px}.paper button{max-width:100%}}
+</style><main></main><section></section><footer></footer><dialog></dialog>
 <script>
 const $=x=>document.querySelector(x),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 let en=+psEnglish(),L=(a,b)=>en?b:a
+const dedicated=location.hash==='#review'||new URLSearchParams(location.search).get('view')==='review'
 function render(){
+if(dedicated){
+document.body.classList.add('studio')
+document.documentElement.lang=L('zh','en')
+let title=L('AI 学术写作诊断中心','AI academic writing review')
+document.title=title+' · PhDSteps'
+$('main').innerHTML='<div class="wrap"><a href="/resources.html">← '+L('资源工具中心','Resources & Tools')+'</a><h1>'+title+'</h1><p>'+L('用期刊论文范例检查写作结构，逐段核对证据与结论。','Review structure, evidence and claims against published examples.')+'</p></div>'
+$('section').innerHTML='<div id=reviewbox>'+desk.studio()+'</div>'
+return
+}
 document.documentElement.lang=L('zh','en')
 
 $('main').innerHTML='<div class=wrap><h1>'+L('博士成长中心','PhDSteps Academy')+'</h1><p>'+L('文献综述 · 研究设计 · 数据分析','Literature review · Research design · Data analysis')+'</p></div>'
@@ -225,7 +272,7 @@ return '<h3>'+esc(p.name)+'</h3><small>'+esc(p.date)+' · '+(liveProfile?L('联�
 function rerun(){if($('#jr')){$('#jr').innerHTML=journalReport();$('#jm').textContent=jmsg}}
 function wipe(full=true){epoch++;if(full)liveProfile=null;jnotes=[];jmsg='';if($('#okj'))$('#okj').checked=false}
 function jPanel(){
-return `<details open class=tutor><summary>${L('目标期刊审稿','Target journal review')}</summary>
+return `<details class=tutor><summary>${L('目标期刊审稿','Target journal review')}</summary>
 <label>${L('期刊全名（离线可试 JEC、EAIT）','Full journal name (offline: JEC, EAIT)')}<input style="width:100%" list=jlist value="${esc(inputs.journal||'')}" oninput="desk.jfield('journal',this.value)"></label>
 <datalist id=jlist>${catalogue.map(c=>'<option value="'+c[0]+'">').join('')}</datalist>
 <label>${L('英文摘要','English abstract')}<textarea rows=3 oninput="desk.jfield('abstract',this.value)">${esc(inputs.abstract||'')}</textarea></label>
@@ -286,7 +333,7 @@ if(!r)return document.querySelector('#discipline')?.options.length===1?L('暂未
 let f=r[2][0]==='1',doi=(f?'10.3389/fpsyg.2024.':'10.1371/journal.pone.')+r[2]
 return '<label>'+L('稿件类型','Article type')+'<select id="genre" onchange="desk.genre(+this.value)">'+genres.map((g,i)=>'<option value="'+i+'" '+(genre===i?'selected':'')+'>'+tr(g)+'</option>').join('')+'</select></label><b>'+tr(flows[genre])+'</b><ol>'+r.slice(4).map(x=>'<li>'+tr(x)+'</li>').join('')+'</ol><a target="_blank" rel="noopener" href="https://doi.org/'+doi+'">'+tr(r[3])+' ↗</a> · <a target="_blank" rel="noopener" href="https://lib.nbt.edu.cn/subject/indexed/'+(f?'showif.php?sid=71&whatdb=ssci':'paper_print.php?sid=7671&son=if&whatdb=scie')+'">'+(f?'Frontiers in Psychology · SSCI · Psychology, Multidisciplinary · Q1':'PLOS ONE · SCIE · Multidisciplinary Sciences · Q2')+' · JCR 2024 ↗</a><p>'+L('依据单篇论文归纳的自查建议，按稿件类型取用。分区属于期刊。请以目标期刊作者指南为准。专业与检查项会随授权稿件发送给 AI。','A checklist inspired by one paper. Use applicable items only. Quartiles describe journals. Follow author guidelines. AI receives the field and checklist with your consent.')+'</p>'
 }
-function panel(){return '<div class="scholar"><h2>'+L('AI 学术写作诊断中心','AI academic writing review')+'</h2><p>'+L('检索专业并选择方向，查看期刊论文写作检查表。','Search and select a field for a journal manuscript checklist.')+'</p><input type="search" aria-label="专业 Field" placeholder="'+L('如 教育、管理、机器学习','Education, management, AI…')+'" value="'+esc(filterText)+'" oninput="desk.searchField(this.value)"><select aria-label="专业方向 Discipline" id="discipline" onchange="desk.field(+this.value)">'+optionsFor()+'</select><div id="rubric">'+rubric()+'</div></div>'}
+function panel(){return '<div class="scholar"><h2>'+(dedicated?L('你的研究方向是什么？','What is your field?'):L('AI 学术写作诊断中心','AI academic writing review'))+'</h2><p>'+L('检索专业并选择方向，查看期刊论文写作检查表。','Search and select a field for a journal manuscript checklist.')+'</p><input type="search" aria-label="专业 Field" placeholder="'+L('如 教育、管理、机器学习','Education, management, AI…')+'" value="'+esc(filterText)+'" oninput="desk.searchField(this.value)"><select aria-label="专业方向 Discipline" id="discipline" onchange="desk.field(+this.value)">'+optionsFor()+'</select>'+(dedicated?'<div class="pick">'+profiles.map((r,i)=>'<button onclick="desk.pick('+i+')">'+esc(tr(r[0]).split(' · ')[0])+'</button>').join('')+'</div>':'')+'<div id="rubric">'+rubric()+'</div></div>'}
 function chooseField(n){field=n;$('#reviewbox select[aria-label="Review type"]').hidden=n>=0;kind=n===6?1:n===-1?0:4;$('#reviewbox select[aria-label=\"Review type\"]').selectedIndex=kind;genre=n===6?1:[0,1].includes(n)?2:n===7?3:0;invalidate();$('#rubric').innerHTML=rubric()}
 function fieldCheck(){
 if(field<0)return ''
@@ -357,7 +404,7 @@ return Array.from(xml.getElementsByTagNameNS('*','p'),n=>Array.from(n.getElement
 p+=46+u(p+28)+u(p+30)+u(p+32)
 }throw Error('missing')}
 const mounted=()=>$('#reviewbox')
-function paint(){if(mounted())mounted().innerHTML=body()}
+function paint(){if(mounted())mounted().innerHTML=dedicated?studio():body()}
 function reset(){wipe();proToken++;inputs={};metadata={};rev++;parts=[];edited=[];ai=[];global=[];pos=0;msg='';baseText='';busy=false}
 function start(){let p=split(draft);if(!p.length||draft.length>200000){msg=L('请输入 1–200000 字符。','Use 1–200000 characters.');paint();return}reset();parts=p;edited=p.slice();baseText=draft;initPro();paint()}
 function clearAll(){reset();draft=focus='';paint()}
@@ -367,20 +414,38 @@ let t=edited[pos],rows=scan(t,pos)
 return '<div class=row><button onclick="desk.step(-1)">←</button><select aria-label="Paragraph" onchange="desk.select(+this.value)">'+parts.map((x,i)=>'<option value="'+i+'" '+(pos===i?'selected':'')+'>P'+(i+1)+' · '+esc(x.slice(0,24))+'</option>').join('')+'</select><button onclick="desk.step(1)">→</button></div><b>'+L('原段','Original')+' P'+(pos+1)+'</b><p>'+esc(parts[pos])+'</p><label>'+L('修改稿','Revision')+'<textarea rows=6 oninput="desk.edit(this.value)">'+esc(t)+'</textarea></label><button onclick="desk.refresh()">'+L('复查本段','Recheck')+'</button><div id=localrows>'+local(rows)+'</div>'+(ai[pos]?'<h3>AI · '+L('针对原稿','Original only')+'</h3>'+ai[pos].map(feedback).join(''):'')
 }
 function local(rows){return rows.map(feedback).join('')||'<p>'+L('未触发规则。请人工确认本段的作用、来源与结论边界。','No flag. Check purpose, sources and scope manually.')+'</p>'}
+let phase=0
+function next(n){
+ if(busy||n===3&&!parts.length)return
+ if(n===2&&!parts.length){start();if(!parts.length)return}
+ if(n===3&&!parts.length)return
+ phase=n;paint();$('#steps').scrollIntoView({block:'start'})
+}
+function chart(){
+ const flags=parts.map((p,i)=>scan(p,i)),counts=dims().map((_,j)=>flags.filter(a=>a.some(x=>x.d===j)).length)
+ return '<h2>'+L('诊断报告','Review report')+'</h2><p>'+parts.length+L(' 段原稿 · 各维度触发本地提示的段落数，不代表质量评分。',' original paragraphs · local flags by dimension, not quality scores.')+'</p>'+dims().map((d,i)=>'<div class="metric"><span>'+d+'</span><meter min="0" max="'+parts.length+'" value="'+counts[i]+'"></meter><b>'+counts[i]+'</b></div>').join('')+'<div class="jump">'+flags.map((a,i)=>a.length?'<button onclick="desk.select('+i+');document.getElementById(\'paragraph\').scrollIntoView()">P'+(i+1)+' · '+a.length+'</button>':'').join('')+'</div>'
+}
+function studio(){
+ let names=[L('选择学科','Field'),L('导入稿件','Manuscript'),L('运行诊断','Analysis'),L('查看报告','Report')]
+ let b=(n,title)=>'<button class="next" onclick="desk.next('+n+')">'+title+' →</button>'
+ return '<div id="steps">'+names.map((v,i)=>'<button '+(i===phase?'aria-current="step"':'')+((busy||i>phase+1&&!parts.length||i===3&&!parts.length)?' disabled':'')+' onclick="desk.next('+i+')"><i>0'+(i+1)+'</i> '+v+'</button>').join('')+'</div><div class="paper" data-phase="'+phase+'">'+body()+'</div>'
+}
+function bNext(){return '<button class=next onclick="desk.next(1)">'+L('下一步 · 导入稿件','Continue to manuscript')+' →</button>'}
 function body(){
-return `${panel()}<small>${L('本机读取 DOCX、UTF-8 TXT 或 MD，最大 8 MB。每段一行。只保留正文文本，脚注、公式、修订与表格结构可能丢失。先核对预览，去掉身份信息及参考文献列表。刷新后清除，请先导出。','Local DOCX, UTF-8 TXT or MD up to 8 MB. One paragraph per line. Check extracted text for lost notes, equations, edits and tables. Remove identifiers and bibliography. Export before refreshing.')}</small>
+return `<div ${dedicated&&phase!==0?'hidden':''}>${panel()}<select ${field>=0?"hidden":""} aria-label="Review type" onchange="desk.kind(+this.value)">${kinds().map((k,i)=>'<option value="'+i+'" '+(i===kind?'selected':'')+'>'+k+'</option>').join('')}</select>
+${dedicated?bNext():''}</div>
+<div ${dedicated&&phase!==1?'hidden':''}>${dedicated?'<h2>'+L('导入匿名稿件','Import an anonymised draft')+'</h2>':''}<small>${L('本机读取 DOCX、UTF-8 TXT 或 MD，最大 8 MB。每段一行。只保留正文文本，脚注、公式、修订与表格结构可能丢失。先核对预览，去掉身份信息及参考文献列表。刷新后清除，请先导出。','Local DOCX, UTF-8 TXT or MD up to 8 MB. One paragraph per line. Check extracted text for lost notes, equations, edits and tables. Remove identifiers and bibliography. Export before refreshing.')}</small>
 <input type=file accept=".docx,.txt,.md" onchange="desk.file(this.files[0])">
-<select ${field>=0?"hidden":""} aria-label="Review type" onchange="desk.kind(+this.value)">${kinds().map((k,i)=>'<option value="'+i+'" '+(i===kind?'selected':'')+'>'+k+'</option>').join('')}</select>
 <label>${L('研究问题或写作目标','Review question or goal')}<textarea rows=2 oninput="desk.focus(this.value)">${esc(focus)}</textarea></label>
 <label>${L('文稿预览 · 重新分析将重置修改稿','Manuscript · Reanalysis resets revisions')}<textarea rows=6 oninput="desk.draft(this.value)">${esc(draft)}</textarea></label>
-<button onclick="desk.start()">${L('本地逐段检查','Local review')}</button> <button onclick="desk.clearAll()">${L('清空文稿','Clear')}</button>
-<p id=reviewmsg role=status>${esc(msg)}</p>
-<div id=results>${!parts.length?'':`<b>${parts.length} ${L('段 · 本地规则提示，可能误报，不作评分。方括号须凭原文补齐。','paragraphs · Heuristics, not grades. Fill brackets from sources.')}</b>
-${fieldCheck()}<details><summary>${L('五维复核与依据','Five dimensions and sources')}</summary>${dims().map((x,i)=>'<p><b>'+x+'</b> '+prompts[i][en]+'</p>'+links([[1],[0,2],[2],[0,4],[3,5]][i])).join('')}</details>
+<button class=next onclick="${dedicated?'desk.next(2)':'desk.start()'}">${L('本地逐段检查','Local review')}</button> <button onclick="desk.clearAll()">${L('清空文稿','Clear')}</button>
+</div><p id=reviewmsg role=status>${esc(msg)}</p>
+<div id=results ${dedicated&&phase<2?'hidden':''}>${!parts.length?'':`<b>${parts.length} ${L('段 · 本地规则提示，可能误报，不作评分。方括号须凭原文补齐。','paragraphs · Heuristics, not grades. Fill brackets from sources.')}</b>
+${fieldCheck()}<div ${dedicated&&phase===3?'hidden':''}>${dedicated?'<h2>'+L('本地检查已完成','Local review complete')+'</h2><button class=next onclick="desk.next(3)">'+L('查看报告','View report')+' →</button>':''}<details><summary>${L('五维复核与依据','Five dimensions and sources')}</summary>${dims().map((x,i)=>'<p><b>'+x+'</b> '+prompts[i][en]+'</p>'+links([[1],[0,2],[2],[0,4],[3,5]][i])).join('')}</details>
 ${['https://phdsteps.github.io','https://phdsteps.phdguide.workers.dev'].includes(location.origin)?`<details open><summary>${L('AI 全文评阅','AI manuscript review')}</summary><label><b>${pack().bytes} / 9500 bytes</b> <input type=checkbox id=accept> ${L('我有权分享匿名稿件，同意将原稿、研究问题和综述类型交给 Cloudflare Workers AI 处理。AI 不核验引文。全文按原顺序合为最多 5 组，组建议显示在组首段。含专业标准及问题共 9500 字节以内。访客每个 IP 每天限一次原稿评阅，全站共享额度，失败也可能计次。','I authorise Cloudflare Workers AI to process my anonymised original, question and review type. Citations are unchecked. Up to 5 groups in order. See feedback at each group start. 9500 bytes including criteria and question. One guest original review per IP daily, subject to shared limits. Failed attempts may count.')}</label><button onclick="desk.analyse()" ${busy?'disabled':''}>${L('发送原稿进行 AI 评阅','Send original for AI review')}</button></details>`:'<small>'+L('本站提供本地规则检查。AI 全文评阅暂未上线。','Offline. Start the companion service for AI review.')+'</small>'}
-${global.length?'<h3>'+L("AI 模拟审稿 · 原稿","AI referee · original")+'</h3>'+global.map(feedback).join(""):""}
+</div><div ${dedicated&&phase!==3?'hidden':''}>${dedicated?chart():''}${global.length?'<h3>'+L("AI 模拟审稿 · 原稿","AI referee · original")+'</h3>'+global.map(feedback).join(""):""}
 <button onclick="desk.exportAll()">↓ ${L('导出评阅和修改对照','Export review and revisions')}</button> <button onclick="desk.clean()">↓ ${L('导出修改稿','Export revised manuscript')}</button>
-${jPanel()}${proPanel()}<div id=paragraph>${view()}</div>`}</div>` }
+${jPanel()}${proPanel()}<div id=paragraph>${view()}</div></div>`}</div>` }
 function select(i){pos=Math.max(0,Math.min(parts.length-1,i));$('#paragraph').innerHTML=view()}
 async function file(f){if(!f)return;let id=++rev;busy=false;try{if(f.size>8*1024*1024||!/(\.docx|\.txt|\.md)$/i.test(f.name))throw Error()
 let x=/\.docx$/i.test(f.name)?await docx(f):await f.text();if(!x.trim()||x.includes('\ufffd'))throw Error()
@@ -396,9 +461,9 @@ try{let res=await fetch('https://phdsteps.phdguide.workers.dev/api/academy/revie
 let obj=await res.json();if(id!==rev)return
 if(!res.ok)throw Error(res.status===429?L("今日评阅额度已用完，请稍后再试，本地检查仍可用。","Review quota reached. Local review remains available."):obj.error)
 if(obj.global?.length!==5||obj.rows?.length!==blocks.length)throw Error(L("返回不完整","Incomplete response"))
-global=obj.global;ai=[];starts.forEach((j,i)=>{ai[j]=obj.rows[i].map(x=>({...x,quote:'P'+(j+1)+'–P'+(starts[i+1]||parts.length)+' · '+parts[j].slice(0,48)}))});msg=L('AI 建议仅针对原稿，请逐条回查引用。','AI reviewed the original. Verify each reference.')}catch(e){if(id===rev)msg=L('未完成 AI 评阅。','AI review incomplete. ')+e.message}finally{if(id===rev){busy=false;paint()}}}
-function invalidate(){reset();if($('#results'))$('#results').innerHTML='';$('#reviewmsg').textContent=L('请重新执行本地检查。','Rerun local review.')}
-return {field:chooseField,genre:n=>{genre=n;kind=n===1?1:4;$('#reviewbox select[aria-label="Review type"]').selectedIndex=kind;invalidate();$('#rubric').innerHTML=rubric()},searchField:v=>{filterText=v;let sel=$('#discipline');sel.innerHTML=optionsFor();chooseField(sel.options.length===2?+sel.options[1].value:-1);sel.value=String(field)},remoteJ,jout,jfield:(k,v)=>{inputs[k]=v;wipe(k==="journal");rerun();stale()},journalReport,lookup,runPro,proExport,simulate,setField:(k,v)=>{inputs[k]=v;stale()},scan,split,docx,body,start,select,step:n=>select(pos+n),file,clearAll,exportAll,analyse,kind:x=>{kind=x;invalidate()},focus:x=>{focus=x;invalidate()},draft:x=>{draft=x;invalidate()},edit:x=>{edited[pos]=x;wipe(false);rerun();stale();$('#localrows').textContent=L('点击复查更新提示。','Recheck to refresh flags.')},refresh:()=>$('#localrows').innerHTML=local(scan(edited[pos],pos)),clean:()=>txtOut('Revision',edited.join('\n\n'))}
+if(dedicated)phase=3;global=obj.global;ai=[];starts.forEach((j,i)=>{ai[j]=obj.rows[i].map(x=>({...x,quote:'P'+(j+1)+'–P'+(starts[i+1]||parts.length)+' · '+parts[j].slice(0,48)}))});msg=L('AI 建议仅针对原稿，请逐条回查引用。','AI reviewed the original. Verify each reference.')}catch(e){if(id===rev)msg=L('未完成 AI 评阅。','AI review incomplete. ')+e.message}finally{if(id===rev){busy=false;paint();if(dedicated)$('#steps').scrollIntoView()}}}
+function invalidate(){reset();if(dedicated)document.querySelectorAll('#steps button').forEach((b,i)=>b.disabled=i>phase+1||i===3);if($('#results'))$('#results').innerHTML='';$('#reviewmsg').textContent=L('请重新执行本地检查。','Rerun local review.')}
+return {studio,next,pick:n=>{filterText='';$('.scholar input').value='';$('#discipline').innerHTML=optionsFor();$('#discipline').value=n;chooseField(n)},field:chooseField,genre:n=>{genre=n;kind=n===1?1:4;$('#reviewbox select[aria-label="Review type"]').selectedIndex=kind;invalidate();$('#rubric').innerHTML=rubric()},searchField:v=>{filterText=v;let sel=$('#discipline');sel.innerHTML=optionsFor();chooseField(sel.options.length===2?+sel.options[1].value:-1);sel.value=String(field)},remoteJ,jout,jfield:(k,v)=>{inputs[k]=v;wipe(k==="journal");rerun();stale()},journalReport,lookup,runPro,proExport,simulate,setField:(k,v)=>{inputs[k]=v;stale()},scan,split,docx,body,start,select,step:n=>select(pos+n),file,clearAll,exportAll,analyse,kind:x=>{kind=x;invalidate()},focus:x=>{focus=x;invalidate()},draft:x=>{draft=x;invalidate()},edit:x=>{edited[pos]=x;wipe(false);rerun();stale();$('#localrows').textContent=L('点击复查更新提示。','Recheck to refresh flags.')},refresh:()=>$('#localrows').innerHTML=local(scan(edited[pos],pos)),clean:()=>txtOut('Revision',edited.join('\n\n'))}
 })()
 
 function tutor(){
@@ -477,7 +542,7 @@ ${r[4].map((x,i)=>'<label class=band><input type=radio name=grade '+(v('grade')=
 <div class=row>${idx?'<button onclick="jump(idx-1)">← '+L('上一课','Back')+'</button>':''}<button onclick="downloadLR(false)">↓ ${L('导出全部作业','Export notes')}</button>${idx<14?'<button onclick="jump(idx+1)">'+L('下一课','Next')+' →</button>':'<button onclick="jump(0)">'+L('回到第一课','Restart')+'</button>'}</div></div></div></div>`
 }
 
-window.onPS=()=>{en=+document.documentElement.classList.contains('english');render();if(location.hash==='#review')document.querySelector('#reviewbox').scrollIntoView()}
+window.onPS=()=>{en=+document.documentElement.classList.contains('english');render();}
 render()
-if(location.hash==='#review')document.querySelector('#reviewbox').scrollIntoView()
+
 </script></html>
