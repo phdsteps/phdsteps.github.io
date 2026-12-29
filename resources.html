@@ -270,11 +270,48 @@ for(const [id,name,url,desc,enDesc] of [
 ['dataverse','Harvard Dataverse','https://dataverse.harvard.edu/','按学科查找研究数据及版本，核对每个文件的访问条件。','Search datasets and versions. Check file restrictions.'],
 ['worldbank','World Bank Open Data','https://data.worldbank.org/','按国家和年份查找经济、教育与发展指标。','Explore development and education indicators by country and year.'],
 ['zenodo','Zenodo','https://zenodo.org/','检索科研数据、软件与复现材料，使用前核对授权。','Find research data, code and replication packages. Check the license.']])DB.push({id,name,url,desc,en:enDesc,cat:'methods',provider:name,access:'open',tags:['Secondary data','二手数据'],tasks:['data']})
+for(let [id,cat,name,url,access,tasks,desc,enDesc] of [
+['jasp','tools','JASP','jasp-stats.org/','free','quantitative','用图形界面运行经典和贝叶斯统计分析。','Run classical and Bayesian analyses in a graphical interface.'],
+['quarto','tools','Quarto','quarto.org/','free','writing,data analysis','将代码、图表与正文编排为可复现报告。','Combine code, figures and prose in reproducible reports.'],
+['prisma-flow','templates','PRISMA 2020 · Flow diagram','www.prisma-statement.org/prisma-2020-flow-diagram','open','literature review','按新综述或更新综述选择 Word 流程图。','Choose a Word flow diagram for new or updated reviews.'],
+['prisma-list','templates','PRISMA 2020 · Checklist','www.prisma-statement.org/prisma-2020-checklist','open','literature review,publishing','下载报告清单，逐项标注稿件位置。','Download the reporting checklist and map each item to your manuscript.'],
+['connected','ai','Connected Papers','www.connectedpapers.com/','freemium','literature review,mapping','从一篇种子论文探索相关论文图谱。','Explore related papers starting from one seed paper.'],
+['rayyan','ai','Rayyan','www.rayyan.ai/','freemium','literature review','组织综述筛选与团队决策。高级自动化功能按方案开放。','Organize review screening and team decisions. Automation varies by plan.'],
+['lavaan','methods','lavaan','lavaan.ugent.be/','free','quantitative,sem','使用 R 进行验证性因子分析和结构方程建模。','Fit confirmatory factor and structural equation models in R.'],
+['strobe','methods','STROBE · EQUATOR','equator-network.org/reporting-guidelines/strobe/index.html','open','quantitative,publishing','按观察性研究设计选择报告清单。','Find reporting checklists for observational study designs.'],
+['commons','journals','DataCite Commons','commons.datacite.org/','open','publishing,data','按 DOI 查找研究成果及相关人员和机构。','Explore DOI records and related people and organizations.'],
+['think','journals','Think. Check. Submit.','thinkchecksubmit.org/journals/','open','publishing','核对期刊身份、同行评审和费用披露。','Check journal identity, peer review and fee disclosure.'],
+['europass','career','Europass CV','europass.europa.eu/en/create-europass-cv','open','career','使用欧盟平台创建多语言简历。','Create multilingual CVs using the EU service.'],
+['nolimits','career','EURAXESS · No limits','euraxess.ec.europa.eu/career-development/researchers/career-orientation-tool','open','career','使用研究人员职业取向工具梳理技能和偏好。','Explore skills and preferences using the researcher career orientation toolkit.']
+])DB.push({id,cat,name,url:'https://'+url,access,provider:name,tags:[cat],tasks:tasks.split(','),desc,en:enDesc})
+const sources={
+ zotero:['www.zotero.org/storage','同步附件免费 300 MB，2 GB 为 20 美元/年。','300 MB of free file sync. 2 GB costs USD 20/year.','freemium'],
+ connected:['www.connectedpapers.com/pricing','免费每月 5 张图。','Five free graphs per month.'],
+ elicit:['elicit.com/pricing','免费版的研究代理和报告有用量限制。','Free usage limits apply to Research Agent and Reports.'],
+ rayyan:['www.rayyan.ai/pricing','提供长期免费基础版。','A free basic tier is available.'],
+ smartpls:['www.smartpls.com/','邮箱注册可试用 30 天。','30-day trial with email.','trial'],
+ scite:['scite.ai/pricing','付费方案提供 7 天试用。','Paid plans offer a seven-day trial.','trial'],
+ spss:['www.ibm.com/products/spss-statistics','提供免费试用，正式授权请查看当地报价。','Free trial available. Check local licensing prices.','trial'],
+ openalex:['openalex.org/pricing','API 每个账号每天有 1 美元免费额度。','API allowance of USD 1 per account per day.','freemium'],
+ orcid:['info.orcid.org/researcher-faq/','个人可免费注册 ORCID iD。','Individuals can register an ORCID iD for free.'],
+ zenodo:['help.zenodo.org/docs/get-started/','受限文件可能需要请求访问。','Restricted files may require an access request.'],
+ endnote:['supportcenter.clarivate.com/s/article/Download-EndNote?language=en_US'],
+ 'scopus-sources':['www.elsevier.com/researcher/author/tools-and-resources/measuring-a-journals-impact'],
+ doaj:['blog.doaj.org/2018/05/21/use-doaj-as-a-search-engine/'],
+ srm:['learningresources.sagepub.com/docs/learningpillarlibraries/librarian-resources-center/sage-research-methods-lc/sage-research-methods-quick-start-guide.pdf'],
+ commons:['support.datacite.org/docs/datacite-commons'],overleaf:['www.overleaf.com/user/subscription/plans']
+}
+for(let r of DB){
+ let [url,zh,english,access]=sources[r.id]||[]
+ if(url)r.source='https://'+url
+ if(zh)r.policy={zh,english,date:'2026-12-29'}
+ if(access)r.access=access
+}
 function downloadTemplate(id){let t=TEMPLATES[id];if(!t)return;let csv=t.rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=t.file;a.click();URL.revokeObjectURL(url)}
 const box=document.getElementById('library'),by=id=>document.getElementById(id)
 const tasks=['全部任务|All tasks','系统综述|Literature review','定量研究|Quantitative','质性研究|Qualitative','混合方法|Mixed methods','二手数据|Secondary data','期刊投稿|Publishing','学术职业|Career','结构方程|SEM','文献计量|Mapping']
 const keys=['','literature review','quantitative','qualitative','mixed methods','data','publishing','career','sem','mapping']
-const prices=['不限费用|All access','免费|Free','开放|Open','部分免费|Freemium','付费|Paid'],codes=['','free','open','freemium','paid']
+const prices=['不限费用|All access','免费|Free','开放|Open','部分免费|Freemium','付费|Paid','限时试用|Trial'],codes=['','free','open','freemium','paid','trial']
 let task=0,cost=0,cat='',term='',only=false,az=false,compare=[],info={},limit=12
 const label=r=>MODULES.find(a=>a[0]===r.cat)[en()?2:3],price=r=>L(prices[codes.indexOf(r.access)]),saved=()=>Array.isArray(s.resourceStars)?s.resourceStars:[]
 const button=(title,action,on=false)=>'<button type="button" aria-pressed="'+on+'" data-do="'+action+'">'+esc(L(title))+'</button>'
@@ -287,7 +324,7 @@ function pickRows(){
 function draw(){
  const rows=pickRows()
  by('summary').textContent=t('匹配资源 ','Matches  ')+rows.length+' / '+DB.length
- by('results').innerHTML=rows.slice(0,limit).map(r=>'<article><small>'+label(r)+'　·　'+price(r)+'</small><h3>'+esc(r.name)+'</h3><p>'+esc(en()?r.en:r.desc)+'</p><details><summary>'+t('查看详情','Details')+'</summary>'+esc(r.provider)+' · '+esc(r.tags.join(' / '))+'<p>'+esc(TEMPLATES[r.id]?.rows[0].join(' · ')||r.url)+'</p>'+(r.cat==='ai'?t('上传前请核对隐私政策，避免提交保密数据。','Check privacy terms before uploading confidential material.'):'')+'</details><div>'+goSite(r)+button(saved().includes(r.id)?'★ 已收藏|★ Saved':'☆ 收藏|☆ Save','star:'+r.id,saved().includes(r.id))+button('对比|Compare','compare:'+r.id,compare.includes(r.id))+'</div></article>').join('')||t('没有匹配项，请调整条件。','No results. Try fewer filters.')
+ by('results').innerHTML=rows.slice(0,limit).map(r=>'<article><small>'+label(r)+'　·　'+price(r)+'</small><h3>'+esc(r.name)+'</h3><p>'+esc(en()?r.en:r.desc)+'</p><details><summary>'+t('查看详情','Details')+'</summary>'+esc(r.provider)+' · '+esc(r.tags.join(' / '))+'<p>'+esc(TEMPLATES[r.id]?.rows[0].join(' · ')||r.url)+'</p>'+policyText(r)+(r.cat==='ai'?t('上传前请核对隐私政策，避免提交保密数据。','Check privacy terms before uploading confidential material.'):'')+'</details><div>'+goSite(r)+button(saved().includes(r.id)?'★ 已收藏|★ Saved':'☆ 收藏|☆ Save','star:'+r.id,saved().includes(r.id))+button('对比|Compare','compare:'+r.id,compare.includes(r.id))+'</div></article>').join('')||t('没有匹配项，请调整条件。','No results. Try fewer filters.')
  by('more').innerHTML=rows.length>limit?button('加载更多|Load more','more'):''
 }
 function show(){
@@ -322,12 +359,58 @@ async function manage(){
  let a=await fetch('/api/resource-hub/review',{cache:'no-store'})
  if(!a.ok)return modal('Access unavailable')
  const rows=await a.json()
- modal('<h2>资源审核 / Review</h2>'+rows.map(x=>'<p>'+esc(x.id)+' · '+esc(x.status)+' · '+esc(x.checked)+' '+button('确认已核查|Mark reviewed','ok:'+x.id)+'</p>').join('')+'<form id="grant"><label>会员邮箱 / Member email<input type=email required></label><select><option>开通 30 天 / 30 days</option><option>取消 / Revoke</option></select><button>保存 / Save</button></form><p id="msg"></p>')
+ modal('<h2>资源审核 / Review</h2><section id="policies"></section><h3>链接检查 / Link checks</h3>'+rows.map(x=>'<p>'+esc(x.id)+' · '+esc(x.status)+' · '+esc(x.checked)+' '+button('确认已核查|Mark reviewed','ok:'+x.id)+'</p>').join('')+'<form id="grant"><label>会员邮箱 / Member email<input type=email required></label><select><option>开通 30 天 / 30 days</option><option>取消 / Revoke</option></select><button>保存 / Save</button></form><p id="msg"></p>')
+ reviewTerms().catch(()=>{if(by('policies'))by('policies').textContent='请刷新 / Refresh'})
  const post=async data=>{let r=await fetch('/api/resource-hub/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});by('msg').textContent=r.ok?'已保存 / Saved':'未保存 / Failed';return r.ok}
  by('grant').onsubmit=e=>{e.preventDefault();post({email:e.target[0].value,remove:!!e.target[1].selectedIndex})}
  by('compareDialog').onclick=async e=>{if(e.target.dataset.do?.startsWith('ok:')){e.stopPropagation();if(await post({id:e.target.dataset.do.slice(3),checked:rows.find(x=>x.id===e.target.dataset.do.slice(3)).checked}))e.target.parentNode.remove()}}
 }
 window.refreshLibrary=show
+const apiBase='https://phdsteps.phdguide.workers.dev/api/resource-hub/'
+function policyText(r){
+ const p=r.policy
+ const caution=['endnote','spss','scispace','scite','srm','doaj','openalex','orcid','scopus-sources','academicpositions','worldbank','zenodo','commons'].includes(r.id)
+ return (p?'<p>'+esc(en()?p.english:p.zh)+' · '+esc(p.date)+'</p>':'')+(r.source?'<a rel="noopener noreferrer" target="_blank" href="'+esc(r.source)+'">'+t('官方依据','Official reference')+' ↗</a>':'')+(caution?t(' 自动访问曾受限，请以官网实际显示为准。',' Automated checks encountered restrictions. Confirm on the site.'):'')
+}
+async function reviewTerms(){
+ let res=await fetch('/api/resource-hub/terms',{cache:'no-store'})
+ if(!res.ok)return
+ let items=await res.json()
+ const panel=by('policies')
+ if(!panel)return
+ panel.innerHTML='<h3>'+t('价格与访问条件','Prices and access')+' · '+items.filter(x=>x.pending).length+' / '+items.length+'</h3><p>'+t('初次采集需建立基准。片段供核对，请查看官网后填写双语摘要。无法读取时只可人工核实。','Check the source before publishing. First scans establish a baseline. Verify unavailable pages manually.')+'</p>'
+ for(const x of items){
+ const r=DB.find(v=>v.id===x.id);if(!r)continue
+ const el=document.createElement('details'),before=JSON.parse(x.baseline||'{}'),after=JSON.parse(x.candidate||'{}')
+ el.innerHTML='<summary>'+ (x.pending?'● ':'✓ ')+esc(r.name)+' · '+esc(x.status)+'</summary><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+t('核查官网','Verify source')+' ↗</a> '+esc(x.checked)+'<p>'+esc(x.decision||'')+'</p>'+['price','free','access'].map((k,i)=>{
+ let a=before[k]||[],b=after[k]||[]
+ return '<details><summary>'+L(['价格|Price','免费政策|Free tier','访问条件|Access'][i])+' · '+(!x.candidate?t('未读取','Unavailable'):!x.baseline?t('首次','Initial'):JSON.stringify(a)===JSON.stringify(b)?'=':'Δ')+'</summary><b>上次 / Previous</b><p>'+esc(a.join(' … '))+'</p><b>本次 / Latest</b><p>'+esc(b.join(' … '))+'</p></details>'
+ }).join('')+'<form><select aria-label="Access">'+options(prices.slice(1),codes.indexOf(r.access)-1)+'</select><textarea aria-label="中文" required maxlength="350" placeholder="中文摘要"></textarea><textarea aria-label="English" required maxlength="350" placeholder="English summary"></textarea><button value="approve">核实并发布 / Publish</button><button formnovalidate value="dismiss">忽略 / Dismiss</button><output></output></form>'
+ const f=el.querySelector('form')
+ f[1].value=r.policy?.zh||'';f[2].value=r.policy?.english||''
+ f.onsubmit=async ev=>{
+ ev.preventDefault()
+ const op=ev.submitter.value
+ const ans=await fetch('/api/resource-hub/terms',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,id:x.id,version:x.version,access:codes[f[0].selectedIndex+1],zh:f[1].value,english:f[2].value})})
+ if(ans.ok){el.replaceWith(document.createTextNode(r.name+' ✓ '+op));if(op==='approve')loadPublic()}else f.querySelector('output').textContent='请刷新重试 / Refresh and retry'
+ }
+ panel.append(el)
+ }
+}
+async function loadPublic(){
+ try{
+ let res=await fetch(apiBase+'published',{credentials:'omit',cache:'no-store'})
+ if(!res.ok)return
+ const data=await res.json()
+ for(let p of data){
+ let r=DB.find(x=>x.id===p.id)
+ if(r&&codes.includes(p.access)&&p.url.startsWith('https://')){r.policy=p;r.access=p.access;r.source=p.url}
+ }
+ if(data.length&&by('results'))draw()
+ }catch{}
+}
+if(location.protocol==='https:')loadPublic()
+
 if(cloud)fetch('/api/resource-hub/me',{cache:'no-store'}).then(r=>r.json()).then(x=>{info=x;if(x.admin||x.member)show()}).catch(()=>{})
 })();
 start()
