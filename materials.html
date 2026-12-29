@@ -74,12 +74,12 @@ async function start(){
    const r=await fetch(endpoint,{cache:'no-store'})
    if(r.ok){
     let d=await r.json()
-    if(!d.owner||!Number.isInteger(d.rev)||!d.state)throw Error()
+    if(!d.owner||!Number.isSafeInteger(d.rev)||d.rev<0||!d.state||typeof d.state!=='object'||Array.isArray(d.state))throw Error()
     owner=d.owner;rev=d.rev;s=d.state;statusMsg('已连接个人账号','Account connected')
    }else if(r.status!==401)throw Error()
   }catch{blocked=true;statusMsg('无法读取账号，修改仅在本页有效。请重新加载。','Account unavailable. Changes are temporary. Reload to retry.')}
  }
- if(!owner&&!blocked)try{s=JSON.parse(localStorage.getItem(key)||'{}')}catch{temp=true}
+ if(!owner&&!blocked)try{const local=JSON.parse(localStorage.getItem(key)||'{}');if(!local||typeof local!=='object'||Array.isArray(local))throw Error();s=local}catch{temp=true;blocked=true;statusMsg('旧记录格式异常，已暂停覆盖','Unrecognized local data. Writes paused.')}
  if(screenName==='compare'&&q.has('add')){cmpAdd(+q.get('add'));history.replaceState(null,'',location.pathname)}
  render()
 }
@@ -210,10 +210,20 @@ function findCourse(v){
  let words=v.toLowerCase().trim().split(/\s+/)
  let hits=courses.filter(r=>words.every(w=>(schools[r[1]].slice(0,4).join(' ')+' '+r[2]+' '+r[3]).toLowerCase().includes(w)))
  if(failed){document.querySelector('#coursesOut').textContent=t('项目库暂不可用，请刷新或手动添加。','Catalogue unavailable. Reload or add manually.');return}
- if(!v.trim())hits=[...new Set([...courses.filter(r=>s.compare?.includes(r[3])),...courses.filter(r=>[ox,'https://gsb.usm.my/programme/doctorate/phd/'].includes(officialPlan(r))),...hits])]
+ if(!v.trim())hits=[...new Set([...courses.filter(r=>s.compare?.includes(r[3])),...courses.filter(r=>[ox,'https://gsb.usm.my/programme/doctorate/phd/'].includes(officialPlan(r))||Object.hasOwn(verifiedProgrammes,r[0])),...hits])]
  document.querySelector('#coursesOut').innerHTML='<small>'+hits.length+' '+t('条匹配 · 最多显示 12 条','matches · showing up to 12')+'</small>'+hits.slice(0,12).map(r=>'<div><button type="button" onclick="selectCourse('+r[0]+')">'+(s.compare?.includes(r[3])?'★ ':'')+esc(nameOf(r))+'</button></div>').join('')
 }
+const verifiedProgrammes = {"23":{"id":23,"name":"DPhil in Economics","url":"https://www.ox.ac.uk/admissions/graduate/courses/dphil-economics","verified":"2026-12-30","entry":"2027–28","items":[["refs","必需 · 登记3位推荐人，建议均为学术推荐；可接受其中1位职业推荐。|Required · Register 3 referees; academic references preferred, with up to 1 professional reference accepted."],["grades","必需 · 正式成绩单；非英文文件附认证译本。|Required · Official transcripts; certified English translations for non-English documents."],["cv","必需 · 单独上传学术简历；1–2页为常见篇幅，官网未给硬性页数上限。|Required · Separate CV; 1–2 pages is typical, not a stated hard limit."],["rp","必需 · 英文研究计划≤1500词，不含参考书目；说明背景、方法、预期成果和贡献。非全日制申请者还须说明可投入的学习时间。|Required · English proposal, ≤1500 words excluding bibliography; cover background, methods, expected results and contribution. Part-time applicants must also show time commitment."],["essay","必需 · 1篇英文、打印文字的相关学术写作样本≤2000词；参考书目及简短脚注不计，可为长文摘录。图表折算字数。|Required · 1 typed English academic sample, ≤2000 words, excluding bibliography and brief footnotes; extracts permitted, account for tables and figures."],["gre","条件性 · 若未持有且近期不会获得英国或爱尔兰共和国高校学位，提交5年内GRE General Test成绩；此类高校申请者可选交。|Conditional · GRE General Test within 5 years if you do not hold or will not soon hold a UK or Republic of Ireland degree; optional for applicants from those institutions."],["lang","条件性 · 英语证明及豁免按官网核对；IELTS Academic选项总分7.5、各单项7.0。|Conditional · Check English evidence and waiver rules; IELTS Academic option 7.5 overall, 7.0 per component."]],"deadlines":[["2027-01-26 12:00","最终申请截止|Final application deadline"],["2027-01-26 12:00","牛津奖学金考虑截止（部分需另申请）|Oxford scholarship consideration deadline (some require separate application)"]]},"4145":{"id":4145,"name":"DPhil in Sociology","url":"https://www.ox.ac.uk/admissions/graduate/courses/dphil-sociology","verified":"2026-12-30","entry":"2027–28","items":[["refs","必需 · 登记3位推荐人；学术推荐优先，有较长工作经历者可用职业推荐。|Required · Register 3 referees; academic references preferred, professional references accepted for substantial work experience."],["grades","必需 · 正式成绩单；非英文文件附认证译本。|Required · Official transcripts; certified English translations for non-English documents."],["cv","必需 · 在申请表填写履历，不单独上传CV。|Required · Enter CV information in the form; do not upload a separate CV."],["supervisor","申请前 · 确认愿意指导且具备研究条件的潜在导师，填写导师姓名与研究项目题目；研究计划另传。|Before applying · Identify a willing supervisor with appropriate resources and enter their name and project title; upload the proposal separately."],["rp","必需 · 英文研究计划≤3000词，含参考书目；说明主题、社会学意义及研究实施方法。|Required · English proposal, ≤3000 words including bibliography; explain the topic, its sociological significance and research methods."],["essay","必需 · 2篇英文写作样本，每篇≤2000词，不得合并成1篇4000词；参考书目及简短脚注不计，摘录附简短背景说明。|Required · 2 English writing samples, ≤2000 words each (not one 4000-word essay); exclude bibliography and brief footnotes, contextualize extracts."],["gre","可选 · 不要求GRE或GMAT成绩，可附交。|Optional · GRE or GMAT is not requested but scores may be included."],["lang","条件性 · 英语证明及豁免按官网核对；IELTS Academic选项总分7.5、各单项7.0。|Conditional · Check English evidence and waiver rules; IELTS Academic option 7.5 overall, 7.0 per component."]],"deadlines":[["2027-01-07 12:00","牛津奖学金考虑截止|Oxford scholarship consideration deadline"],["2027-03-02 12:00","最终申请截止|Final application deadline"]]}}
+function programmeProfile(p,r){
+ if(p.custom||!r||!Object.hasOwn(verifiedProgrammes,r[0]))return null
+ const v=verifiedProgrammes[r[0]]
+ // General 2027 entry only. Explicitly different academic years do not inherit rules.
+ if(v.url!==p.u||v.name!==p.n||r[2]!==v.name||officialPlan(r)!==v.url||!/^2027(?:\s*[-–/]\s*(?:2028|28))?(?:$|[·,，:：]|\s+(?=[^\s\-–/]))/.test(p.round.trim()))return null
+ return v
+}
+
 function rules(p,r){
+ const profile=programmeProfile(p,r)
  const items=[]
  if(!p.custom&&p.u===ox&&/^2027\b/.test(p.round)){
  items.push(['refs','必需 · 登记三位推荐人，包括最近的学术导师；在职者留意雇主推荐要求。|Required · Register three referees including your latest academic tutor. Check employer reference rules if working.'],
@@ -223,6 +233,8 @@ function rules(p,r){
  ['essay','必需 · 两篇学术写作样本，每篇 ≤ 2,000 词。|Required · Two essays, ≤ 2,000 words each.'],
  ['cv','申请表填写履历，不单独上传 CV。建议填写两位意向导师。|Enter CV details in the form. Do not upload a CV. Two proposed supervisors recommended.'],
  ['lang','条件性 · 如用 IELTS Academic，总分 7.5，单项 7.0，核对豁免。|Conditional · IELTS Academic option 7.5 overall, 7.0 each. Check waiver.'])
+ }else if(profile){
+ items.push(...profile.items)
  }else if(!p.custom&&p.u==='https://gsb.usm.my/programme/doctorate/phd/'){
  items.push(['rp','必需 · 两页研究计划（Two-Page Research Proposal）。|Required · Two-page research proposal.'],['lang','条件性 · 国际申请人核对英语证明及豁免，IELTS 最低 6 分为选项之一。|Conditional · International applicants should check exemptions. IELTS 6 minimum is one option.'])
  }
@@ -247,13 +259,16 @@ function planView(p){
  const r=courses.find(x=>officialPlan(x)===p.u&&x[2]===p.n),{items,verified}=rules(p,r),check=checks[r?.[3]]
  const tracked=items.filter(([id])=>p.states[id]!==5),done=tracked.filter(([id])=>[3,4].includes(p.states[id])).length
  let html='<p>'+esc(p.round)+'　'+(safeURL(p.u)?ref(p.u):'')+'</p>'
- if(verified)html+='<b>'+t('部分条款已核验 · 2026-12-29，提交前核对本轮完整要求','Selected rules checked 2026-12-29. Confirm full requirements for this round.')+'</b>'
+ const profile=programmeProfile(p,r)
+ if(profile)html+='<b>'+t('官方项目条款 · 核验于 ','Official programme rules · checked ')+esc(profile.verified)+' · '+t('仅2027–28普通招生；资助项目可能另有要求，未列出细节（如文件格式）不代表免交。请在提交前核对官网。','General 2027–28 entry only. Funded projects may have additional rules; omitted details (e.g. file format) are unverified, not waived. Recheck the source before submission.')+'</b>'
+ else if(verified)html+='<b>'+t('部分条款已核验 · 2026-12-29，提交前核对本轮完整要求','Selected rules checked 2026-12-29. Confirm full requirements for this round.')+'</b>'
  else html+='<b>'+t('本轮要求待核实。摘要仅供核对，未列出不代表免交。','Round unverified. Check any summary against the source. Omission does not imply exemption.')+'</b>'
  if(r&&((p.hash&&check?.hash&&p.hash!==check.hash)||p.snapshot!==r[6]||check?.review===true))html+='<p role="alert">⚠ '+t('来源或项目摘要有变化，请重新核对。','Source or summary changed. Recheck before submission.')+'</p>'
  if(check)html+='<p>'+t('自动检查','Automated check')+' '+esc(check.checked||check.attempt)+' · '+(check.ok?t('可访问','Accessible'):t('未成功，请手动核对','Failed, check manually'))+'</p>'
  const dates=deadlines.filter(x=>x[6]===p.u&&p.round.startsWith(x[2].slice(0,4)))
+ if(profile)html+='<p><b>'+t('官网截止日期 · 英国当地时间（London）','Official course deadlines · UK local time (London)')+'</b></p>'+profile.deadlines.map(([d,l])=>'<p>'+esc(L(l))+' · '+esc(d)+'</p>').join('')+'<p>'+t('以上为人工核验的项目日期；自动追踪状态另见上方。日历如尚未收录，请设置个人截止日。','Dates manually verified on the course page; automated check status is separate. If the calendar has no entry, set your personal due date.')+'</p>'
  if(dates.length)html+='<p>'+t('时间表 · 学校当地时间，核对适用轮次','Calendar · local time, check applicable round')+'</p>'+dates.map(x=>'<p>'+esc(L(x[5]))+' · '+esc(x[2].replace('T',' '))+btn(s.dates?.includes(deadlines.indexOf(x))?'移出个人日历|Remove from calendar':'加入个人日历|Save to calendar',"toggle('dates',"+deadlines.indexOf(x)+")")+'</p>').join('')+link('管理提醒|Manage reminders','/calendar.html')
- else html+='<p>'+t('本轮暂无匹配日期，请在项目官网核对。','No matching date. Check the programme page.')+'</p>'
+ else if(!profile)html+='<p>'+t('本轮暂无匹配日期，请在项目官网核对。','No matching date. Check the programme page.')+'</p>'
  if(!items.length)html+='<p>'+t('暂无可核验的材料条款。可从上方原文记录项目要求。','No documented items yet. Add requirements from the linked source.')+'</p>'
  if(verified&&r?.[6])html+='<details><summary>'+t('项目库摘要 · 待复核','Catalogue notes · verify')+'</summary>'+esc(r[6])+'</details>'
  html+='<p>'+t('准备进度','Progress')+' '+done+' / '+tracked.length+'</p><progress max="'+(tracked.length||1)+'" value="'+done+'"></progress>'
@@ -274,7 +289,7 @@ materials=function(){
  h+='<details '+(!p||r?'open':'')+'><summary><b>＋ '+t('选择学校与博士项目 · ★ 意向对比','Choose a programme · ★ Shortlist')+'</b></summary>'
  if(r)h+='<h2>'+esc(nameOf(r))+'</h2>'+ref(officialPlan(r))+btn('重选|Change','selected=null;render()')
  else h+='<input type="search" placeholder="'+t('搜索学校、学院或项目','Search university, department or programme')+'" oninput="findCourse(this.value)"><div id="coursesOut"></div><details><summary>'+t('手动添加未收录项目','Add an unlisted programme')+'</summary>'
- h+='<form onsubmit="event.preventDefault();makePlan(this)">'+(r?'':'<input required name="course" placeholder="'+t('大学 · 学院 · 项目','School · Department · Programme')+'"><input required type="url" name="source" placeholder="https://…">')+'<label>'+t('入学年份与轮次','Entry year and round')+'<input required id="roundName" name="cycle" maxlength="70" placeholder="2027 · Round 1" value="'+(r&&officialPlan(r)===ox?'2027 · ':'')+'"></label>'+btn('建立或打开方案|Create or open plan','')+'</form>'+(r?'':'</details>')+'</details>'
+ h+='<form onsubmit="event.preventDefault();makePlan(this)">'+(r?'':'<input required name="course" placeholder="'+t('大学 · 学院 · 项目','School · Department · Programme')+'"><input required type="url" name="source" placeholder="https://…">')+'<label>'+t('入学年份与轮次','Entry year and round')+'<input required id="roundName" name="cycle" maxlength="70" placeholder="2027 · Round 1" value="'+(r&&(officialPlan(r)===ox||Object.hasOwn(verifiedProgrammes,r[0]))?'2027 · ':'')+'"></label>'+btn('建立或打开方案|Create or open plan','')+'</form>'+(r?'':'</details>')+'</details>'
  if(p)h+=planView(p)
  return h+'<details><summary>'+t('旧版记录与通用写作参考（非申请要求）','Legacy records and writing tips (not requirements)')+'</summary>'+previousMaterials()+'</details>'
 }

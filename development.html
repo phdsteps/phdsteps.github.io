@@ -292,21 +292,22 @@ const tracks=[
  [33,'理学院|School of Science','化学|Chemistry','化学系,Department of Chemistry,SSCI','chem'],
  [33,'理学院|School of Science','物理学|Physics','物理系,Department of Physics,SSCI','phys,物理'],
  [33,'工商管理学院|School of Business and Management','经济学|Economics','经济学系,Department of Economics,SBM','econ,经济'],
- [33,'理学院|School of Science','数学|Mathematics','数学系,Department of Mathematics,SSCI','math,maths']
+ [33,'理学院|School of Science','数学|Mathematics','数学系,Department of Mathematics,SSCI','math,maths'],
+ ['University of Oxford','教育系|Department of Education','教育学|Education','教育学院,department of education,education department','教育,dphil in education,education studies']
 ]
 const norm=v=>String(v??'').normalize('NFKC').toLowerCase().replace(/[.\s·-]/g,'')
-const choices=i=>i<0?[]:tracks.map((x,j)=>j).filter(j=>tracks[j][0]===null?i===2:schoolData[i][0]===tracks[j][0]&&/Hong Kong University of Science|National University of Singapore/.test(schoolData[i][1]))
+const choices=i=>i<0?[]:tracks.map((x,j)=>j).filter(j=>tracks[j][0]===null?i===2:typeof tracks[j][0]==='string'?schoolData[i]?.[1]===tracks[j][0]:schoolData[i][0]===tracks[j][0]&&/Hong Kong University of Science|National University of Singapore/.test(schoolData[i][1]))
 function identify(i,d){
- return choices(i).find(j=>[1,2].every(m=>[...tracks[j][m].split('|'),...tracks[j][m+2].split(',')].map(norm).includes(norm(m===1?d.faculty:d.field)))&&['phd','doctorofphilosophy','哲学博士'].includes(norm(d.degree)))
+ return choices(i).find(j=>[1,2].every(m=>[...tracks[j][m].split('|'),...tracks[j][m+2].split(',')].map(norm).includes(norm(m===1?d.faculty:d.field)))&&(j===11?['dphil','dphilineducation','doctorofphilosophyineducation','phd','doctorofphilosophy','哲学博士']:['phd','doctorofphilosophy','哲学博士']).includes(norm(d.degree)))
 }
 function presets(i){
  let ids=choices(i)
- return ids.length?'<label>'+t('快速填写学院与专业 · 仅列已整理项目','Programme shortcuts · curated entries')+'<select style="width:100%" onchange="applyPreset(this)"><option value="">'+t('手动填写或选择','Enter manually or select')+'</option>'+ids.map(j=>'<option value="'+j+'">'+L(tracks[j][1])+' · '+L(tracks[j][2])+' · PhD</option>').join('')+'</select></label>':''
+ return ids.length?'<label>'+t('快速填写学院与专业 · 仅列已整理项目','Programme shortcuts · curated entries')+'<select style="width:100%" onchange="applyPreset(this)"><option value="">'+t('手动填写或选择','Enter manually or select')+'</option>'+ids.map(j=>'<option value="'+j+'">'+L(tracks[j][1])+' · '+L(tracks[j][2])+' · '+(j===11?'DPhil':'PhD')+'</option>').join('')+'</select></label>':''
 }
 function applyPreset(el){
  if(el.value==='')return
  let x=tracks[+el.value],f=el.form.elements
- f.faculty.value=L(x[1]);f.field.value=L(x[2]);f.degree.value='PhD'
+ f.faculty.value=L(x[1]);f.field.value=L(x[2]);f.degree.value=+el.value===11?'DPhil':'PhD'
  previewRules(el.form)
 }
 function optionalFields(d){
@@ -325,7 +326,14 @@ function matchRules(i,d){
  let url='',items=[],status=0,months=0
  if(j!==undefined&&yearOK){
  const viva='完成博士论文陈述与口头答辩|Present and orally defend the doctoral thesis'
- if(j>=7&&j<=10&&[2024,2025,2026].includes(y)){
+ if(j===11&&[2024,2026].includes(y)&&(mode===1||mode===2)){
+ url=y===2024?'https://www.ox.ac.uk/sites/files/oxford/DPhil%20in%20Education_2024-25entry_19Oct23.pdf#page=1':'https://www.ox.ac.uk/sites/default/files/course-information-sheets/2026-27/RD_ED2%2C%20RD_ED9P2%20-%20DPhil%20in%20Education%20-%202026-27%20entry%20-%2029Oct2025.pdf#page=2'
+ status=2
+ const transfer=mode===1?'通常第3个牛津学季（term）申请，最迟第4个学季完成身份转换|Transfer normally requested in term 3; complete by term 4':'通常第6个牛津学季（term）申请，最迟第8个学季完成身份转换|Transfer normally requested in term 6; complete by term 8'
+ const confirmation=mode===1?'入学后第9个牛津学季（term）内完成博士身份确认|Confirm DPhil status within 9 terms of admission':'入学后第18个牛津学季（term）内完成博士身份确认|Confirm DPhil status within 18 terms of admission'
+ const thesis=mode===1?'提交不超过10万字的博士论文（预期3–4年）|Submit thesis of at most 100,000 words (expected 3–4 years)':'提交不超过10万字的博士论文（预期6–8年）|Submit thesis of at most 100,000 words (expected 6–8 years)'
+ items=[y===2026?'提交含文献综述及研究设计的研究计划，接受身份转换评审|Prepare a proposal with literature review and design for transfer assessment':'提交研究计划，接受身份转换评审|Prepare a research proposal for transfer assessment',transfer,'提交研究方法章节、一个结果章节及衔接说明，接受身份确认评审|Provide a methodology chapter, one findings chapter and framing document for confirmation',confirmation,thesis,viva]
+ }else if(j>=7&&j<=10&&[2024,2025,2026].includes(y)){
  const code=['CHEM','PHYS','ECON','MATH'][j-7]
  url='https://prog-crs.hkust.edu.hk/pgprog/'+y+'-'+String(y+1).slice(-2)+'/mphil-phd-'+code.toLowerCase()
  status=2
@@ -485,10 +493,90 @@ let desk=0,layout=0,month=new Date().getFullYear()*12+new Date().getMonth()
 const workNames=['任务中心|Task center','博士时间轴|PhD timeline','学术成果档案|Research portfolio','导师指导记录|Supervision','考核与里程碑|Assessments','个人博士档案|PhD records']
 function section(k){desk=k;render();document.querySelector('.desk')?.scrollIntoView({block:'start'})}
 const inArea=n=>desk===3?+n===4:desk===4?+n===5:![4,5].includes(+n)
+// 04 recommendations are a read-only projection of the current 02/03 records.
+const actionDate=v=>{
+ const d=String(v||''),p=new Date(d+'T00:00:00Z')
+ return /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(+p)&&p.toISOString().slice(0,10)===d?d:''
+}
+const actionFollowup=r=>r&&r.followupDone!==true&&(String(r.action||'').trim()||actionDate(r.next))
+function growthActionList({rows,log,approved,ruleStatus,now,ruleURL}){
+ const candidates=[],byTask=new Map(rows.map(r=>[r.id,r]))
+ const makeDate=v=>{const d=actionDate(v);return {date:d,days:d?dayNo(d)-now:Infinity}}
+ const rankDate=(d,fallback)=>d.days<0?0:d.days<=30?1:d.days<=90?2:fallback
+ const add=(v)=>candidates.push({...v,order:candidates.length})
+ const sourceFor=r=>r.isReview?'check':r.official&&approved?(ruleStatus===2?'confirmed':'selfConfirmed'):r.official?'personalVerified':r.custom?'personal':'guidance'
+ for(const r of rows){
+  const source=sourceFor(r),url=['confirmed','selfConfirmed'].includes(source)?ruleURL:'',d=makeDate(r.a?.date),priority=+r.a?.rank||0
+  if(!r.done){
+   // Do not fill the card with untouched, future-stage generic plans.
+   if(!r.isReview&&!r.official&&!r.custom&&r.priority!==0&&!d.date&&!priority&&r.a?.state!=='1')continue
+   const fallback=r.isReview?0:r.official&&approved?3:priority===2?3:r.custom||r.a?.state==='1'?5:6
+   add({kind:r.isReview?'check':'task',name:r.name,task:r.id,source,url,...d,estimated:!d.date&&!!r.estimate,rank:r.isReview?-1:rankDate(d,fallback),priority,key:r.id,
+    credit:r.num>0,amount:r.a?.amount,goal:r.num,active:r.a?.state==='1'})
+  }else if(r.official&&approved){
+   const links=log.map((v,i)=>({v,i})).filter(x=>x.v.task===r.id)
+   const hasProof=links.some(x=>skillEvidenceRecord(x.v))
+   if(!hasProof){
+    const prior=links[links.length-1]
+    add({kind:'evidence',name:r.name,task:r.id,source,url,date:'',days:Infinity,rank:4,priority,key:r.id,record:prior?.i,recordKind:prior?.v.kind})
+   }
+  }
+ }
+ log.forEach((r,i)=>{
+  if(!actionFollowup(r))return
+  const d=makeDate(r.next)
+  add({kind:'followup',name:esc(String(r.action||'').trim()||r.title||''),recordTitle:esc(r.title),record:i,recordKind:r.kind,source:'record',task:byTask.has(r.task)?r.task:null,...d,rank:rankDate(d,4),priority:0,key:byTask.has(r.task)?r.task:'log-'+i})
+ })
+ const chosen=[],seen=new Set()
+ for(const v of candidates.sort((a,b)=>a.rank-b.rank||a.days-b.days||b.priority-a.priority||a.order-b.order)){
+  if(seen.has(v.key))continue
+  seen.add(v.key);chosen.push(v);if(chosen.length===3)break
+ }
+ return chosen
+}
+function growthActionButton(label,code){return '<button type="button" onclick="'+esc(code)+'">'+L(label)+'</button>'}
+function openGrowthTask(id){
+ bucket='all';go(1)
+ const el=document.getElementById('growth-task-'+id)
+ if(el){el.setAttribute('open','');el.scrollIntoView?.({block:'center'})}
+}
+function openGrowthRecord(i,kind){
+ go(1);section(+kind===4?3:+kind===5?4:2)
+ const el=document.getElementById('growth-record-'+i)
+ if(el){el.setAttribute('open','');el.scrollIntoView?.({block:'center'})}
+}
+function linkGrowthTaskEvidence(id){
+ go(1);section(4)
+ const el=document.querySelector('.desk form select[name=task]')
+ if(el){for(const option of el.querySelectorAll('option'))option.toggleAttribute('selected',option.value===id);el.value=id;el.scrollIntoView?.({block:'center'})}
+}
+function toggleGrowthFollowup(u,index){
+ const log=s[u+'log']||[],r=log[index]
+ if(!r||(!String(r.action||'').trim()&&!actionDate(r.next)))return
+ set(u+'log',log.map((v,i)=>i===index?{...v,followupDone:v.followupDone!==true}:v))
+}
+function growthFollowupControl(r,u,index){
+ if(!String(r.action||'').trim()&&!actionDate(r.next))return ''
+ return '<p>'+t('后续行动状态：','Follow-up status: ')+(r.followupDone===true?t('已处理','Closed'):t('待处理','Open'))+' '+growthActionButton(r.followupDone===true?'重新打开后续行动|Reopen follow-up':'标记后续行动完成|Close follow-up','toggleGrowthFollowup('+JSON.stringify(u)+','+index+')')+'</p>'
+}
+function growthActionCard(list,approved){
+ const src={check:'02 培养规则待核实|02 Rules not confirmed',confirmed:'02 匹配届别的校方规则|02 Matched cohort source',selfConfirmed:'02 个人已确认适用的校方规则|02 Personally confirmed applicability',personalVerified:'02 个人勾选条款（届别未确认）|02 Personally selected, cohort unconfirmed',personal:'03 个人目标|03 Personal goal',guidance:'03 阶段建议（非校规）|03 Stage guidance (not a rule)',record:'03 已保存的后续行动|03 Recorded follow-up'}
+ const cards=list.map((v,i)=>{
+  const why=v.kind==='check'?t('先向学院核实本届适用规则，否则不能判断毕业差距。','Confirm your cohort rules with the faculty before drawing graduation conclusions.'):v.kind==='evidence'?t('此任务已自报完成，但尚无完整关联证明。请补充原记录或添加关联证明；不重复完成任务。','Task is reported complete but supporting evidence is missing. Complete or link an evidence record rather than repeat the task.'):v.kind==='followup'?t('原记录存在尚未关闭的后续行动，请核对并处理。','The original record has an open follow-up. Review and address it.'):v.credit?t('核对已获得学分和校方认定，更新实际学分及个人目标日期。','Check earned credits and approved recognition; update actual units and your target date.'):v.active?t('此任务正在进行，核对下一步并更新原任务进展。','This task is active. Review its next step and update the same task.'):t('此任务尚未完成；核对要求并在原任务安排下一步。','This task is open. Review the requirement and plan the next step in the original task.')
+  const date=v.kind==='evidence'?t('补证时间未设定','Evidence deadline not set'):v.date?(v.days<0?t('个人日期已过：','Recorded date has passed: '):t('个人记录日期：','Recorded date: '))+esc(v.date):v.estimated?t('实际截止日期尚未确认（03估算仅供核对）','Actual deadline unconfirmed (03 estimate for reference only)'):t('未记录目标日期','No recorded target date')
+  const credit=v.credit?(v.amount!==''&&v.amount!=null&&Number.isFinite(+v.amount)?'<p>'+t('已填报学分：','Reported credits: ')+esc(v.amount)+' / '+v.goal+'</p>':'<p>'+t('实际已修学分未知，勿按0计。','Earned credits unknown; not counted as zero.')+'</p>'):''
+  const task=v.task?growthActionButton('打开原任务|Open original task','openGrowthTask('+JSON.stringify(v.task)+')'):''
+  const record=v.record!=null?growthActionButton('打开原记录|Open original record','openGrowthRecord('+v.record+','+JSON.stringify(v.recordKind)+')'):''
+  const evidence=v.kind==='evidence'&&v.record==null?growthActionButton('关联证明记录|Link evidence record','linkGrowthTaskEvidence('+JSON.stringify(v.task)+')'):''
+  return '<div class="line"><div><small>'+String(i+1).padStart(2,'0')+' · '+L(src[v.source])+'</small><br><b>'+v.name+'</b>'+credit+'<p>'+why+'</p><p>'+date+(v.recordTitle?' · '+v.recordTitle:'')+(v.url?' · '+ref(v.url):'')+'</p>'+task+record+evidence+'</div></div>'
+ }).join('')
+ return '<article id="growth-actions"><h3>'+t('现在最值得做的行动（最多三项）','Top next actions (up to three)')+'</h3><p>'+t('依据现有规则、个人任务、日期和档案按优先级排序；不是 AI 猜测，不自动生成新任务。无日期或未核实规则保持未知。','Prioritised from your existing rules, tasks, dates and records; not AI guesses or new tasks. Unconfirmed rules and absent dates remain unknown.')+'</p>'+(!approved?'<p>'+t('当前没有已确认的完整专业规则；只显示个人规划和规则核实事项。','Applicable programme rules are unconfirmed; personal planning and verification only.')+'</p>':'')+(cards||'<p>'+t('暂无可推荐的未完成行动；请按需要更新个人计划或档案。','No remaining action identified. Update your plan or records as needed.')+'</p>')+'</article>'
+}
+
 function taskView(tasks,forms,line){
  const opts=strip(['列表|List','看板|Board','日历|Calendar'],layout,'changeLayout')
  const group=x=>x.done?2:x.a.state==='1'?1:0
- const entry=x=>'<details class="entry"><summary>'+line(x)+'</summary>'+forms[tasks.indexOf(x)]+'</details>'
+ const entry=x=>'<details class="entry" id="growth-task-'+esc(x.id)+'"><summary>'+line(x)+'</summary>'+forms[tasks.indexOf(x)]+'</details>'
  const empty=t('暂无任务','No tasks')
  if(!layout)return opts+(tasks.map(entry).join('')||empty)
  if(layout===1)return opts+'<div class="kan">'+['待开始|To do','进行中|In progress','已完成|Done'].map((v,k)=>{
@@ -515,7 +603,7 @@ let last=''
 if(desk===1)return card(t('成长时间轴','Journey timeline'),['年度|Year','半年|Half-year','月度|Month'].map((x,k)=>btn(x,'viewPeriod='+k+';render()',viewPeriod===k)).join('')+timeline.map(([date,name])=>{
 let g=date.slice(0,4)+(viewPeriod===2?date.slice(4,7):viewPeriod===1?(+date.slice(5,7)>6?' H2':' H1'):'')
 let h=g===last?'':'<h3>'+g+'</h3>';last=g;return h+'<div class="event">'+esc(date)+'　'+name+'</div>'}).join('')+(!timeline.length?t('设置任务日期或添加记录后显示','Add dates or records to begin'):''))
-return card(t('新增记录','New record'),'<p>'+t('如需关联六维自评，请填写已发生的日期、成果或反馈、证明链接或 DOI。保存后展开该记录。','For skills evidence, add a past or current date, an outcome and a URL or DOI. Save and expand the record.')+'</p>'+`<form class="row" onsubmit="event.preventDefault();logItem(this,'${u}')"><label>${t('类型','Type')}<select name=kind>${types.map((v,k)=>inArea(k)?'<option value="'+k+'">'+L(v)+'</option>':'').join('')}</select></label>${['title,主题或题目|Title','date,记录日期|Date','venue,期刊或机构|Venue','role,作者身份或角色|Role','result,结果或反馈|Outcome or feedback','action,后续行动|Follow-up','next,下次日期|Next date','source,证明链接或 DOI|Evidence URL or DOI'].map((r,k)=>{let [n,v]=r.split(',');return '<label>'+L(v)+'<input name='+n+' maxlength=300 type='+([1,6].includes(k)?'date':'text')+(k<2?' required':'')+'></label>'}).join('')}<label>${t('关联任务','Related task')}<select name=task><option value="">—</option>${rows.map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join('')}</select></label>${btn('添加记录|Add record','',true)}</form>`+log.map((x,index)=>inArea(x.kind)?fold(esc(x.date)+' · '+L(types[x.kind])+' · '+esc(x.title),[x.venue,x.role,x.result,x.action,x.next,x.source].filter(Boolean).map(esc).join(' · ')+(rows.find(r=>r.id===x.task)?.name||'')+skillEvidenceForm(x,u,index)):'').join(''))
+return card(t('新增记录','New record'),'<p>'+t('如需关联六维自评，请填写已发生的日期、成果或反馈、证明链接或 DOI。保存后展开该记录。','For skills evidence, add a past or current date, an outcome and a URL or DOI. Save and expand the record.')+'</p>'+`<form class="row" onsubmit="event.preventDefault();logItem(this,'${u}')"><label>${t('类型','Type')}<select name=kind>${types.map((v,k)=>inArea(k)?'<option value="'+k+'">'+L(v)+'</option>':'').join('')}</select></label>${['title,主题或题目|Title','date,记录日期|Date','venue,期刊或机构|Venue','role,作者身份或角色|Role','result,结果或反馈|Outcome or feedback','action,后续行动|Follow-up','next,下次日期|Next date','source,证明链接或 DOI|Evidence URL or DOI'].map((r,k)=>{let [n,v]=r.split(',');return '<label>'+L(v)+'<input name='+n+' maxlength=300 type='+([1,6].includes(k)?'date':'text')+(k<2?' required':'')+'></label>'}).join('')}<label>${t('关联任务','Related task')}<select name=task><option value="">—</option>${rows.map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join('')}</select></label>${btn('添加记录|Add record','',true)}</form>`+log.map((x,index)=>inArea(x.kind)?fold(esc(x.date)+' · '+L(types[x.kind])+' · '+esc(x.title),[x.venue,x.role,x.result,x.action,x.next,x.source].filter(Boolean).map(esc).join(' · ')+(rows.find(r=>r.id===x.task)?.name||'')+skillEvidenceForm(x,u,index)+growthFollowupControl(x,u,index)).replace('<details>','<details id="growth-record-'+index+'">'):'').join(''))
 }
 function digest(u,real,stage){
 const entries=s[u+'log']||[],h=s[u+'trend']||[]
@@ -530,9 +618,9 @@ return '<div class="route">'+stageList.map(([n],i)=>`<button aria-pressed="${i==
 }
 function board(data){
 const sample=!data&&demoDash,blank=!data&&!sample
-let {total,done,ratings,gaps,attention,dates,detail,notice,filters,skillsLog}=data||{total:12,done:7,ratings:sample?[4,3,4,2,3,4]:[],gaps:3,dates:sample?[-3,12,26,48,83]:[],detail:sample?t('开题评审、论文送审、答辩记录尚未完成。','Proposal review, thesis submission and defence remain open.'):t('关联适用的培养要求后，按条目核对毕业差距。','Confirm programme rules to review outstanding items.'),notice:sample?t('开题报告逾期 3 天，距下一次导师会议 12 天。','Proposal overdue by 3 days. Supervisor meeting in 12 days.'):t('保存目标日期后，这里将显示近期任务。','Save target dates to see upcoming tasks.')}
+let {total,done,ratings,gaps,attention,dates,detail,notice,filters,skillsLog,recommendations}=data||{total:12,done:7,ratings:sample?[4,3,4,2,3,4]:[],gaps:3,dates:sample?[-3,12,26,48,83]:[],detail:sample?t('开题评审、论文送审、答辩记录尚未完成。','Proposal review, thesis submission and defence remain open.'):t('关联适用的培养要求后，按条目核对毕业差距。','Confirm programme rules to review outstanding items.'),notice:sample?t('开题报告逾期 3 天，距下一次导师会议 12 天。','Proposal overdue by 3 days. Supervisor meeting in 12 days.'):t('保存目标日期后，这里将显示近期任务。','Save target dates to see upcoming tasks.')}
 let pct=blank?'—':Math.round(done/total*100)+'%',buckets=[[-Infinity,-1,'逾期|Late'],[0,30,'0–30 天|0–30 d'],[31,60,'31–60 天|31–60 d'],[61,90,'61–90 天|61–90 d']],values=buckets.map(([l,r])=>dates.filter(n=>n>=l&&n<=r).length)
-return (attention||`<div class="phead"><div><b>${sample?t('示例数据 · 不计入个人记录','Example only · Not saved'):t('尚未建立个人档案','No profile yet')}</b><br>${t('在 03 保存档案后，工作台会自动汇总任务与提醒。','Save your profile in 03 to populate this dashboard.')}</div><div>${btn(sample?'退出示例|Close example':'查看示例数据|Preview example','demoDash=!demoDash;render()')}${btn('建立个人培养档案|Create profile','go(1)',true)}</div></div>`)+`<div class="charts"><article><small>01　TASKS</small><h3>${t('个人任务进度','Task completion')}</h3><div class="ring" style="--pct:${blank?'0%':pct}"><b>${pct}</b></div><center>${blank?t('等待生成任务','Awaiting tasks'):t('已完成 ','Completed ')+done+' / '+total}</center>${filters||''}</article><article><small>02　SKILLS</small><h3>${sample?t('六维能力自评 · 示例','Skills self-rating · illustrative'):t('六维证据关联能力自评','Evidence-linked skills')}</h3>${sample?linkedSkillRadar(skillEvidenceAxes.map((_,i)=>({latest:{a:{level:ratings[i]}}})))+skillEvidenceAxes.map(([,label],i)=>'<div class="line">'+(i+1)+' · '+L(label)+'　'+ratings[i]+' / 5</div>').join(''):linkedSkillsCard(skillsLog||[],!blank)}</article><article><small>03　REQUIREMENTS</small><h3>${t('毕业差距诊断','Graduation gap review')}</h3><strong style="font-size:32px;color:#986b24">${blank||gaps==null?'—':gaps}</strong>　${t('待完成的项目要求','Outstanding rules')}${detail}</article><article><small>04　DEADLINES</small><h3>${t('未来 90 天与逾期提醒','Next 90 days and overdue')}</h3>${buckets.map((v,i)=>`<div class="bar"><span>${L(v[2])}</span><div><i style="width:${100*values[i]/Math.max(1,...values)}%;background:${['#b94e42','#ba8b35','#197465','#315c7b'][i]}"></i></div><b>${blank?'—':values[i]}</b></div>`).join('')}<div>${notice}</div></article></div>`
+return (attention||`<div class="phead"><div><b>${sample?t('示例数据 · 不计入个人记录','Example only · Not saved'):t('尚未建立个人档案','No profile yet')}</b><br>${t('在 03 保存档案后，工作台会自动汇总任务与提醒。','Save your profile in 03 to populate this dashboard.')}</div><div>${btn(sample?'退出示例|Close example':'查看示例数据|Preview example','demoDash=!demoDash;render()')}${btn('建立个人培养档案|Create profile','go(1)',true)}</div></div>`)+(recommendations||'')+`<div class="charts"><article><small>01　TASKS</small><h3>${t('个人任务进度','Task completion')}</h3><div class="ring" style="--pct:${blank?'0%':pct}"><b>${pct}</b></div><center>${blank?t('等待生成任务','Awaiting tasks'):t('已完成 ','Completed ')+done+' / '+total}</center>${filters||''}</article><article><small>02　SKILLS</small><h3>${sample?t('六维能力自评 · 示例','Skills self-rating · illustrative'):t('六维证据关联能力自评','Evidence-linked skills')}</h3>${sample?linkedSkillRadar(skillEvidenceAxes.map((_,i)=>({latest:{a:{level:ratings[i]}}})))+skillEvidenceAxes.map(([,label],i)=>'<div class="line">'+(i+1)+' · '+L(label)+'　'+ratings[i]+' / 5</div>').join(''):linkedSkillsCard(skillsLog||[],!blank)}</article><article><small>03　REQUIREMENTS</small><h3>${t('毕业差距诊断','Graduation gap review')}</h3><strong style="font-size:32px;color:#986b24">${blank||gaps==null?'—':gaps}</strong>　${t('待完成的项目要求','Outstanding rules')}${detail}</article><article><small>04　DEADLINES</small><h3>${t('未来 90 天与逾期提醒','Next 90 days and overdue')}</h3>${buckets.map((v,i)=>`<div class="bar"><span>${L(v[2])}</span><div><i style="width:${100*values[i]/Math.max(1,...values)}%;background:${['#b94e42','#ba8b35','#197465','#315c7b'][i]}"></i></div><b>${blank?'—':values[i]}</b></div>`).join('')}<div>${notice}</div></article></div>`
 }
 function readGuide(info){
 const q=['理论 · 解释不同理论的预测为何不同|Theory · Distinguish competing predictions','综合 · 说明冲突证据背后的样本或情境差异|Synthesis · Explain conflicting evidence in context','方法 · 论证设计选择并说明偏差来源|Methods · Defend design choices and identify bias','原创 · 指明新发现改变了什么认识|Originality · State what the findings change','论证 · 回应反例并限定结论范围|Reasoning · Address counterexamples and limits','表达 · 让读者从结论追溯到原始证据|Writing · Trace each conclusion to evidence']
@@ -576,7 +664,7 @@ function hubView(i,d,nav,form){
  const unresolved=records.filter(x=>!x.done).sort((a,b)=>a.days-b.days||(b.a.rank||0)-(a.a.rank||0)||a.priority-b.priority)
  const real=records.filter(x=>x.official),gap=real.filter(x=>!x.done)
  const count=records.length-unresolved.length,late=unresolved.filter(x=>x.days<0),soon=unresolved.filter(x=>x.days>=0&&x.days<=90)
- const next=unresolved[0],meta=[schoolData[i][1],d.faculty,d.field,d.degree,y+'/'+String(y+1).slice(-2),L(['就读方式待确认|Mode unspecified','全日制|Full-time','非全日制|Part-time'][+d.mode||0])].map(esc).join(' · ')
+ const meta=[schoolData[i][1],d.faculty,d.field,d.degree,y+'/'+String(y+1).slice(-2),L(['就读方式待确认|Mode unspecified','全日制|Full-time','非全日制|Part-time'][+d.mode||0])].map(esc).join(' · ')
  const profile='<div class="phead"><div><b>'+meta+'</b><br><span>'+m.message+'</span> '+(url?ref(url):'')+'</div>'+(tab===1?btn('编辑档案|Edit profile',"document.querySelector('#editP').open=true;document.querySelector('#editP').scrollIntoView()")+'</div><details id=editP><summary>'+t('切换项目或入学学年','Change programme or intake')+'</summary>'+form()+'</details>':btn('管理档案|Manage profile','go(1)')+'</div>')
  const rail='<div class="rail">'+stageList.map((v,b)=>btn('0'+(b+1)+' · '+L(v[0]),"set('"+uid+"phase',"+b+")",stage===b)).join('')+'</div>'
  const label=x=>x.done?t('已完成','Done'):x.days<0?t('已过目标日期','Past target'):x.days===0?t('今天','Today'):x.days<=90?t('剩 '+x.days+' 天',x.days+' days left'):x.a.state==='1'?t('进行中','Active'):t('待完成','Open')
@@ -587,7 +675,8 @@ function hubView(i,d,nav,form){
  const overview=card(t('培养规则与来源','Programme rules'),m.message+' '+(url?ref(url):'')+'<ol>'+items.map(x=>'<li>'+L(Array.isArray(x)?x[0]:x)+(Array.isArray(x)?' · '+x[1]:'')+'</li>').join('')+'</ol>'+acceptance+(status?'':t('已生成阶段建议，请先向学院索取对应手册。','Stage guidance is available. Request your specific handbook.')))
  const baseUI=nav+profile
  const action=btn('更新任务|Update tasks',"bucket='all';go(1)",true)
- if(tab===3)return baseUI+digest(uid,real,stage)+board({total:records.length,done:count,ratings:s[uid+'ratings']||[],skillsLog:s[uid+'log']||[],gaps:approved?gap.length:null,dates:unresolved.map(x=>x.days).concat((s[uid+'log']||[]).filter(v=>v.next).map(v=>dayNo(v.next)-now)),detail:audit,attention:'<div class="phead"><div><b>'+L(stageList[stage][0])+' · '+t('下一步','Next step')+'</b>'+(next?line(next):t('任务清单已完成','Checklist complete'))+'</div>'+action+'</div>',notice:[...late,...soon,...(s[uid+'log']||[]).filter(v=>v.next&&dayNo(v.next)-now<=90).map(v=>({name:esc(v.action||v.title),date:v.next,days:dayNo(v.next)-now,a:{},custom:true}))].sort((a,b)=>a.days-b.days).slice(0,6).map(line).join('')||t('暂无近期日期。在任务中设置个人目标日期。','Set target dates in Progress.'),filters:'<div class="metrics">'+[['open','待完成|Open',unresolved.length],['soon','90 天内|90 days',soon.length],['late','逾期|Overdue',late.length]].map(([b,n,v])=>btn(v+' · '+L(n),"bucket='"+b+"';go(1)")).join('')+'</div>'})
+ const log=s[uid+'log']||[],openFollowups=log.filter(actionFollowup)
+ if(tab===3)return baseUI+digest(uid,real,stage)+board({total:records.length,done:count,ratings:s[uid+'ratings']||[],skillsLog:log,recommendations:growthActionCard(growthActionList({rows:records,log,approved,ruleStatus:status,now,ruleURL:url}),approved),gaps:approved?gap.length:null,dates:unresolved.map(x=>x.days).concat(openFollowups.filter(v=>actionDate(v.next)).map(v=>dayNo(v.next)-now)),detail:audit,attention:'<div class="phead"><div><b>'+L(stageList[stage][0])+' · '+t('当前阶段','Current stage')+'</b></div>'+action+'</div>',notice:[...late,...soon,...openFollowups.filter(v=>actionDate(v.next)&&dayNo(v.next)-now<=90).map(v=>({name:esc(v.action||v.title),date:v.next,days:dayNo(v.next)-now,a:{},custom:true}))].sort((a,b)=>a.days-b.days).slice(0,6).map(line).join('')||t('暂无近期日期。在任务中设置个人目标日期。','Set target dates in Progress.'),filters:'<div class="metrics">'+[['open','待完成|Open',unresolved.length],['soon','90 天内|90 days',soon.length],['late','逾期|Overdue',late.length]].map(([b,n,v])=>btn(v+' · '+L(n),"bucket='"+b+"';go(1)")).join('')+'</div>'})
  if(tab===0)return baseUI+handbook(m,d,i)
  const tasks=({all:records,open:unresolved,soon,late,done:records.filter(x=>x.done),rules:real})[bucket]
  const controls=['all','open','soon','late','done','rules'].map((b,j)=>btn(['全部|All','待完成|Open','90 天内|90 days','逾期|Overdue','已完成|Complete','项目条目|Programme'][j],"bucket='"+b+"';render()",bucket===b)).join('')
@@ -630,12 +719,12 @@ function personal(i,d){
  const points=[
  [[0,1],[2],[3],[4]],[[0],[1],[],[2]],[[0,1,2,3],[4,5],[6],[7]],...Array(3).fill([[1],[2],[0],[3]]),[[0,1],[2,3],[4,5],[]]
  ]
- const track=j>=7?[[0],[1],[2],[3]]:j===0&&m.y>=2026?[[0,1],[2],[],[3]]:points[j]
+ const track=j===11?[[],[0,1],[2,3],[4,5]]:j>=7?[[0],[1],[2],[3]]:j===0&&m.y>=2026?[[0,1],[2],[],[3]]:points[j]
  const field=norm(p.field)
  const lens=/金融|finance/.test(field)?'说明风险度量、时间窗口与识别假设|Justify risk measures, windows and identification':/会计|accounting/.test(field)?'核对会计口径变化与样本可比性|Check reporting changes and comparability':/管理|management|business|商业/.test(field)?'区分个人与组织层面的机制，说明替代解释与适用情境|Distinguish individual and organisational mechanisms and test alternatives':/计算机|computer|信息系统|information systems/.test(field)?'明确对照基线、评价指标和可复现条件|Specify baselines, evaluation metrics and reproducibility':/教育|education/.test(field)?'区分教师与学校层级，说明证据适用的教育情境|Separate teacher and school levels and define context':'说明本学科的证据标准与原创贡献|Clarify disciplinary evidence and original contribution'
  const tips=['核对学分认定和注册要求，整理成绩单。|Check credit recognition and keep a transcript.','准备研究计划和考核证明，与导师核对评审时间。|Prepare the proposal and confirm review dates.','保留研究日志、阶段报告与成果证明。|Keep a research log, progress reports and output evidence.','核对送审资格，准备论文版本与答辩修改记录。|Check submission eligibility and record corrections.']
  const route=status?'<div class="charts">'+track.map((ids,b)=>card(L(['基础与注册|Foundation','资格与开题|Candidacy','研究与成果|Research','论文与答辩|Thesis'][b]),'<p><b>'+t('建议 · ','Suggested · ')+'</b>'+L(tips[b])+'</p>'+ (ids.map(n=>items[n]?'<p>'+ (Array.isArray(items[n])?L(items[n][0])+' · '+items[n][1]:L(items[n]))+'</p>':'').join('')||t('本阶段暂无已收录条款，请查阅手册。','Check the handbook for this stage.')),'0'+(b+1)+' · '+t('阶段建议','Suggested grouping'))).join('')+'</div>':card(t('尚未匹配本专业和届别','Programme and cohort unconfirmed'),t('请向学院索取本届培养手册。下方仅为通用参考，其他专业的规定不会套用到你的档案。','Request your cohort handbook. The following guidance is general.')+evidence(k))+roadmap()
- return box+top+handbook(m,p,k).replace('<!--personal-->',route).replace('<!--lens-->',card(t('专业研究建议 · ','Research guidance · ')+esc(p.field),L(lens)))+card(t('官方资料与制度版本','Sources and editions'),(url?ref(url):t('专业手册待核实','Programme handbook unconfirmed'))+fold(t('院校资料节选','University extracts'),evidence(k)))
+ return box+top+handbook(m,p,k).replace('<!--personal-->',route).replace('<!--lens-->',card(t('专业研究建议 · ','Research guidance · ')+esc(p.field),L(lens)))+card(t('官方资料与制度版本','Sources and editions'),(url?ref(url):t('专业手册待核实','Programme handbook unconfirmed'))+(j===11&&status?'<p>'+t('历史资料入口（PDF 如迁移请按届别查找教育学 DPhil）：','Cohort archive (if PDF moved, find DPhil in Education): ')+ref('https://www.ox.ac.uk/students/new/contract/graduate-course-information-sheets/'+m.y+'-'+String(m.y+1).slice(-2)+'-entry')+'</p>':'')+fold(t('院校资料节选','University extracts'),evidence(k)))
 }
 
 function development(){

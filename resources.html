@@ -96,6 +96,7 @@ body{background:white;color:#091f37;font:16px/1.5 Arial,'Microsoft Yahei',sans-s
 #library h1{font:normal clamp(30px,4vw,48px) Georgia,serif;margin:14px 0}#library small{color:#825d26;font-weight:bold;letter-spacing:.04em}#library .cover small{color:#eacc91;letter-spacing:.14em}
 #library input,#library select{width:24%;min-width:0;padding:13px;margin:3px 1% 3px 0;border:0;background:white;color:#14354d;font:inherit}#library input{width:46%}
 #library button,#library a{display:inline-block;color:#153754;background:#e9eff2;padding:9px 12px;font-size:14px;border-radius:8px;margin:3px 4px 3px 0;text-decoration:none}
+#library .finder-extra{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}#library .finder-extra label{display:grid;font-size:14px;color:#fff}#library .finder-extra select{width:100%;margin:3px 0 0} @media(max-width:680px){#library .finder-extra{grid-template-columns:1fr}}
 #library .tabs{margin:20px 0;display:flex;flex-wrap:wrap}#library .tabs button{flex:auto;background:white;border:1px solid #dddee0}
 #library button[aria-pressed=true],#library a,#library button:hover{background:#123451;color:white}
 #library .bar b{margin-right:20px}#library #mode{font-size:13px;color:#526574}#library #mode a{background:none;text-decoration:underline;color:inherit}
@@ -118,12 +119,12 @@ async function start(){
    const r=await fetch(endpoint,{cache:'no-store'})
    if(r.ok){
     let d=await r.json()
-    if(!d.owner||!Number.isInteger(d.rev)||!d.state)throw Error()
+    if(!d.owner||!Number.isSafeInteger(d.rev)||d.rev<0||!d.state||typeof d.state!=='object'||Array.isArray(d.state))throw Error()
     owner=d.owner;rev=d.rev;s=d.state;statusMsg('已连接个人账号','Account connected')
    }else if(r.status!==401)throw Error()
   }catch{blocked=true;statusMsg('无法读取账号，修改仅在本页有效。请重新加载。','Account unavailable. Changes are temporary. Reload to retry.')}
  }
- if(!owner&&!blocked)try{s=JSON.parse(localStorage.getItem(key)||'{}')}catch{temp=true}
+ if(!owner&&!blocked)try{const local=JSON.parse(localStorage.getItem(key)||'{}');if(!local||typeof local!=='object'||Array.isArray(local))throw Error();s=local}catch{temp=true;blocked=true;statusMsg('旧记录格式异常，已暂停覆盖','Unrecognized local data. Writes paused.')}
  if(screenName==='compare'&&q.has('add')){cmpAdd(+q.get('add'));history.replaceState(null,'',location.pathname)}
  render()
 }
@@ -254,31 +255,62 @@ for(let r of DB){
  if(zh)r.policy={zh,english,date:'2026-12-29'}
  if(access)r.access=access
 }
+
+// Verified official dataset and method-level resources (2026-12-29); no sample suitability implied.
+DB.push(...[{"id":"icils-2023","cat":"methods","name":"ICILS 2023 International Database","desc":"教育技术、学生、教师、学校多层数据，R/SPSS/SAS 公共使用文件。","en":"Education and digital literacy; student, teacher and school files in R/SPSS/SAS.","url":"https://www.iea.nl/data-tools/repository-direct/1969?cycle=1323","provider":"IEA","access":"open","tags":["Secondary data","Dataset","二手数据","education"],"tasks":["data","quantitative"],"disciplines":["education"],"approaches":["multilevel","regression","survey"],"kind":"dataset","doc":"https://www.iea.nl/sites/default/files/2025-02/ICILS_2023_User_Guide.pdf","conditions":"公开使用须接受IEA条款；受限变量需申请。单层教师分析按官方指南使用适当样本权重与教师Jackknife重复权重；多层设计另核对。|Public use subject to IEA terms; restricted variables need permission. For single-level teacher analysis follow IEA guidance for appropriate sampling and teacher jackknife replicate weights; check multilevel design separately.","verified":"2026-12-29"},{"id":"pisa-2022","cat":"methods","name":"PISA 2022 Database","desc":"国际学生与学校问卷等公共使用文件、问卷及代码本。","en":"International student and school questionnaire public-use files, questionnaires and codebooks.","url":"https://www.oecd.org/en/data/datasets/pisa-2022-database.html","provider":"OECD","access":"open","tags":["Secondary data","Dataset","二手数据","education"],"tasks":["data","quantitative"],"disciplines":["education"],"approaches":["multilevel","regression","survey"],"kind":"dataset","doc":"https://www.oecd.org/en/about/programmes/pisa/how-to-prepare-and-analyse-the-pisa-database.html","conditions":"按国家及文件核对覆盖与重复权重；仅在分析成绩潜在能力值等适用结果时结合全部 plausible values。|Check country/file coverage and replicate weights. Use all plausible values when analysing applicable performance outcomes.","verified":"2026-12-29"},{"id":"talis-2024","cat":"methods","name":"TALIS 2024 Database","desc":"教师及学校领导问卷、公开数据和代码本，支持 CSV、R、SPSS、Stata。","en":"Teacher and school leader questionnaires, public-use data and codebooks in CSV, R, SPSS and Stata.","url":"https://www.oecd.org/en/data/datasets/talis-2024-database.html","provider":"OECD","access":"open","tags":["Secondary data","Dataset","二手数据","education"],"tasks":["data","quantitative"],"disciplines":["education"],"approaches":["multilevel","regression","survey"],"kind":"dataset","doc":"https://webfs.oecd.org/talis/index.html","conditions":"教师与学校领导文件分开；注意抽样、学校聚类及官方分析说明，具体变量覆盖按原始文件核对。|Teacher and school-leader files are separate; account for sampling and school clustering; consult official guides and verify variable coverage.","verified":"2026-12-29"},{"id":"wdi","cat":"methods","name":"World Development Indicators","desc":"按经济体、年份及指标查询发展数据，含元数据、Excel及CSV下载。","en":"Country/year development indicators, metadata and Excel/CSV exports.","url":"https://databank.worldbank.org/source/world-development-indicators","provider":"World Bank","access":"open","tags":["Secondary data","Dataset","二手数据","economics"],"tasks":["data","quantitative"],"disciplines":["economics"],"approaches":["panel","regression"],"kind":"dataset","doc":"https://databank.worldbank.org/source/world-development-indicators","conditions":"跨国宏观统计而非个体调查；覆盖和定义因指标而异。|Country-level indicators, not individual surveys; definitions and coverage vary.","verified":"2026-12-29"},{"id":"nhanes-2021-23","cat":"methods","name":"NHANES August 2021–August 2023","desc":"美国健康与营养调查的问卷、体检、实验室与人口学数据。","en":"US health and nutrition survey: questionnaire, examination, lab and demographic data.","url":"https://wwwn.cdc.gov/Nchs/Nhanes/continuousnhanes/default.aspx?Cycle=2021-2023","provider":"CDC / NCHS","access":"open","tags":["Secondary data","Dataset","二手数据","health"],"tasks":["data","quantitative"],"disciplines":["health"],"approaches":["regression","survey"],"kind":"dataset","doc":"https://wwwn.cdc.gov/nchs/nhanes/tutorials/Datasets.aspx","conditions":"公开文件可下载，限制数据另申请；使用适当权重和复杂抽样方差方法。|Public files are downloadable; restricted files require application. Use appropriate weights and complex-survey variance methods.","verified":"2026-12-29"},{"id":"who-gho","cat":"methods","name":"WHO Global Health Observatory","desc":"跨国卫生指标，包括健康状况、疾病负担和卫生系统统计。","en":"Cross-country indicators on health, disease burden and health systems.","url":"https://www.who.int/data/gho","provider":"WHO","access":"open","tags":["Secondary data","Dataset","二手数据","health"],"tasks":["data","quantitative"],"disciplines":["health"],"approaches":["panel","regression"],"kind":"dataset","doc":"https://www.who.int/data/gho/info/frequently-asked-questions","conditions":"指标可下载，时间及定义各异；核对估计方法和可比性。|Indicator downloads available; years and definitions vary. Check estimation and comparability.","verified":"2026-12-29"},{"id":"lme4","cat":"tools","name":"R package lme4","desc":"线性及广义线性混合效应建模软件包。","en":"R package for linear and generalized linear mixed-effects models.","url":"https://cran.r-project.org/web/packages/lme4/","provider":"CRAN / lme4 maintainers","access":"free","tags":["Multilevel","Mixed effects","R"],"tasks":["quantitative","data","data analysis"],"approaches":["multilevel","regression"],"kind":"software","doc":"https://cran.r-project.org/web/packages/lme4/refman/lme4.html","conditions":"普通混合模型不自动处理所有复杂调查设计与重复权重；另查官方数据分析指南。|Ordinary mixed models do not automatically handle all survey-design and replicate-weight requirements; consult dataset guidance.","verified":"2026-12-29"}]);
 function downloadTemplate(id){let t=TEMPLATES[id];if(!t)return;let csv=t.rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=t.file;a.click();URL.revokeObjectURL(url)}
 const box=document.getElementById('library'),by=id=>document.getElementById(id)
 const tasks=['全部任务|All tasks','系统综述|Literature review','定量研究|Quantitative','质性研究|Qualitative','混合方法|Mixed methods','二手数据|Secondary data','期刊投稿|Publishing','学术职业|Career','结构方程|SEM','文献计量|Mapping']
 const keys=['','literature review','quantitative','qualitative','mixed methods','data','publishing','career','sem','mapping']
 const prices=['不限费用|All access','免费|Free','开放|Open','部分免费|Freemium','付费|Paid','限时试用|Trial'],codes=['','free','open','freemium','paid','trial']
-let task=0,cost=0,cat='',term='',only=false,az=false,compare=[],info={},limit=12
+let task=0,cost=0,cat='',term='',only=false,az=false,compare=[],info={},limit=12,discipline=0,method=0,kind=0
+const disciplines=['不限学科|All disciplines','教育学|Education','经济与管理|Economics and management','卫生健康|Health','其他学科|Other disciplines'],disciplineCodes=['','education','economics','health','other']
+const methods=['不限方法|All methods','多层模型|Multilevel / mixed effects','回归分析|Regression','复杂抽样|Complex survey','面板数据|Panel data','结构方程|SEM','系统综述|Systematic review','定性编码|Qualitative coding','文献计量|Bibliometrics'],methodCodes=['','multilevel','regression','survey','panel','sem','review','qualitative','mapping']
+const kinds=['不限类型|All resource types','真实数据集|Datasets','数据平台|Data repositories','软件|Software','模板|Templates','研究方法与文档|Methods and documentation','AI工具|AI tools','期刊及出版|Publishing','职业工具|Career resources'],kindCodes=['','dataset','repository','software','template','documentation','ai','journal','career']
+const methodIds={
+ multilevel:['lme4','r-project','data-dictionary','project-log','sampsize'],
+ regression:['jasp','lme4','r-project','spss','jamovi','data-dictionary','sampsize'],
+ survey:['r-project','data-dictionary','project-log','sampsize'],
+ panel:['r-project','data-dictionary','project-log','sampsize'],
+ sem:['lavaan','smartpls','r-project','data-dictionary','sampsize'],
+ review:['prisma-flow','prisma-list','rayyan','connected','zotero','mendeley','endnote','lit-matrix','screening-log','prisma','cochrane','elicit','researchrabbit','semantic-scholar','scite'],
+ qualitative:['nvivo','maxqda','project-log','apa-jars','srm'],
+ mapping:['vosviewer','citespace','openalex','crossref','lit-matrix']
+}
+const repositoryIds=['dataverse','worldbank','zenodo','osf']
+function resourceKind(r){return r.kind|| (repositoryIds.includes(r.id)?'repository':({tools:'software',templates:'template',ai:'ai',methods:'documentation',journals:'journal',career:'career'})[r.cat])}
+function methodMatch(r,code){return !code||r.approaches?.includes(code)||methodIds[code]?.includes(r.id)}
+function fieldMatch(r,code){return !code||!r.disciplines||r.disciplines.includes(code)}
+function taskMatch(r,index,methodCode){
+ if(!index||r.tasks.includes(keys[index]))return true
+ return keys[index]==='data'&&methodCode&&methodMatch(r,methodCode)&&['software','template','documentation'].includes(resourceKind(r))
+}
+function matchResources(rows,{task=0,cost=0,discipline=0,method=0,kind=0,cat='',term='',only=false,stars=[],az=false}={}){
+ const d=disciplineCodes[discipline],m=methodCodes[method],k=kindCodes[kind]
+ const hits=rows.filter(r=>(!cat||cat===r.cat)&&(!only||stars.includes(r.id))&&taskMatch(r,task,m)&&(!cost||r.access===codes[cost])&&fieldMatch(r,d)&&methodMatch(r,m)&&(!k||resourceKind(r)===k)&&term.trim().toLowerCase().split(/\s+/).every(x=>[r.name,r.desc,r.en,r.provider,...r.tags,...r.tasks,r.kind||'',...(r.disciplines||[]),...(r.approaches||[])].join(' ').toLowerCase().includes(x)))
+ return az?hits.sort((a,b)=>a.name.localeCompare(b.name)):hits.sort((a,b)=>Number((b.disciplines||[]).includes(d))-Number((a.disciplines||[]).includes(d)))
+}
+function matchReason(r){const d=disciplineCodes[discipline],m=methodCodes[method],parts=[];if(d)parts.push(r.disciplines?.includes(d)?t('学科匹配','Discipline match'):t('通用资源（不限定学科）','General resource (not discipline-specific)'));if(m)parts.push(r.approaches?.includes(m)?t('方法候选，须核对数据设计','Method candidate; check design'):t('方法支持资源','Method-support resource'));return parts.join(' · ')}
+const searchPlans=()=>Array.isArray(s.resourceSearchPlans)?s.resourceSearchPlans.filter(x=>x&&typeof x==='object'&&typeof x.term==='string').slice(0,12):[]
+function searchPlan(){return {task,cost,discipline,method,kind,cat,term:term.slice(0,150),az}}
+function applySearchPlan(p){const ix=(v,n)=>Number.isInteger(v)&&v>=0&&v<n?v:0;task=ix(p.task,tasks.length);cost=ix(p.cost,prices.length);discipline=ix(p.discipline,disciplines.length);method=ix(p.method,methods.length);kind=ix(p.kind,kinds.length);cat=MODULES.some(m=>m[0]===p.cat)?p.cat:'';term=String(p.term||'').slice(0,150);az=!!p.az;only=false}
+
 const label=r=>MODULES.find(a=>a[0]===r.cat)[en()?2:3],price=r=>L(prices[codes.indexOf(r.access)]),saved=()=>Array.isArray(s.resourceStars)?s.resourceStars:[]
 const button=(title,action,on=false)=>'<button type="button" aria-pressed="'+on+'" data-do="'+action+'">'+esc(L(title))+'</button>'
 const options=(list,val)=>list.map((x,i)=>'<option '+(val===i?'selected':'')+'>'+L(x)+'</option>').join('')
 const goSite=r=>TEMPLATES[r.id]?button('下载 CSV|Download CSV','get:'+r.id):'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">'+t('访问官网','Visit site')+' ↗</a>'
-function pickRows(){
- const rows=DB.filter(r=>(!cat||cat===r.cat)&&(!only||saved().includes(r.id))&&(!task||r.tasks.includes(keys[task]))&&(!cost||r.access===codes[cost])&&term.trim().toLowerCase().split(/\s+/).every(x=>[r.name,r.desc,r.en,r.provider,...r.tags,...r.tasks].join(' ').toLowerCase().includes(x)))
- return az?rows.sort((a,b)=>a.name.localeCompare(b.name)):rows
-}
+function pickRows(){return matchResources(DB,{task,cost,discipline,method,kind,cat,term,only,stars:saved(),az})}
 function draw(){
  const rows=pickRows()
  by('summary').textContent=t('匹配资源 ','Matches  ')+rows.length+' / '+DB.length
- by('results').innerHTML=rows.slice(0,limit).map(r=>'<article><div class="meta"><small>'+label(r)+'</small><span>'+price(r)+'</span></div><h3>'+esc(r.name)+'</h3><p>'+esc(en()?r.en:r.desc)+'</p><details><summary>'+t('查看详情','Details')+'</summary>'+esc(r.provider)+' · '+esc(r.tags.join(' / '))+'<p>'+esc(TEMPLATES[r.id]?.rows[0].join(' · ')||r.url)+'</p>'+policyText(r)+(r.cat==='ai'?t('上传前请核对隐私政策，避免提交保密数据。','Check privacy terms before uploading confidential material.'):'')+'</details><div>'+goSite(r)+button(saved().includes(r.id)?'★ 已收藏|★ Saved':'☆ 收藏|☆ Save','star:'+r.id,saved().includes(r.id))+button('对比|Compare','compare:'+r.id,compare.includes(r.id))+'</div></article>').join('')||t('没有匹配项，请调整条件。','No results. Try fewer filters.')
+ by('results').innerHTML=rows.slice(0,limit).map(r=>'<article><div class="meta"><small>'+label(r)+'</small><span>'+price(r)+'</span></div><h3>'+esc(r.name)+'</h3><p>'+esc(en()?r.en:r.desc)+'</p><details><summary>'+t('查看详情','Details')+'</summary>'+esc(r.provider)+' · '+esc(r.tags.join(' / '))+'<p>'+esc(TEMPLATES[r.id]?.rows[0].join(' · ')||r.url)+'</p>'+(r.verified?'<p>'+t('来源核验日期：','Source reviewed: ')+esc(r.verified)+'</p>':'<p>'+t('当前访问状态需以官网为准','Check current access at official site')+'</p>')+(r.doc?'<p><a target="_blank" rel="noopener noreferrer" href="'+esc(r.doc)+'">'+t('官方说明 / 代码本入口','Official documentation / codebook entry')+' ↗</a></p>':'')+(r.conditions?'<p>'+esc(L(r.conditions))+'</p>':'')+(matchReason(r)?'<p>'+esc(matchReason(r))+'</p>':'')+policyText(r)+(r.cat==='ai'?t('上传前请核对隐私政策，避免提交保密数据。','Check privacy terms before uploading confidential material.'):'')+'</details><div>'+goSite(r)+button(saved().includes(r.id)?'★ 已收藏|★ Saved':'☆ 收藏|☆ Save','star:'+r.id,saved().includes(r.id))+button('对比|Compare','compare:'+r.id,compare.includes(r.id))+'</div></article>').join('')||t('没有匹配项，请调整条件。','No results. Try fewer filters.')
  by('more').innerHTML=rows.length>limit?button('加载更多|Load more','more'):''
 }
 function show(){
  document.documentElement.lang=en()?'en':'zh-CN'
- box.innerHTML='<section class="cover"><small>PhDSteps　 /　 RESEARCH LIBRARY</small><h1>'+t('资源工具中心','Resources & Tools')+'</h1><p>'+t('选一个研究任务，查找配套的软件、数据、模板和出版资源。','Choose a research task to find software, datasets, templates and publishing resources.')+'</p><input type="search" aria-label="Search 搜索" id="kw" placeholder="'+t('搜索名称、用途或机构，如 SmartPLS','Search by name, task or provider')+'" value="'+esc(term)+'"><select aria-label="Task 任务" id="task">'+options(tasks,task)+'</select><select aria-label="Access 费用" id="cost">'+options(prices,cost)+'</select></section><section class="writing"><svg aria-hidden="true" viewBox="0 0 68 76" fill="none" stroke-width="2" stroke="#163956"><rect x="6" y="9" width="45" height="60" rx="6" fill="#fffdf8"/><path d="M16 23h24M16 32h21M16 41h13M16 57h8"/><path stroke="#ac7c32" d="M31 56l2-9 21-22 7 7-21 22zM49 31l7 7M53 3q0 10-10 10 10 0 10 10 0-10 10-10-10 0-10-10z"/></svg><div><small>JOURNAL WRITING　/　AI</small><h2>'+t('AI 学术写作诊断中心','AI academic writing review')+'</h2><p>'+t('按专业查找论文范例，检查文章结构与证据，获取具体修改建议。','Find papers in your field, check structure and evidence, and get revision suggestions.')+'</p></div><a href="/academy.html?view=review">'+t('开始诊断','Review a draft')+'　→</a></section><div class="tabs">'+button('全部|All','cat:',!cat)+MODULES.map(m=>button(m[3]+'  '+DB.filter(r=>r.cat===m[0]).length+'|'+m[2]+'  '+DB.filter(r=>r.cat===m[0]).length,'cat:'+m[0],cat===m[0])).join('')+'</div><div class="bar"><b id="summary" aria-live="polite"></b>'+button('★ 收藏 '+saved().length+'|★ Saved '+saved().length,'only',only)+button('A–Z','az',az)+button('重置|Reset','reset')+button('对比|Compare','table')+' ('+compare.length+'/3) '+(info.member?'<a href="/api/resource-hub/export">'+t('会员批量下载','Member bundle')+'</a>':'')+(info.admin?button('资源审核|Review','admin'):'')+'</div><p id="mode">'+(owner?t('个人账号','Personal account'):t('本机收藏','Local bookmarks'))+' · '+t('费用以官网为准','Check current prices at source')+'</p><div role="status" id="syncLabel">'+esc(notice)+'</div><div id="results"></div><div id="more"></div><dialog id="compareDialog"></dialog>'
+ box.innerHTML='<section class="cover"><small>PhDSteps　 /　 RESEARCH LIBRARY</small><h1>'+t('资源工具中心','Resources & Tools')+'</h1><p>'+t('选一个研究任务，查找配套的软件、数据、模板和出版资源。','Choose a research task to find software, datasets, templates and publishing resources.')+'</p><input type="search" aria-label="Search 搜索" id="kw" placeholder="'+t('搜索名称、用途或机构，如 SmartPLS','Search by name, task or provider')+'" value="'+esc(term)+'"><select aria-label="Task 任务" id="task">'+options(tasks,task)+'</select><select aria-label="Access 费用" id="cost">'+options(prices,cost)+'</select><div class="finder-extra"><label>'+t('学科','Discipline')+'<select id="discipline" aria-label="Discipline 学科">'+options(disciplines,discipline)+'</select></label><label>'+t('研究方法','Research approach')+'<select id="method" aria-label="Method 方法">'+options(methods,method)+'</select></label><label>'+t('资源类型','Resource type')+'<select id="kind" aria-label="Resource type 类型">'+options(kinds,kind)+'</select></label></div><p>'+t('匹配依据来自分类和官网资料，不代表数据或方法一定适用于您的研究。','Matches use curated tags and official sources, not a guarantee of methodological suitability.')+'</p></section><section class="writing"><svg aria-hidden="true" viewBox="0 0 68 76" fill="none" stroke-width="2" stroke="#163956"><rect x="6" y="9" width="45" height="60" rx="6" fill="#fffdf8"/><path d="M16 23h24M16 32h21M16 41h13M16 57h8"/><path stroke="#ac7c32" d="M31 56l2-9 21-22 7 7-21 22zM49 31l7 7M53 3q0 10-10 10 10 0 10 10 0-10 10-10-10 0-10-10z"/></svg><div><small>JOURNAL WRITING　/　AI</small><h2>'+t('AI 学术写作诊断中心','AI academic writing review')+'</h2><p>'+t('按专业查找论文范例，检查文章结构与证据，获取具体修改建议。','Find papers in your field, check structure and evidence, and get revision suggestions.')+'</p></div><a href="/academy.html?view=review">'+t('开始诊断','Review a draft')+'　→</a></section><div class="tabs">'+button('全部|All','cat:',!cat)+MODULES.map(m=>button(m[3]+'  '+DB.filter(r=>r.cat===m[0]).length+'|'+m[2]+'  '+DB.filter(r=>r.cat===m[0]).length,'cat:'+m[0],cat===m[0])).join('')+'</div><div class="bar"><b id="summary" aria-live="polite"></b>'+button('★ 收藏 '+saved().length+'|★ Saved '+saved().length,'only',only)+button('A–Z','az',az)+button('重置|Reset','reset')+button('保存检索方案|Save search','saveplan')+button('我的检索方案|Saved searches','plans')+button('期刊核验|Journal verification','journal')+button('对比|Compare','table')+' ('+compare.length+'/3) '+(info.member?'<a href="/api/resource-hub/export">'+t('会员批量下载','Member bundle')+'</a>':'')+(info.admin?button('资源审核|Review','admin'):'')+'</div><p id="mode">'+(owner?t('个人账号','Personal account'):t('本机收藏','Local bookmarks'))+' · '+t('费用以官网为准','Check current prices at source')+'</p><div role="status" id="syncLabel">'+esc(notice)+'</div><div id="results"></div><div id="more"></div><dialog id="compareDialog"></dialog>'
  by('kw').oninput=e=>{term=e.target.value;limit=12;draw()}
- for(let k of ['task','cost'])by(k).onchange=e=>{if(k==='task')task=e.target.selectedIndex;else cost=e.target.selectedIndex;limit=12;draw()}
+ for(let k of ['task','cost','discipline','method','kind'])by(k).onchange=e=>{const v=e.target.selectedIndex;if(k==='task')task=v;else if(k==='cost')cost=v;else if(k==='discipline')discipline=v;else if(k==='method')method=v;else kind=v;limit=12;draw()}
  draw()
 }
 function modal(body){let d=by('compareDialog');d.innerHTML='<form method="dialog"><button>关闭 / Close ×</button></form>'+body;d.showModal()}
@@ -290,7 +322,11 @@ box.onclick=async e=>{
  if(op==='cat')cat=id===cat?'':id
  if(op==='only')only=!only
  if(op==='az')az=!az
- if(op==='reset'){only=az=false;task=cost=0;term=cat=''}
+ if(op==='reset'){only=az=false;task=cost=discipline=method=kind=0;term=cat=''}
+ if(op==='saveplan'){if(blocked)return modal(statusLine());let p=searchPlan(),a=searchPlans();if(!a.some(x=>JSON.stringify(x)===JSON.stringify(p)))set('resourceSearchPlans',[p,...a].slice(0,12));return modal(t('检索方案已保存；如同步失败请查看账号状态。','Search saved; check account status if sync failed.'))}
+ if(op==='plans')return modal('<h2>'+t('我的检索方案','Saved searches')+'</h2>'+ (searchPlans().map((p,i)=>'<p>'+esc([tasks[p.task],disciplines[p.discipline],methods[p.method],kinds[p.kind],prices[p.cost]].filter(Boolean).map(L).join(' · '))+' '+esc(p.term)+' '+button('使用|Use','plan:'+i)+button('移除|Remove','delplan:'+i)+'</p>').join('')||t('尚未保存。','No saved searches.')))
+ if(op==='plan'){let p=searchPlans()[+id];if(p){applySearchPlan(p);limit=12;show()}return}
+ if(op==='delplan'){if(blocked)return modal(statusLine());set('resourceSearchPlans',searchPlans().filter((_,i)=>i!==+id));return}
  if(op==='more'){limit+=12;draw();return}
  if(op==='compare'){
  if(compare.includes(id))compare=compare.filter(x=>x!==id)
@@ -298,9 +334,45 @@ box.onclick=async e=>{
  else return modal(t('最多选择三项','Select up to three items'))
  }
  if(op==='table')return modal(compare.length?table(compare.map(id=>{const r=DB.find(x=>x.id===id);return [esc(r.name),price(r),esc(en()?r.en:r.desc),goSite(r)]})):t('请先在资源卡片中选中对比。','Select Compare on a resource first.'))
+ if(op==='journal')return openJournalCheck()
  if(op==='admin')return manage()
  if(op!=='compare')limit=12
  show()
+}
+// Crossref identity lookup only: does not certify indexing, reputation or submission eligibility.
+function issnValid(value){
+ const v=String(value).toUpperCase().replace(/[-\s]/g,'');
+ if(!/^\d{7}[\dX]$/.test(v))return false;
+ return [...v].reduce((a,c,i)=>a+(c==='X'?10:Number(c))*(8-i),0)%11===0
+}
+function journalRequest(q){
+ const v=q.trim().slice(0,150),compact=v.toUpperCase().replace(/[-\s]/g,'')
+ const issnLike=/^[\dX-\s]{7,12}$/i.test(v)
+ if(issnLike&&!issnValid(v))return null
+ return 'https://api.crossref.org/journals'+(issnLike?'/'+compact.slice(0,4)+'-'+compact.slice(4):'?query='+encodeURIComponent(v)+'&rows=6')
+}
+function journalResults(payload){
+ const msg=payload?.message,rows=Array.isArray(msg?.items)?msg.items:msg?.title?[msg]:[]
+ return rows.slice(0,6).filter(r=>typeof r.title==='string').map(r=>({title:r.title,publisher:typeof r.publisher==='string'?r.publisher:'',issns:Array.isArray(r.ISSN)?r.ISSN.filter(issnValid):[]}))
+}
+function renderJournalResults(rows){
+ return rows.length?rows.map(r=>'<article><h3>'+esc(r.title)+'</h3><p>'+esc(r.publisher||t('未提供出版商','Publisher not provided'))+' · ISSN '+esc(r.issns.join(', ')||t('未提供','Not supplied'))+'</p>'+r.issns.map(i=>'<a target="_blank" rel="noopener noreferrer" href="https://api.crossref.org/journals/'+encodeURIComponent(i)+'">Crossref '+esc(i)+' ↗</a>').join('')+'</article>').join(''):t('Crossref没有返回候选记录；不代表期刊不存在。','No Crossref candidates found; this does not establish non-existence.')
+}
+function openJournalCheck(){
+ modal('<h2>'+t('期刊身份核验','Journal identity check')+'</h2><p>'+t('查询公开期刊名或 ISSN。仅向 Crossref 发送查询词，不上传个人资料或稿件。','Search a public journal name or ISSN. Only the query is sent to Crossref; no personal data or manuscript is uploaded.')+'</p><form id="journalForm"><label>'+t('期刊名称或ISSN','Journal name or ISSN')+' <input required maxlength="150" name="journal" type="search"></label><button>'+t('查询','Look up')+'</button></form><p id="journalStatus" aria-live="polite"></p><div id="journalResults"></div><p>'+t('Crossref 元数据不证明 WoS/Scopus 收录、质量或投稿资格。请按 ISSN 在官方入口核对，并从出版商官网确认投稿及伦理信息。','Crossref metadata does not establish WoS/Scopus coverage, quality or submission eligibility. Verify using the ISSN in official directories, then confirm submission and ethics information with the publisher.')+'</p><a target="_blank" rel="noopener noreferrer" href="https://mjl.clarivate.com/">WoS Master Journal List ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.scopus.com/sources">Scopus Sources ↗</a><a target="_blank" rel="noopener noreferrer" href="https://doaj.org/">DOAJ ↗</a><a target="_blank" rel="noopener noreferrer" href="https://portal.issn.org/">ISSN Portal ↗</a>')
+ by('journalForm').onsubmit=async e=>{
+  e.preventDefault();const form=e.target,status=by('journalStatus'),out=by('journalResults'),button=form.querySelector('button'),q=form.elements.journal.value.trim()
+  if(!q)return
+  const url=journalRequest(q);out.textContent=''
+  if(!url){status.textContent=t('ISSN 校验位有误，请核对。','Invalid ISSN checksum. Please check.');return}
+  status.textContent=t('正在查询…','Looking up…');button.disabled=true
+  try{
+   const r=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)})
+   if(r.status===404){status.textContent=t('未返回匹配。请在 ISSN Portal 核对。','No record returned. Check ISSN Portal.');return}
+   if(!r.ok)throw Error('HTTP '+r.status)
+   const rows=journalResults(await r.json());status.textContent=t('本次查询：','Checked: ')+new Date().toISOString().slice(0,10);out.innerHTML=renderJournalResults(rows)
+  }catch{status.textContent=t('查询服务暂不可用，请稍后重试或使用官方入口。','Lookup temporarily unavailable; retry later or use official directories.')}finally{button.disabled=false}
+ }
 }
 async function manage(){
  let a=await fetch('/api/resource-hub/review',{cache:'no-store'})

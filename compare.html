@@ -74,12 +74,12 @@ async function start(){
    const r=await fetch(endpoint,{cache:'no-store'})
    if(r.ok){
     let d=await r.json()
-    if(!d.owner||!Number.isInteger(d.rev)||!d.state)throw Error()
+    if(!d.owner||!Number.isSafeInteger(d.rev)||d.rev<0||!d.state||typeof d.state!=='object'||Array.isArray(d.state))throw Error()
     owner=d.owner;rev=d.rev;s=d.state;statusMsg('已连接个人账号','Account connected')
    }else if(r.status!==401)throw Error()
   }catch{blocked=true;statusMsg('无法读取账号，修改仅在本页有效。请重新加载。','Account unavailable. Changes are temporary. Reload to retry.')}
  }
- if(!owner&&!blocked)try{s=JSON.parse(localStorage.getItem(key)||'{}')}catch{temp=true}
+ if(!owner&&!blocked)try{const local=JSON.parse(localStorage.getItem(key)||'{}');if(!local||typeof local!=='object'||Array.isArray(local))throw Error();s=local}catch{temp=true;blocked=true;statusMsg('旧记录格式异常，已暂停覆盖','Unrecognized local data. Writes paused.')}
  if(screenName==='compare'&&q.has('add')){cmpAdd(+q.get('add'));history.replaceState(null,'',location.pathname)}
  render()
 }
