@@ -339,6 +339,23 @@ return '<div><a target="_blank" rel="noopener" href="https://doi.org/'+doi+'">['
 }).join('')+'<p>'+L('据上述研究设计与报告方式归纳。分区属于期刊和类别，不代表单篇论文质量。请结合稿件类型与目标期刊指南使用。授权后 AI 将收到专业检查项。','Checklists synthesize examples, not publisher rules. Quartiles refer to the journal category, not paper quality. Adapt to your design. AI receives criteria only with consent.')+'</p></div>'
 }
 let coverage=null
+function compareNumbers(){
+ let matches=[],seen=new Set()
+ const rx=/(?:\b[Nn]\s*[=:：]\s*|样本量(?:为|是|共|达到)?\s*[:：]?\s*)([1-9]\d{0,6}(?:,\d{3})*)(?![\d.])|(?:^|[^\d.])([1-9]\d{0,6}(?:,\d{3})*)\s*(?:名|人(?:[，。；、\s]|$)|份(?:有效)?问卷|例(?:患者|病例)?|(?:participants?|patients?|respondents?|teachers?|students?|subjects?|individuals?|adults?|children|cases?|observations?|schools?|households?|surveys?|records?)\b)/gi
+ parts.forEach((p,i)=>{for(let m of p.matchAll(rx)){
+ const n=(m[1]||m[2]).replaceAll(',','')
+ if(seen.has(i+'-'+n))continue
+ seen.add(i+'-'+n)
+ matches.push({i,n,quote:p.slice(Math.max(0,m.index-42),m.index+m[0].length+48)})
+ }})
+ return matches
+}
+function numberReport(){
+ let numbers=compareNumbers()
+ if(new Set(numbers.map(r=>r.n)).size<2)return ''
+ return '<details open class="numbers"><summary>'+L('样本数字对照 · 请核实口径','Sample size comparison · verify denominators')+'</summary><p>'+L('原稿出现不同计数，可能对应招募、排除、分组或最终分析。请核对方法、结果和摘要，并解释变化。此项由本地规则提取，可能漏检或误报。','Check whether counts reflect recruitment, exclusions, subgroups or final analyses. Reconcile the abstract, methods and results. Local extraction may miss or misclassify counts.')+'</p>'+numbers.slice(0,24).map(r=>'<div><button onclick="desk.select('+r.i+');document.getElementById(\'paragraph\').scrollIntoView()">P'+(r.i+1)+' · '+r.n+'</button> '+esc(r.quote)+'</div>').join('')+(numbers.length>24?L('仅展示前 24 处，完整清单见报告导出。','First 24 shown. Export for all matches.'):'')+'</details>'
+}
+
 function deepReport(){
  if(!coverage)return ''
  return '<details open><summary>'+L('全文覆盖与分段证据','Full-text coverage and evidence')+' · '+coverage.count+' / '+coverage.count+' · '+coverage.bytes+' bytes</summary><p>'+L('各段按原文顺序处理，再根据分段证据综合评阅。S 为文本分段，不一定对应章节。','Segments are read in order, then evidence is synthesized. S labels identify text segments, not chapters.')+'</p>'+coverage.segments.map(n=>'<details><summary>S'+n.index+' · '+n.bytes+' bytes · '+esc(n.start)+'</summary><p>'+esc(n.evidence)+'</p><p>'+esc(n.limitation)+'</p><blockquote>'+esc(n.revision)+'</blockquote><small>'+L('段尾','End')+' · '+esc(n.end)+'</small></details>').join('')+'</details>'
@@ -459,7 +476,7 @@ ${dedicated?bNext():''}</div>
 <div id=results ${dedicated&&phase<2?'hidden':''}>${!parts.length?'':`<b>${parts.length} ${L('段 · 本地规则提示，可能误报，不作评分。方括号须凭原文补齐。','paragraphs · Heuristics, not grades. Fill brackets from sources.')}</b>
 ${fieldCheck()}<div ${dedicated&&phase===3?'hidden':''}>${dedicated?'<h2>'+L('本地检查已完成','Local review complete')+'</h2><button class=next onclick="desk.next(3)">'+L('查看报告','View report')+' →</button>':''}<details><summary>${L('五维复核与依据','Five dimensions and sources')}</summary>${dims().map((x,i)=>'<p><b>'+x+'</b> '+prompts[i][en]+'</p>'+links([[1],[0,2],[2],[0,4],[3,5]][i])).join('')}</details>
 ${['https://phdsteps.github.io','https://phdsteps.phdguide.workers.dev'].includes(location.origin)?`<details open><summary>${L('AI 全文评阅','AI manuscript review')}</summary><label><b>${pack().bytes} / 160000 bytes</b> <input type=checkbox id=accept> ${L('我有权分享匿名稿件，同意将原稿、研究问题和综述类型交给 Cloudflare Workers AI 处理。AI 不核验引文。全文按原顺序合为最多 5 组，组建议显示在组首段。长稿逐段提取证据再综合，请保持页面打开。访客每个 IP 每天限一次原稿评阅，全站共享额度，失败也可能计次。','I authorise Cloudflare Workers AI to process my anonymised original, question and review type. Citations are unchecked. Up to 5 groups in order. See feedback at each group start. Long papers are reviewed in segments before synthesis. Keep this page open. One guest original review per IP daily, subject to shared limits. Failed attempts may count.')}</label><button onclick="desk.analyse()" ${busy?'disabled':''}>${L('发送原稿进行 AI 评阅','Send original for AI review')}</button></details>`:'<small>'+L('本站提供本地规则检查。AI 全文评阅暂未上线。','Offline. Start the companion service for AI review.')+'</small>'}
-</div><div ${dedicated&&phase!==3?'hidden':''}>${dedicated?chart():''}${deepReport()}${global.length?'<h3>'+L("AI 模拟审稿 · 原稿","AI referee · original")+'</h3>'+global.map(feedback).join(""):""}
+</div><div ${dedicated&&phase!==3?'hidden':''}>${dedicated?chart():''}${numberReport()}${deepReport()}${global.length?'<h3>'+L("AI 模拟审稿 · 原稿","AI referee · original")+'</h3>'+global.map(feedback).join(""):""}
 <button onclick="desk.exportAll()">↓ ${L('导出评阅和修改对照','Export review and revisions')}</button> <button onclick="desk.clean()">↓ ${L('导出修改稿','Export revised manuscript')}</button>
 ${jPanel()}${proPanel()}<div id=paragraph>${view()}</div></div>`}</div>` }
 function select(i){pos=Math.max(0,Math.min(parts.length-1,i));$('#paragraph').innerHTML=view()}
@@ -467,7 +484,7 @@ async function file(f){if(!f)return;let id=++rev;busy=false;try{if(f.size>8*1024
 let x=/\.docx$/i.test(f.name)?await docx(f):await f.text();if(!x.trim()||x.includes('\ufffd'))throw Error()
 if(id!==rev)return;reset();draft=x;msg=L('请核对正文后点击本地检查。','Check text then run local review.')}catch{if(id!==rev)return;msg=L('无法读取。请另存 UTF-8 TXT 或粘贴正文。','Could not read. Save as UTF-8 TXT or paste text.')}paint()}
 function exportAll(){let line=r=>[dims()[r.d],r.quote,r.issue,r.action,r.rewrite,...r.refs.map(i=>sources[i].join(' '))].join('\n')
-txtOut('PhDSteps-review',[kinds()[kind],criteria(),focus,L('AI 评原稿。规则仅供核对，不能验证引用。','AI reviews original. Heuristics cannot verify citations.'),...(coverage?.segments||[]).map(x=>['S'+x.index,x.evidence,x.limitation,x.revision].join('\n')),...global.map(line),...parts.map((t,i)=>['P'+(i+1),t,...scan(t,i).map(line),...(ai[i]||[]).map(r=>'AI '+line(r)),L('修订','Revision'),edited[i],...scan(edited[i],i).map(line)].join('\n'))].join('\n\n'))}
+txtOut('PhDSteps-review',[kinds()[kind],criteria(),focus,L('AI 评原稿。规则仅供核对，不能验证引用。','AI reviews original. Heuristics cannot verify citations.'),...(coverage?.segments||[]).map(x=>['S'+x.index,x.evidence,x.limitation,x.revision].join('\n')),...compareNumbers().map(x=>'P'+(x.i+1)+' · '+x.n+' · '+x.quote),...global.map(line),...parts.map((t,i)=>['P'+(i+1),t,...scan(t,i).map(line),...(ai[i]||[]).map(r=>'AI '+line(r)),L('修订','Revision'),edited[i],...scan(edited[i],i).map(line)].join('\n'))].join('\n\n'))}
 async function analyse(){
 if(busy)return;if(!$('#accept').checked)return alert(L('请先阅读并勾选授权。','Please confirm consent first.'))
 let {blocks,starts,goal,bytes}=pack()
