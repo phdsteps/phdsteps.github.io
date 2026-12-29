@@ -192,7 +192,7 @@ function runPro(){
 let [major,notes]=simulate()
 $('#proout').innerHTML='<h3>'+L('模拟审稿 · 当前修改稿','Simulated review · revised text')+'</h3><p>'+esc(L('通用复核','General checks'))+' · '+esc(kinds()[kind])+'</p><small>'+L('专刊意见见上方目标期刊审稿。按通用标准列复核任务，不代表真实审稿或录用判断。','See journal report above. General prompts, not a publication decision.')+'</small>'+links([11,5])+'<h3>'+L('主要意见 · 问题、理论与综合','Major · scope, theory and synthesis')+'</h3>'+major.map(feedback).join('')+'<h3>'+L('引文和行文复核','References and language')+'</h3>'+(notes.map(feedback).join('')||L('没有可显示的引文或行文提示。','No reference or language flags.'))+'<p>'+L('回复示范：感谢指出[问题]。我们在 P[段号] 将[原句]改为[新句]，依据是[原文位置]，仍保留[限制]。','Response model: We revised [old] to [new] at P[number] based on [source location], retaining [limit].')+'</p>'}
 let liveProfile=null,jnotes=[],epoch=0,jmsg=''
-const jserver=()=>location.origin==='https://phdsteps.github.io'
+const jserver=()=>['https://phdsteps.github.io','https://phdsteps.phdguide.workers.dev'].includes(location.origin)
 const catalogue=[
 ['Journal of Educational Change','JEC','10833','教育变革的过程、阻力，以及不同参与者的体验。|Processes of educational change, resistance and varied stakeholder experiences.','变革|改革|实施|延续|阻力|领导|reform|change|leadership|implementation|sustain','从[政策或组织变化]切入，比较[参与者]在[条件]下如何延续、调整或中断[实践]。|Compare how [actors] sustain, adapt or stop [practice] under [conditions] following [change].',
 ['09565-4','2026-07-22','Workforce redesign at a Teacher Academy School','比较两种人员配置，结合问卷、访谈与焦点小组。|Contrasts staffing models through survey, interview and focus-group data.','在[组织模式 A/B]下，[教师体验]分别呈现[证据]，不同资料来源在[方面]相互印证或冲突。|Across [staffing models], evidence on [teacher experience] converges or diverges on [dimension].'],
@@ -260,9 +260,58 @@ ${['old','construct','how','limit','change','tp'].map((k,i)=>field(k,L(['已有�
 function stale(){if($('#proout'))$('#proout').textContent=L('输入已改变，请重新生成。','Inputs changed. Regenerate.')}
 function proExport(){runPro();txtOut('Referee',Object.entries(inputs).map(([k,v])=>k+' · '+v).join('\n')+'\n'+$('#proout').innerText+'\n'+sources.map(x=>x.join(' ')).join('\n'))}
 
+const profiles=[
+['教育学 · 教师培养|Education · teacher preparation','师范 高等教育 教育管理 跨学科 量表 teaching scale teacher','0315723','教学准备度量表|Teaching readiness scale','界定教学准备度与实际教学行为的差别|Separate readiness from teaching practice','交代师范生样本、题项来源与维度验证|Describe trainee sampling, item origins and factor validation','说明哪些教学情境可用该量表，避免外推到所有教师|Bound scale use to the teaching contexts studied'],
+['教育技术 · 数字能力|EdTech · digital competence','数字领导力 教育学 信息化 教师 technology teacher digital leadership','1356573','教师数字能力测量|Teacher digital competence','区分工具操作、教学应用和对同伴的影响|Distinguish tool use, classroom practice and peer influence','将各维度对应到题项，解释删题和载荷判断|Map items to dimensions and explain loading and retention decisions','用测量证据限定解释，勿把自评当作课堂成效|Do not equate self-reports with classroom outcomes'],
+['管理学 · 组织行为|Management · organizational behavior','领导力 团队 工商 企业 组织 创新 leadership business innovation team','0303800','团队创新与信息加工|Team innovation','从理论推导团队行为影响创新的机制|Derive a mechanism connecting team behavior to innovation','说明个人回答如何支持团队层面的分析|Justify inference from individual responses to teams','分开报告直接、间接及条件效应，回扣理论边界|Separate direct, indirect and conditional effects where tested'],
+['心理学 · 心理健康|Psychology · mental health','大学生 反刍 自我关怀 焦虑 psychology student','0297691','反刍与自我关怀|Rumination and self-compassion','区分相近心理构念并说明方向假设|Distinguish constructs and state directional hypotheses','报告量表适配、因子结构及模型比较依据|Explain scale adaptation, factor structure and model comparison','横断面关系避免时间顺序和因果断言|Avoid temporal and causal claims from cross-sectional data'],
+['公共卫生 · 流行病学|Public health · epidemiology','医学 健康 护理 风险 medicine hypertension nursing','0299840','女性健康与高血压|Hypertension associations','明确目标人群、暴露与结局的判定方式|Define population, exposure and outcome ascertainment','解释混杂因素选择和调整模型|Justify confounders and model adjustment','给出参照组、效应量与区间，区分关联与风险预测|Report reference groups, estimates and intervals, separating association from prediction'],
+['计算机科学 · 机器学习|Computer science · machine learning','人工智能 AI 算法 数据科学 prediction model','0300662','医疗纠纷预测模型|Medical dispute prediction','定义预测目标、标签来源及可用特征|Define prediction target, labels and available features','交代训练测试划分、对照模型与泄漏防范|Explain data splits, baselines and leakage controls','比较指标与错误类型，说明模型跨场景局限|Compare metrics and error types and limit transfer claims'],
+['应用语言学 · 语言教育|Applied linguistics · language education','英语 外语 系统综述 教育学 language review robot','1471370','机器人辅助语言学习综述|Robot-assisted language learning review','限定学习者年龄、语言任务及技术情境|Define learners, language tasks and technology settings','交代检索筛选，按干预、时长和测量方式编码|Explain selection and code intervention, duration and measures','按学习结果综合分歧，说明研究间可比性|Synthesize disagreements and discuss comparability of outcomes'],
+['市场营销 · 消费行为|Marketing · consumer behavior','商业 管理学 消费者 实验 shopping purchase business','1418082','购物阶段与价格偏好|Shopping stage and price preference','从购物阶段推导价格偏好变化|Link shopping stages to predicted price preferences','解释分组、情境操纵与操纵检验|Explain assignment, manipulation and manipulation checks','按实验比较结果并区分购买意向与真实行为|Compare experiments and separate intentions from purchases']]
+const genres=['实证研究|Empirical study','系统综述|Systematic review','量表开发|Scale development','实验研究|Experiment']
+const flows=['问题 → 样本与测量 → 结果 → 替代解释|Question → sample and measures → findings → alternatives','问题 → 检索和筛选 → 质量评价 → 跨研究综合|Question → search and selection → appraisal → synthesis','构念 → 题项生成 → 探索与验证 → 使用边界|Construct → item generation → exploration and validation → scope','假设 → 条件分配 → 操纵检验 → 效应及边界|Hypotheses → allocation → manipulation checks → effects and scope']
+let field=-1,genre=0,filterText=''
+
+function criteria(){
+let r=profiles[field]
+return r?[tr(r[0]),tr(genres[genre]),tr(flows[genre]),...r.slice(4).map(tr)].join(' · '):''
+}
+function optionsFor(){
+return '<option value="-1">'+L('通用评阅 · 选择专业','General review · choose a field')+'</option>'+profiles.map((r,i)=>r.join(' ').toLowerCase().includes(filterText.trim().toLowerCase())?'<option value="'+i+'" '+(i===field?'selected':'')+'>'+esc(tr(r[0]))+'</option>':'').join('')
+}
+function rubric(){
+let r=profiles[field]
+if(!r)return document.querySelector('#discipline')?.options.length===1?L('暂未覆盖该方向，可清空搜索或使用通用评阅。','No match. Clear search or use general review.'):''
+let f=r[2][0]==='1',doi=(f?'10.3389/fpsyg.2024.':'10.1371/journal.pone.')+r[2]
+return '<label>'+L('稿件类型','Article type')+'<select id="genre" onchange="desk.genre(+this.value)">'+genres.map((g,i)=>'<option value="'+i+'" '+(genre===i?'selected':'')+'>'+tr(g)+'</option>').join('')+'</select></label><b>'+tr(flows[genre])+'</b><ol>'+r.slice(4).map(x=>'<li>'+tr(x)+'</li>').join('')+'</ol><a target="_blank" rel="noopener" href="https://doi.org/'+doi+'">'+tr(r[3])+' ↗</a> · <a target="_blank" rel="noopener" href="https://lib.nbt.edu.cn/subject/indexed/'+(f?'showif.php?sid=71&whatdb=ssci':'paper_print.php?sid=7671&son=if&whatdb=scie')+'">'+(f?'Frontiers in Psychology · SSCI · Psychology, Multidisciplinary · Q1':'PLOS ONE · SCIE · Multidisciplinary Sciences · Q2')+' · JCR 2024 ↗</a><p>'+L('依据单篇论文归纳的自查建议，按稿件类型取用。分区属于期刊。请以目标期刊作者指南为准。专业与检查项会随授权稿件发送给 AI。','A checklist inspired by one paper. Use applicable items only. Quartiles describe journals. Follow author guidelines. AI receives the field and checklist with your consent.')+'</p>'
+}
+function panel(){return '<div class="scholar"><h2>'+L('AI 学术写作诊断中心','AI academic writing review')+'</h2><p>'+L('检索专业并选择方向，查看期刊论文写作检查表。','Search and select a field for a journal manuscript checklist.')+'</p><input type="search" aria-label="专业 Field" placeholder="'+L('如 教育、管理、机器学习','Education, management, AI…')+'" value="'+esc(filterText)+'" oninput="desk.searchField(this.value)"><select aria-label="专业方向 Discipline" id="discipline" onchange="desk.field(+this.value)">'+optionsFor()+'</select><div id="rubric">'+rubric()+'</div></div>'}
+function chooseField(n){field=n;$('#reviewbox select[aria-label="Review type"]').hidden=n>=0;kind=n===6?1:n===-1?0:4;$('#reviewbox select[aria-label=\"Review type\"]').selectedIndex=kind;genre=n===6?1:[0,1].includes(n)?2:n===7?3:0;invalidate();$('#rubric').innerHTML=rubric()}
+function fieldCheck(){
+if(field<0)return ''
+const terms=[
+['准备度|readiness','题项|item|factor|因子','情境|context|限制|limit'],
+['数字|digital','载荷|loading|题项|item','自评|self.report|局限|limit'],
+['机制|mechanism|theory|理论','团队|team|aggregation|聚合','中介|间接|indirect|moderation|调节'],
+['构念|construct|hypothes|假设','量表|scale|fit|拟合','横断面|cross.section|因果|causal'],
+['暴露|exposure|outcome|结局','混杂|confound|调整|adjust','区间|confidence interval|95%'],
+['特征|feature|label|标签','测试集|test set|validation|验证','误差|error|auc|准确率|accuracy'],
+['学习者|learner|成人|adult','筛选|screen|检索|search','综合|synthes|异质|heterogen'],
+['偏好|prefer|价格|price','操纵|manipulat|随机|random','意向|intention|真实|actual']][field]
+return '<details open><summary>'+L('专业自查 · 关键词定位','Field checks · keyword locations')+'</summary><small>'+L('仅定位线索，未命中不代表缺失。请判断检查项是否适用。','Matches are clues only. Check relevance and synonyms.')+'</small>'+terms.map((q,i)=>{let re=new RegExp(q,'i'),j=parts.findIndex(x=>re.test(x));return '<p>'+tr(profiles[field][4+i])+'<br><b>'+(j<0?L('需人工定位','Locate manually'):'P'+(j+1)+' · '+esc(parts[j].match(re)[0]))+'</b></p>'}).join('')+'</details>'
+}
+function pack(){
+const blocks=[],starts=[]
+for(let i=0;i<parts.length;){let j=i+Math.ceil((parts.length-i)/(5-blocks.length));starts.push(i);blocks.push(parts.slice(i,j).join('\n'));i=j}
+let goal=focus+(field<0?'':'\n'+L('按以下专业框架评阅，仅使用适用项，指出结构缺口并提出修改建议。','Evaluate structure against applicable criteria and suggest revisions. ')+criteria())
+let bytes=new TextEncoder().encode(JSON.stringify({question:goal,type:kinds()[kind],paragraphs:blocks.map((x,i)=>[i+1,x])})).length
+return {blocks,starts,goal,bytes}
+}
+
 let draft='',focus='',kind=0,parts=[],edited=[],pos=0,ai=[],global=[],busy=false,rev=0,msg='',baseText=''
 const dims=()=>['研究问题|Research question','理论框架|Theory','证据综合|Synthesis','批判性分析|Critical analysis','学术表达|Academic writing'].map(tr)
-const kinds=()=>['叙述综述|Narrative','系统综述|Systematic','范围综述|Scoping','博士论文章节|Dissertation chapter'].map(tr)
+const kinds=()=>['叙述综述|Narrative','系统综述|Systematic','范围综述|Scoping','博士论文章节|Dissertation chapter','期刊研究论文|Journal research article'].map(tr)
 const prompts=[
 ['明确对象、概念、情境和需要解释的关系。','Specify population, concept, context and relationship.'],
 ['用定义连接构念、可观察指标和解释边界。探索性综述可说明分类框架。','Connect constructs to indicators and limits. Exploratory work may use a taxonomy.'],
@@ -319,16 +368,16 @@ return '<div class=row><button onclick="desk.step(-1)">←</button><select aria-
 }
 function local(rows){return rows.map(feedback).join('')||'<p>'+L('未触发规则。请人工确认本段的作用、来源与结论边界。','No flag. Check purpose, sources and scope manually.')+'</p>'}
 function body(){
-return `<small>${L('本机读取 DOCX、UTF-8 TXT 或 MD，最大 8 MB。每段一行。只保留正文文本，脚注、公式、修订与表格结构可能丢失。先核对预览，去掉身份信息及参考文献列表。刷新后清除，请先导出。','Local DOCX, UTF-8 TXT or MD up to 8 MB. One paragraph per line. Check extracted text for lost notes, equations, edits and tables. Remove identifiers and bibliography. Export before refreshing.')}</small>
+return `${panel()}<small>${L('本机读取 DOCX、UTF-8 TXT 或 MD，最大 8 MB。每段一行。只保留正文文本，脚注、公式、修订与表格结构可能丢失。先核对预览，去掉身份信息及参考文献列表。刷新后清除，请先导出。','Local DOCX, UTF-8 TXT or MD up to 8 MB. One paragraph per line. Check extracted text for lost notes, equations, edits and tables. Remove identifiers and bibliography. Export before refreshing.')}</small>
 <input type=file accept=".docx,.txt,.md" onchange="desk.file(this.files[0])">
-<select aria-label="Review type" onchange="desk.kind(+this.value)">${kinds().map((k,i)=>'<option value="'+i+'" '+(i===kind?'selected':'')+'>'+k+'</option>').join('')}</select>
+<select ${field>=0?"hidden":""} aria-label="Review type" onchange="desk.kind(+this.value)">${kinds().map((k,i)=>'<option value="'+i+'" '+(i===kind?'selected':'')+'>'+k+'</option>').join('')}</select>
 <label>${L('研究问题或写作目标','Review question or goal')}<textarea rows=2 oninput="desk.focus(this.value)">${esc(focus)}</textarea></label>
 <label>${L('文稿预览 · 重新分析将重置修改稿','Manuscript · Reanalysis resets revisions')}<textarea rows=6 oninput="desk.draft(this.value)">${esc(draft)}</textarea></label>
 <button onclick="desk.start()">${L('本地逐段检查','Local review')}</button> <button onclick="desk.clearAll()">${L('清空文稿','Clear')}</button>
 <p id=reviewmsg role=status>${esc(msg)}</p>
 <div id=results>${!parts.length?'':`<b>${parts.length} ${L('段 · 本地规则提示，可能误报，不作评分。方括号须凭原文补齐。','paragraphs · Heuristics, not grades. Fill brackets from sources.')}</b>
-<details><summary>${L('五维复核与依据','Five dimensions and sources')}</summary>${dims().map((x,i)=>'<p><b>'+x+'</b> '+prompts[i][en]+'</p>'+links([[1],[0,2],[2],[0,4],[3,5]][i])).join('')}</details>
-${location.origin==='https://phdsteps.github.io'?`<details open><summary>${L('可选 AI 语义评阅','Optional AI review')}</summary><label><input type=checkbox id=accept> ${L('我有权分享匿名稿件，同意将原稿、研究问题和综述类型交给 Cloudflare Workers AI 处理。AI 不核验引文。每次 1–5 段，共 9500 字节以内。访客每个 IP 每天限一次原稿评阅，全站共享额度，失败也可能计次。','I authorise Cloudflare Workers AI to process my anonymised original, question and review type. Citations are unchecked. 1–5 paragraphs, 9500 bytes total. One guest original review per IP daily, subject to shared limits. Failed attempts may count.')}</label><button onclick="desk.analyse()" ${busy?'disabled':''}>${L('发送原稿进行 AI 评阅','Send original for AI review')}</button></details>`:'<small>'+L('本站提供本地规则检查。AI 全文评阅暂未上线。','Offline. Start the companion service for AI review.')+'</small>'}
+${fieldCheck()}<details><summary>${L('五维复核与依据','Five dimensions and sources')}</summary>${dims().map((x,i)=>'<p><b>'+x+'</b> '+prompts[i][en]+'</p>'+links([[1],[0,2],[2],[0,4],[3,5]][i])).join('')}</details>
+${['https://phdsteps.github.io','https://phdsteps.phdguide.workers.dev'].includes(location.origin)?`<details open><summary>${L('AI 全文评阅','AI manuscript review')}</summary><label><b>${pack().bytes} / 9500 bytes</b> <input type=checkbox id=accept> ${L('我有权分享匿名稿件，同意将原稿、研究问题和综述类型交给 Cloudflare Workers AI 处理。AI 不核验引文。全文按原顺序合为最多 5 组，组建议显示在组首段。含专业标准及问题共 9500 字节以内。访客每个 IP 每天限一次原稿评阅，全站共享额度，失败也可能计次。','I authorise Cloudflare Workers AI to process my anonymised original, question and review type. Citations are unchecked. Up to 5 groups in order. See feedback at each group start. 9500 bytes including criteria and question. One guest original review per IP daily, subject to shared limits. Failed attempts may count.')}</label><button onclick="desk.analyse()" ${busy?'disabled':''}>${L('发送原稿进行 AI 评阅','Send original for AI review')}</button></details>`:'<small>'+L('本站提供本地规则检查。AI 全文评阅暂未上线。','Offline. Start the companion service for AI review.')+'</small>'}
 ${global.length?'<h3>'+L("AI 模拟审稿 · 原稿","AI referee · original")+'</h3>'+global.map(feedback).join(""):""}
 <button onclick="desk.exportAll()">↓ ${L('导出评阅和修改对照','Export review and revisions')}</button> <button onclick="desk.clean()">↓ ${L('导出修改稿','Export revised manuscript')}</button>
 ${jPanel()}${proPanel()}<div id=paragraph>${view()}</div>`}</div>` }
@@ -337,16 +386,19 @@ async function file(f){if(!f)return;let id=++rev;busy=false;try{if(f.size>8*1024
 let x=/\.docx$/i.test(f.name)?await docx(f):await f.text();if(!x.trim()||x.includes('\ufffd'))throw Error()
 if(id!==rev)return;reset();draft=x;msg=L('请核对正文后点击本地检查。','Check text then run local review.')}catch{if(id!==rev)return;msg=L('无法读取。请另存 UTF-8 TXT 或粘贴正文。','Could not read. Save as UTF-8 TXT or paste text.')}paint()}
 function exportAll(){let line=r=>[dims()[r.d],r.quote,r.issue,r.action,r.rewrite,...r.refs.map(i=>sources[i].join(' '))].join('\n')
-txtOut('PhDSteps-review',[kinds()[kind],focus,L('AI 评原稿。规则仅供核对，不能验证引用。','AI reviews original. Heuristics cannot verify citations.'),...global.map(line),...parts.map((t,i)=>['P'+(i+1),t,...scan(t,i).map(line),...(ai[i]||[]).map(r=>'AI '+line(r)),L('修订','Revision'),edited[i],...scan(edited[i],i).map(line)].join('\n'))].join('\n\n'))}
+txtOut('PhDSteps-review',[kinds()[kind],criteria(),focus,L('AI 评原稿。规则仅供核对，不能验证引用。','AI reviews original. Heuristics cannot verify citations.'),...global.map(line),...parts.map((t,i)=>['P'+(i+1),t,...scan(t,i).map(line),...(ai[i]||[]).map(r=>'AI '+line(r)),L('修订','Revision'),edited[i],...scan(edited[i],i).map(line)].join('\n'))].join('\n\n'))}
 async function analyse(){
 if(busy)return;if(!$('#accept').checked)return alert(L('请先阅读并勾选授权。','Please confirm consent first.'))
+let {blocks,starts,goal,bytes}=pack()
+if(bytes>9500){$('#reviewmsg').textContent=L('超过 9500 字节，未发送。请按章节缩短后重试，或保留本地检查。','Over 9500 bytes. Nothing sent. Shorten the text or keep local review.');return}
 let id=rev;busy=true;let lang=en;msg=L('评阅中…','Reviewing…');paint()
-try{let res=await fetch('https://phdsteps.phdguide.workers.dev/api/academy/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,parts,focus,kind:kinds()[kind],lang})})
+try{let res=await fetch('https://phdsteps.phdguide.workers.dev/api/academy/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,parts:blocks,focus:goal,kind:kinds()[kind],lang})})
 let obj=await res.json();if(id!==rev)return
-if(!res.ok)throw Error(obj.error)
-global=obj.global;ai=obj.rows;msg=L('AI 建议仅针对原稿，请逐条回查引用。','AI reviewed the original. Verify each reference.')}catch(e){if(id===rev)msg=L('未完成 AI 评阅。','AI review incomplete. ')+e.message}finally{if(id===rev){busy=false;paint()}}}
+if(!res.ok)throw Error(res.status===429?L("今日评阅额度已用完，请稍后再试，本地检查仍可用。","Review quota reached. Local review remains available."):obj.error)
+if(obj.global?.length!==5||obj.rows?.length!==blocks.length)throw Error(L("返回不完整","Incomplete response"))
+global=obj.global;ai=[];starts.forEach((j,i)=>{ai[j]=obj.rows[i].map(x=>({...x,quote:'P'+(j+1)+'–P'+(starts[i+1]||parts.length)+' · '+parts[j].slice(0,48)}))});msg=L('AI 建议仅针对原稿，请逐条回查引用。','AI reviewed the original. Verify each reference.')}catch(e){if(id===rev)msg=L('未完成 AI 评阅。','AI review incomplete. ')+e.message}finally{if(id===rev){busy=false;paint()}}}
 function invalidate(){reset();if($('#results'))$('#results').innerHTML='';$('#reviewmsg').textContent=L('请重新执行本地检查。','Rerun local review.')}
-return {remoteJ,jout,jfield:(k,v)=>{inputs[k]=v;wipe(k==="journal");rerun();stale()},journalReport,lookup,runPro,proExport,simulate,setField:(k,v)=>{inputs[k]=v;stale()},scan,split,docx,body,start,select,step:n=>select(pos+n),file,clearAll,exportAll,analyse,kind:x=>{kind=x;invalidate()},focus:x=>{focus=x;invalidate()},draft:x=>{draft=x;invalidate()},edit:x=>{edited[pos]=x;wipe(false);rerun();stale();$('#localrows').textContent=L('点击复查更新提示。','Recheck to refresh flags.')},refresh:()=>$('#localrows').innerHTML=local(scan(edited[pos],pos)),clean:()=>txtOut('Revision',edited.join('\n\n'))}
+return {field:chooseField,genre:n=>{genre=n;kind=n===1?1:4;$('#reviewbox select[aria-label="Review type"]').selectedIndex=kind;invalidate();$('#rubric').innerHTML=rubric()},searchField:v=>{filterText=v;let sel=$('#discipline');sel.innerHTML=optionsFor();chooseField(sel.options.length===2?+sel.options[1].value:-1);sel.value=String(field)},remoteJ,jout,jfield:(k,v)=>{inputs[k]=v;wipe(k==="journal");rerun();stale()},journalReport,lookup,runPro,proExport,simulate,setField:(k,v)=>{inputs[k]=v;stale()},scan,split,docx,body,start,select,step:n=>select(pos+n),file,clearAll,exportAll,analyse,kind:x=>{kind=x;invalidate()},focus:x=>{focus=x;invalidate()},draft:x=>{draft=x;invalidate()},edit:x=>{edited[pos]=x;wipe(false);rerun();stale();$('#localrows').textContent=L('点击复查更新提示。','Recheck to refresh flags.')},refresh:()=>$('#localrows').innerHTML=local(scan(edited[pos],pos)),clean:()=>txtOut('Revision',edited.join('\n\n'))}
 })()
 
 function tutor(){
