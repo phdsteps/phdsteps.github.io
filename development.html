@@ -403,6 +403,80 @@ const doi=a.source.match(/10\.\d{4,9}\/[^\s]+/)
 if(doi)a.source='https://doi.org/'+doi[0]
 set(u+'log',[...(s[u+'log']||[]),a])
 }
+// Keep assessments attached to the existing 03 archive record; never infer skill from title, task status or old self-ratings.
+const skillEvidenceAxes=[
+ ['theory','理论理解|Theory','解释竞争理论及其适用范围|Explain competing theories and their scope'],
+ ['literature','文献综合|Literature synthesis','综合矛盾证据并说明证据局限|Synthesize conflicting evidence and explain its limits'],
+ ['design','研究设计|Research design','论证问题、研究设计及证据之间的一致性|Justify how question, design and evidence align'],
+ ['methods','研究方法|Methods','独立选择、执行并评价适当方法|Select, execute and evaluate appropriate methods'],
+ ['expression','学术表达|Academic expression','以可追溯证据清晰撰写或呈现论证|Communicate an argument clearly with traceable evidence'],
+ ['independent','独立研究|Independent research','说明个人贡献、决策、反思及局限|Explain individual contribution, decisions, reflection and limitations']
+]
+const skillEvidenceLevels=['需要持续指导|Needs ongoing guidance','部分独立完成|Partially independent','能够独立完成|Works independently','能论证、评价及改进|Can defend, evaluate and improve','能够指导他人|Can mentor others']
+const skillEvidenceId=k=>skillEvidenceAxes.some(a=>a[0]===k)
+function skillEvidenceSource(x){
+ const v=String(x||'').trim()
+ try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)&&u.hostname&&!u.username&&!u.password?u.href:''}catch{return ''}
+}
+function skillEvidenceRecord(r){
+ if(!r||!String(r.title||'').trim()||!String(r.result||'').trim()||!skillEvidenceSource(r.source))return false
+ const d=String(r.date||''),parsed=new Date(d+'T00:00:00Z'),now=new Date()
+ const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-')
+ return /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(+parsed)&&parsed.toISOString().slice(0,10)===d&&d<=today
+}
+function skillEvidenceValid(r,a){
+ return skillEvidenceRecord(r)&&a&&Number.isInteger(a.level)&&a.level>=1&&a.level<=5&&typeof a.reason==='string'&&a.reason.trim().length>0
+}
+function skillEvidenceView(log){
+ const records=Array.isArray(log)?log:[]
+ return skillEvidenceAxes.map(([id,label,prompt])=>{
+  const hits=records.map((r,i)=>({r,i,a:r?.skillEvidence?.[id]})).filter(x=>skillEvidenceValid(x.r,x.a)).sort((a,b)=>b.r.date.localeCompare(a.r.date)||b.i-a.i)
+  return {id,label,prompt,latest:hits[0]||null,count:hits.length}
+ })
+}
+function skillEvidenceForm(r,u,index){
+ if(!skillEvidenceRecord(r))return fold(t('补充本条记录的证据字段','Complete evidence fields on this record'),'<p>'+t('需提供已发生日期、有效链接及成果反馈。不创建重复记录，也不会自动生成能力评分。','Provide a completed date, usable link and outcome. This updates the existing record, not a duplicate, and does not assign a rating.')+'</p><form class="row" onsubmit="event.preventDefault();repairSkillEvidence(this,\''+u+'\','+index+')"><label>'+t('日期','Date')+'<input type=date name=date required value="'+esc(r.date||'')+'"></label><label>'+t('证明链接或 DOI','Evidence URL or DOI')+'<input name=source required maxlength=300 value="'+esc(r.source||'')+'"></label><label>'+t('结果或反馈','Outcome or feedback')+'<input name=result required maxlength=300 value="'+esc(r.result||'')+'"></label><button type=submit>'+t('保存到原记录','Save to existing record')+'</button><small role="status" aria-live="polite"></small></form>')
+ return fold(t('关联学术能力证据（可选）','Link academic skills evidence (optional)'),'<p>'+t('由你依据此记录的成果、个人贡献及反馈选择能力等级。请勿仅凭完成任务、论文标题或获奖推断等级。','Use this record’s outcome, your contribution and feedback to select a level. A completed task, paper title or award alone does not establish a level.')+'</p>'+skillEvidenceAxes.map(([id,label,prompt])=>{
+  const a=r.skillEvidence?.[id],valid=skillEvidenceValid(r,a)
+  return '<details><summary>'+L(label)+' · '+(valid?t('已关联 · ','Linked · ')+a.level:t('未评估','Unknown'))+'</summary><p>'+L(prompt)+'</p><form class="row" onsubmit="event.preventDefault();saveSkillEvidence(this,\''+u+'\','+index+',\''+id+'\')"><label>'+t('证据支持的自评等级','Evidence-supported self-rating')+'<select name=level><option value="">'+t('不关联 / 移除评估','Not assessed / remove assessment')+'</option>'+skillEvidenceLevels.map((v,j)=>'<option value="'+(j+1)+'" '+(valid&&a.level===j+1?'selected':'')+'>'+(j+1)+' · '+L(v)+'</option>').join('')+'</select></label><label>'+t('证据说明（个人贡献、反馈与等级依据）','Rationale (contribution, feedback and basis for level)')+'<input name=reason maxlength=500 value="'+esc(valid?a.reason:'')+'"></label><button type="submit">'+t('保存关联','Save link')+'</button><small role="status" aria-live="polite"></small></form></details>'
+ }).join(''))
+}
+function repairSkillEvidence(f,u,i){
+ const log=s[u+'log']||[],r=log[i],msg=f.querySelector('[role=status]')
+ if(!r||skillEvidenceRecord(r))return
+ const patch=Object.fromEntries(new FormData(f)),doi=String(patch.source||'').trim().match(/^10\.\d{4,9}\/[^\s]+$/)
+ if(doi)patch.source='https://doi.org/'+doi[0]
+ const next={...r,...patch}
+ if(!skillEvidenceRecord(next)){msg.textContent=t('请核对日期、链接和成果反馈。','Check the date, source URL and outcome.');return}
+ set(u+'log',log.map((row,k)=>i===k?next:row))
+}
+function saveSkillEvidence(f,u,i,id){
+ const log=s[u+'log']||[],r=log[i],value=f.elements.level.value,reason=f.elements.reason.value.trim(),msg=f.querySelector('[role=status]')
+ if(!r||!skillEvidenceId(id))return
+ const level=Number(value)
+ if(value&&(!skillEvidenceRecord(r)||!Number.isInteger(level)||level<1||level>5||!reason)){
+  msg.textContent=t('请补全有效来源、成果反馈及等级依据。','Provide a valid source, outcome and rationale.');return
+ }
+ const skillEvidence={...(r.skillEvidence||{})}
+ if(value)skillEvidence[id]={level,reason}
+ else delete skillEvidence[id]
+ const next=log.map((row,k)=>k===i?{...row,skillEvidence}:row)
+ set(u+'log',next)
+}
+function linkedSkillRadar(view){
+ const vals=view.map(x=>x.latest?.a.level??null),all=vals.every(x=>x!==null)
+ const xy=(i,r)=>[180+r*Math.sin(i*Math.PI/3),145-r*Math.cos(i*Math.PI/3)].map(x=>x.toFixed(1)).join(',')
+ const poly=v=>v.map((n,i)=>xy(i,n*19)).join(' ')
+ const dots=vals.map((n,i)=>n==null?'':'<circle cx="'+xy(i,n*19).split(',')[0]+'" cy="'+xy(i,n*19).split(',')[1]+'" r="5" fill="#986b24"/>').join('')
+ return '<svg role="img" aria-label="'+t('六维证据关联能力图：未知维度不计为零','Evidence-linked skill chart: unknown dimensions are not zero')+'" viewBox="0 0 360 292" style="max-width:430px;width:100%">'+[1,2,3,4,5].map(n=>'<polygon points="'+poly(vals.map(()=>n))+'" stroke="#ced9de" fill="none"/>').join('')+vals.map((_,i)=>'<line x1="180" y1="145" x2="'+xy(i,95).split(',')[0]+'" y2="'+xy(i,95).split(',')[1]+'" stroke="#d8e0e4"/>').join('')+(all?'<polygon points="'+poly(vals)+'" fill="#c2943844" stroke="#a57520" stroke-width="2"/>':'')+dots+view.map((x,i)=>'<text x="'+xy(i,115).split(',')[0]+'" y="'+xy(i,115).split(',')[1]+'" text-anchor="middle" font-size="11">'+(i+1)+' · '+(vals[i]??'—')+'</text>').join('')+'</svg>'
+}
+function linkedSkillsCard(log,hasProfile=true){
+ const view=skillEvidenceView(log),covered=view.filter(x=>x.latest).length
+ return '<p><b>'+covered+' / 6 · '+t('具备证据关联自评','Evidence-linked self-ratings')+'</b></p>'+linkedSkillRadar(view)+
+ '<p>'+t('仅展示你在03档案中主动关联、带日期、来源及成果反馈的自评。未经平台或校方核验，不能视为正式能力认证。未知项不计为零；六项都具备证据后才绘制闭合图。','Shows only ratings explicitly linked in 03 to dated records with sources and outcomes. Evidence is not independently or institutionally verified. Unknown is not zero; a polygon appears only after all six are supported.')+'</p>'+
+ view.map((x,i)=>'<details><summary>'+(i+1)+'. '+L(x.label)+' · '+(x.latest?x.latest.a.level+' / 5':t('未知 / 未评估','Unknown / not assessed'))+'</summary><p>'+L(x.prompt)+'</p>'+(x.latest?'<p>'+L(skillEvidenceLevels[x.latest.a.level-1])+' · '+esc(x.latest.r.date)+' · '+esc(x.latest.r.title)+'</p><p>'+t('成果反馈：','Outcome: ')+esc(x.latest.r.result)+'</p><p>'+t('自评依据：','Rationale: ')+esc(x.latest.a.reason)+'</p><p>'+t('关联记录数：','Linked records: ')+x.count+' · '+ref(skillEvidenceSource(x.latest.r.source))+'</p>':'<p>'+t('下一步：在03保存真实成果、导师反馈或考核记录，并为此维度关联证据。','Next: save a real output, supervisor feedback or assessment in 03 and link evidence for this skill.')+'</p>')+'</details>').join('')+(hasProfile?'<p>'+t('进入对应档案，展开记录后选择「关联学术能力证据」。','Open a record below and choose Link academic skills evidence.')+'</p>'+btn('去03关联成果证据|Link evidence in 03','go(1);section(2)',true)+btn('导师反馈|Supervision records','go(1);section(3)')+btn('考核记录|Assessment records','go(1);section(4)'):btn('先选择博士项目|Choose a programme','go(0)'))
+}
+
 function archive(u,d){
 const blob=new Blob([JSON.stringify({profile:d,records:Object.fromEntries(Object.entries(s).filter(([k])=>k.startsWith(u)))},null,2)],{type:'application/json'})
 let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='PhDSteps.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
@@ -441,12 +515,12 @@ let last=''
 if(desk===1)return card(t('成长时间轴','Journey timeline'),['年度|Year','半年|Half-year','月度|Month'].map((x,k)=>btn(x,'viewPeriod='+k+';render()',viewPeriod===k)).join('')+timeline.map(([date,name])=>{
 let g=date.slice(0,4)+(viewPeriod===2?date.slice(4,7):viewPeriod===1?(+date.slice(5,7)>6?' H2':' H1'):'')
 let h=g===last?'':'<h3>'+g+'</h3>';last=g;return h+'<div class="event">'+esc(date)+'　'+name+'</div>'}).join('')+(!timeline.length?t('设置任务日期或添加记录后显示','Add dates or records to begin'):''))
-return card(t('新增记录','New record'),`<form class="row" onsubmit="event.preventDefault();logItem(this,'${u}')"><label>${t('类型','Type')}<select name=kind>${types.map((v,k)=>inArea(k)?'<option value="'+k+'">'+L(v)+'</option>':'').join('')}</select></label>${['title,主题或题目|Title','date,记录日期|Date','venue,期刊或机构|Venue','role,作者身份或角色|Role','result,结果或反馈|Outcome or feedback','action,后续行动|Follow-up','next,下次日期|Next date','source,证明链接或 DOI|Evidence URL or DOI'].map((r,k)=>{let [n,v]=r.split(',');return '<label>'+L(v)+'<input name='+n+' maxlength=300 type='+([1,6].includes(k)?'date':'text')+(k<2?' required':'')+'></label>'}).join('')}<label>${t('关联任务','Related task')}<select name=task><option value="">—</option>${rows.map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join('')}</select></label>${btn('添加记录|Add record','',true)}</form>`+log.filter(x=>inArea(x.kind)).map(x=>fold(esc(x.date)+' · '+L(types[x.kind])+' · '+esc(x.title),[x.venue,x.role,x.result,x.action,x.next,x.source].filter(Boolean).map(esc).join(' · ')+(rows.find(r=>r.id===x.task)?.name||''))).join(''))
+return card(t('新增记录','New record'),'<p>'+t('如需关联六维自评，请填写已发生的日期、成果或反馈、证明链接或 DOI。保存后展开该记录。','For skills evidence, add a past or current date, an outcome and a URL or DOI. Save and expand the record.')+'</p>'+`<form class="row" onsubmit="event.preventDefault();logItem(this,'${u}')"><label>${t('类型','Type')}<select name=kind>${types.map((v,k)=>inArea(k)?'<option value="'+k+'">'+L(v)+'</option>':'').join('')}</select></label>${['title,主题或题目|Title','date,记录日期|Date','venue,期刊或机构|Venue','role,作者身份或角色|Role','result,结果或反馈|Outcome or feedback','action,后续行动|Follow-up','next,下次日期|Next date','source,证明链接或 DOI|Evidence URL or DOI'].map((r,k)=>{let [n,v]=r.split(',');return '<label>'+L(v)+'<input name='+n+' maxlength=300 type='+([1,6].includes(k)?'date':'text')+(k<2?' required':'')+'></label>'}).join('')}<label>${t('关联任务','Related task')}<select name=task><option value="">—</option>${rows.map(x=>'<option value="'+x.id+'">'+x.name+'</option>').join('')}</select></label>${btn('添加记录|Add record','',true)}</form>`+log.map((x,index)=>inArea(x.kind)?fold(esc(x.date)+' · '+L(types[x.kind])+' · '+esc(x.title),[x.venue,x.role,x.result,x.action,x.next,x.source].filter(Boolean).map(esc).join(' · ')+(rows.find(r=>r.id===x.task)?.name||'')+skillEvidenceForm(x,u,index)):'').join(''))
 }
 function digest(u,real,stage){
 const entries=s[u+'log']||[],h=s[u+'trend']||[]
 return lane([stageList[stage][0],t('成果 ','Outputs ')+entries.filter(v=>+v.kind<4).length,t('考核 ','Reviews ')+entries.filter(v=>v.kind==='5').length,t('培养条目自报 ','Reported rules ')+real.filter(r=>r.done).length+'/'+(real.length||'—')])+
-fold(t('自评历史与依据','Self-rating history and evidence'),t('雷达图为自评，关联材料未经校方认证。','Radar shows self-ratings. Evidence is unverified.')+h.slice(-6).map(v=>'<p>'+esc(v.date)+' · '+v.a.map((n,k)=>L(axes[k])+' '+esc(n||'—')).join(' / ')+'</p>').join(''))}
+fold(t('自评历史与依据','Self-rating history and evidence'),t('原六项无证据自评历史，仅供回顾，不进入证据关联图；其维度定义也与新图不同。','Legacy self-rating history is for reference only and excluded from the evidence-linked chart; its dimensions differ.')+h.slice(-6).map(v=>'<p>'+esc(v.date)+' · '+v.a.map((n,k)=>L(axes[k])+' '+esc(n||'—')).join(' / ')+'</p>').join(''))}
 function rate(u,a){s[u+'trend']=[...(s[u+'trend']||[]),{date:new Date().toISOString().slice(0,10),a}];set(u+'ratings',a)}
 const axes=['理论|Theory','综合|Synthesis','方法|Methods','原创|Originality','论证|Reasoning','表达|Writing']
 let demoDash=false,lesson=0
@@ -456,9 +530,9 @@ return '<div class="route">'+stageList.map(([n],i)=>`<button aria-pressed="${i==
 }
 function board(data){
 const sample=!data&&demoDash,blank=!data&&!sample
-let {total,done,ratings,gaps,attention,dates,detail,notice,filters}=data||{total:12,done:7,ratings:sample?[4,3,4,2,3,4]:[],gaps:3,dates:sample?[-3,12,26,48,83]:[],detail:sample?t('开题评审、论文送审、答辩记录尚未完成。','Proposal review, thesis submission and defence remain open.'):t('关联适用的培养要求后，按条目核对毕业差距。','Confirm programme rules to review outstanding items.'),notice:sample?t('开题报告逾期 3 天，距下一次导师会议 12 天。','Proposal overdue by 3 days. Supervisor meeting in 12 days.'):t('保存目标日期后，这里将显示近期任务。','Save target dates to see upcoming tasks.')}
+let {total,done,ratings,gaps,attention,dates,detail,notice,filters,skillsLog}=data||{total:12,done:7,ratings:sample?[4,3,4,2,3,4]:[],gaps:3,dates:sample?[-3,12,26,48,83]:[],detail:sample?t('开题评审、论文送审、答辩记录尚未完成。','Proposal review, thesis submission and defence remain open.'):t('关联适用的培养要求后，按条目核对毕业差距。','Confirm programme rules to review outstanding items.'),notice:sample?t('开题报告逾期 3 天，距下一次导师会议 12 天。','Proposal overdue by 3 days. Supervisor meeting in 12 days.'):t('保存目标日期后，这里将显示近期任务。','Save target dates to see upcoming tasks.')}
 let pct=blank?'—':Math.round(done/total*100)+'%',buckets=[[-Infinity,-1,'逾期|Late'],[0,30,'0–30 天|0–30 d'],[31,60,'31–60 天|31–60 d'],[61,90,'61–90 天|61–90 d']],values=buckets.map(([l,r])=>dates.filter(n=>n>=l&&n<=r).length)
-return (attention||`<div class="phead"><div><b>${sample?t('示例数据 · 不计入个人记录','Example only · Not saved'):t('尚未建立个人档案','No profile yet')}</b><br>${t('在 03 保存档案后，工作台会自动汇总任务与提醒。','Save your profile in 03 to populate this dashboard.')}</div><div>${btn(sample?'退出示例|Close example':'查看示例数据|Preview example','demoDash=!demoDash;render()')}${btn('建立个人培养档案|Create profile','go(1)',true)}</div></div>`)+`<div class="charts"><article><small>01　TASKS</small><h3>${t('个人任务进度','Task completion')}</h3><div class="ring" style="--pct:${blank?'0%':pct}"><b>${pct}</b></div><center>${blank?t('等待生成任务','Awaiting tasks'):t('已完成 ','Completed ')+done+' / '+total}</center>${filters||''}</article><article><small>02　SKILLS</small><h3>${t('六维能力自评','Skills self-assessment')}</h3>${radar(ratings)}</article><article><small>03　REQUIREMENTS</small><h3>${t('毕业差距诊断','Graduation gap review')}</h3><strong style="font-size:32px;color:#986b24">${blank||gaps==null?'—':gaps}</strong>　${t('待完成的项目要求','Outstanding rules')}${detail}</article><article><small>04　DEADLINES</small><h3>${t('未来 90 天与逾期提醒','Next 90 days and overdue')}</h3>${buckets.map((v,i)=>`<div class="bar"><span>${L(v[2])}</span><div><i style="width:${100*values[i]/Math.max(1,...values)}%;background:${['#b94e42','#ba8b35','#197465','#315c7b'][i]}"></i></div><b>${blank?'—':values[i]}</b></div>`).join('')}<div>${notice}</div></article></div>`
+return (attention||`<div class="phead"><div><b>${sample?t('示例数据 · 不计入个人记录','Example only · Not saved'):t('尚未建立个人档案','No profile yet')}</b><br>${t('在 03 保存档案后，工作台会自动汇总任务与提醒。','Save your profile in 03 to populate this dashboard.')}</div><div>${btn(sample?'退出示例|Close example':'查看示例数据|Preview example','demoDash=!demoDash;render()')}${btn('建立个人培养档案|Create profile','go(1)',true)}</div></div>`)+`<div class="charts"><article><small>01　TASKS</small><h3>${t('个人任务进度','Task completion')}</h3><div class="ring" style="--pct:${blank?'0%':pct}"><b>${pct}</b></div><center>${blank?t('等待生成任务','Awaiting tasks'):t('已完成 ','Completed ')+done+' / '+total}</center>${filters||''}</article><article><small>02　SKILLS</small><h3>${sample?t('六维能力自评 · 示例','Skills self-rating · illustrative'):t('六维证据关联能力自评','Evidence-linked skills')}</h3>${sample?linkedSkillRadar(skillEvidenceAxes.map((_,i)=>({latest:{a:{level:ratings[i]}}})))+skillEvidenceAxes.map(([,label],i)=>'<div class="line">'+(i+1)+' · '+L(label)+'　'+ratings[i]+' / 5</div>').join(''):linkedSkillsCard(skillsLog||[],!blank)}</article><article><small>03　REQUIREMENTS</small><h3>${t('毕业差距诊断','Graduation gap review')}</h3><strong style="font-size:32px;color:#986b24">${blank||gaps==null?'—':gaps}</strong>　${t('待完成的项目要求','Outstanding rules')}${detail}</article><article><small>04　DEADLINES</small><h3>${t('未来 90 天与逾期提醒','Next 90 days and overdue')}</h3>${buckets.map((v,i)=>`<div class="bar"><span>${L(v[2])}</span><div><i style="width:${100*values[i]/Math.max(1,...values)}%;background:${['#b94e42','#ba8b35','#197465','#315c7b'][i]}"></i></div><b>${blank?'—':values[i]}</b></div>`).join('')}<div>${notice}</div></article></div>`
 }
 function readGuide(info){
 const q=['理论 · 解释不同理论的预测为何不同|Theory · Distinguish competing predictions','综合 · 说明冲突证据背后的样本或情境差异|Synthesis · Explain conflicting evidence in context','方法 · 论证设计选择并说明偏差来源|Methods · Defend design choices and identify bias','原创 · 指明新发现改变了什么认识|Originality · State what the findings change','论证 · 回应反例并限定结论范围|Reasoning · Address counterexamples and limits','表达 · 让读者从结论追溯到原始证据|Writing · Trace each conclusion to evidence']
@@ -470,7 +544,7 @@ function radar(a){
 let ready=axes.every((_,i)=>+a[i]>0),point=(i,r)=>[180+r*Math.sin(i*Math.PI/3),146-r*Math.cos(i*Math.PI/3)].join(' '),poly=v=>axes.map((_,i)=>point(i,v[i]*19)).join(' ')
 return `<svg role='img' aria-label='${t('六维能力雷达图','Skills radar')}' viewBox="0 0 360 292" style="max-width:430px;width:100%">${[1,2,3,4,5].map(n=>'<polygon points="'+poly(axes.map(()=>n))+'" stroke="#ced9de" fill="none"/>').join('')}${ready?'<polygon points="'+poly(a)+'" fill="#c2943844" stroke="#a57520" stroke-width="2"/>':""}${axes.map((v,i)=>'<text transform="translate('+point(i,128)+')" text-anchor="middle" font-size="12">'+L(v)+' '+(Number(a[i])||'—')+'</text>').join('')}</svg>`+(ready?"":t('在进度管理中完成六项自评后显示雷达图。','Rate all six skills in Progress to see the chart.'))}
 function more(u){
-return card(t('能力自评 · 1 需指导，3 可独立完成，5 可指导他人','Self-rating · 1 needs guidance, 3 independent, 5 can mentor'),`<form class="row" onsubmit="event.preventDefault();rate('${u}',new FormData(this).getAll('rating'))">${axes.map((v,i)=>'<label>'+L(v)+'<select name=rating>'+['',1,2,3,4,5].map(n=>'<option value="'+n+'" '+(s[u+'ratings']?.[i]==n?'selected':'')+'>'+(n||'—')+'</option>').join('')+'</select></label>').join('')}${btn('保存自评|Save ratings','',true)}</form>`)}
+return card(t('旧版自评（不计入证据图） · 1 需指导，3 可独立完成，5 可指导他人','Legacy ratings (excluded from evidence chart) · 1 needs guidance, 3 independent, 5 can mentor'),`<form class="row" onsubmit="event.preventDefault();rate('${u}',new FormData(this).getAll('rating'))">${axes.map((v,i)=>'<label>'+L(v)+'<select name=rating>'+['',1,2,3,4,5].map(n=>'<option value="'+n+'" '+(s[u+'ratings']?.[i]==n?'selected':'')+'>'+(n||'—')+'</option>').join('')+'</select></label>').join('')}${btn('保存自评|Save ratings','',true)}</form>`)}
 function own(u){
 return `<form class="row" onsubmit="event.preventDefault();if(this.goal.value.trim()){bucket='all';set('${u}own',[...(s['${u}own']||[]),{key:Date.now(),name:this.goal.value.trim()}])}"><label>${t('个人目标','Personal goal')}<input name=goal required maxlength=120></label>${btn('新增目标|Add goal','',true)}</form>`}
 function hubView(i,d,nav,form){
@@ -513,7 +587,7 @@ function hubView(i,d,nav,form){
  const overview=card(t('培养规则与来源','Programme rules'),m.message+' '+(url?ref(url):'')+'<ol>'+items.map(x=>'<li>'+L(Array.isArray(x)?x[0]:x)+(Array.isArray(x)?' · '+x[1]:'')+'</li>').join('')+'</ol>'+acceptance+(status?'':t('已生成阶段建议，请先向学院索取对应手册。','Stage guidance is available. Request your specific handbook.')))
  const baseUI=nav+profile
  const action=btn('更新任务|Update tasks',"bucket='all';go(1)",true)
- if(tab===3)return baseUI+digest(uid,real,stage)+board({total:records.length,done:count,ratings:s[uid+'ratings']||[],gaps:approved?gap.length:null,dates:unresolved.map(x=>x.days).concat((s[uid+'log']||[]).filter(v=>v.next).map(v=>dayNo(v.next)-now)),detail:audit,attention:'<div class="phead"><div><b>'+L(stageList[stage][0])+' · '+t('下一步','Next step')+'</b>'+(next?line(next):t('任务清单已完成','Checklist complete'))+'</div>'+action+'</div>',notice:[...late,...soon,...(s[uid+'log']||[]).filter(v=>v.next&&dayNo(v.next)-now<=90).map(v=>({name:esc(v.action||v.title),date:v.next,days:dayNo(v.next)-now,a:{},custom:true}))].sort((a,b)=>a.days-b.days).slice(0,6).map(line).join('')||t('暂无近期日期。在任务中设置个人目标日期。','Set target dates in Progress.'),filters:'<div class="metrics">'+[['open','待完成|Open',unresolved.length],['soon','90 天内|90 days',soon.length],['late','逾期|Overdue',late.length]].map(([b,n,v])=>btn(v+' · '+L(n),"bucket='"+b+"';go(1)")).join('')+'</div>'})
+ if(tab===3)return baseUI+digest(uid,real,stage)+board({total:records.length,done:count,ratings:s[uid+'ratings']||[],skillsLog:s[uid+'log']||[],gaps:approved?gap.length:null,dates:unresolved.map(x=>x.days).concat((s[uid+'log']||[]).filter(v=>v.next).map(v=>dayNo(v.next)-now)),detail:audit,attention:'<div class="phead"><div><b>'+L(stageList[stage][0])+' · '+t('下一步','Next step')+'</b>'+(next?line(next):t('任务清单已完成','Checklist complete'))+'</div>'+action+'</div>',notice:[...late,...soon,...(s[uid+'log']||[]).filter(v=>v.next&&dayNo(v.next)-now<=90).map(v=>({name:esc(v.action||v.title),date:v.next,days:dayNo(v.next)-now,a:{},custom:true}))].sort((a,b)=>a.days-b.days).slice(0,6).map(line).join('')||t('暂无近期日期。在任务中设置个人目标日期。','Set target dates in Progress.'),filters:'<div class="metrics">'+[['open','待完成|Open',unresolved.length],['soon','90 天内|90 days',soon.length],['late','逾期|Overdue',late.length]].map(([b,n,v])=>btn(v+' · '+L(n),"bucket='"+b+"';go(1)")).join('')+'</div>'})
  if(tab===0)return baseUI+handbook(m,d,i)
  const tasks=({all:records,open:unresolved,soon,late,done:records.filter(x=>x.done),rules:real})[bucket]
  const controls=['all','open','soon','late','done','rules'].map((b,j)=>btn(['全部|All','待完成|Open','90 天内|90 days','逾期|Overdue','已完成|Complete','项目条目|Programme'][j],"bucket='"+b+"';render()",bucket===b)).join('')
