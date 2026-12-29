@@ -100,30 +100,121 @@ async function start(){
    const r=await fetch(endpoint,{cache:'no-store'})
    if(r.ok){
     let d=await r.json()
-    if(!d.owner||!Number.isInteger(d.rev)||!d.state)throw Error()
-    owner=d.owner;rev=d.rev;s=d.state;statusMsg('已连接个人账号','Account connected')
+    if(!d.owner||!Number.isSafeInteger(d.rev)||d.rev<0||!d.state||typeof d.state!=='object'||Array.isArray(d.state))throw Error()
+    owner=d.owner;rev=d.rev;s=d.state;baseline=cloneState(s);queued=cloneState(s);lastVisible=cloneState(s);statusMsg('已连接个人账号','Account connected')
    }else if(r.status!==401)throw Error()
   }catch{blocked=true;statusMsg('无法读取账号，修改仅在本页有效。请重新加载。','Account unavailable. Changes are temporary. Reload to retry.')}
  }
- if(!owner&&!blocked)try{s=JSON.parse(localStorage.getItem(key)||'{}')}catch{temp=true}
+ if(!owner&&!blocked)try{const local=JSON.parse(localStorage.getItem(key)||'{}');if(!local||typeof local!=='object'||Array.isArray(local))throw Error();s=local}catch{temp=true;blocked=true;statusMsg('旧记录格式异常，已暂停覆盖','Unrecognized local data. Writes paused.')}
  if(screenName==='compare'&&q.has('add')){cmpAdd(+q.get('add'));history.replaceState(null,'',location.pathname)}
  render()
 }
+let lastVisible={},sessionChanged=false
+let baseline={},queued={},editing=false,reading=false,failed=false
+const cloneState=x=>JSON.parse(JSON.stringify(x))
+const sameState=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+function reconcile(base,mine,theirs){
+ const out=cloneState(theirs)
+ for(const k of new Set([...Object.keys(base),...Object.keys(mine)])){
+  if(sameState(base[k],mine[k])||sameState(mine[k],theirs[k]))continue
+  if(!sameState(base[k],theirs[k])){
+   const old=base[k]??[],a=mine[k],b=theirs[k]
+   if(!/^(p2_.*(log|trend|own|feedback|grad|papers|exams))$/.test(k)||![old,a,b].every(Array.isArray)||![a,b].every(v=>sameState(v.slice(0,old.length),old)))throw Error('collision')
+   const add=a.slice(old.length).filter(v=>!b.slice(old.length).some(z=>sameState(z,v)))
+   if(k.endsWith('own')&&add.some(v=>b.some(z=>v.key===z.key)))throw Error('collision')
+   out[k]=b.concat(add)
+  }else if(Object.hasOwn(mine,k))Object.defineProperty(out,k,{value:mine[k],enumerable:true,writable:true,configurable:true})
+  else delete out[k]
+ }
+ return out
+}
+async function remoteState(){
+ const r=await fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(15000)})
+ if(!r.ok)throw Error(r.status===401?'account':'network')
+ const v=await r.json()
+ if(v.owner!==owner||!Number.isSafeInteger(v.rev)||v.rev<rev||!v.state||typeof v.state!=='object'||Array.isArray(v.state))throw Error('account')
+ return v
+}
+function handleSyncError(e){
+ failed=true
+ if(e.message==='account')blocked=true,sessionChanged=true
+ statusMsg(e.message==='account'?'账号已切换或失效，请先备份并重新登录':e.message==='collision'?'同一记录有不同修改，已暂停写入。请备份本页后刷新核对。':e.message==='size'?'超出同步容量，请备份并精简记录':'未同步，联网后点击重试',e.message==='collision'?'Conflicting edits. Back up and reload to compare.':e.message==='account'?'Session changed. Back up and sign in again.':'Not synced. Back up or retry.')
+}
+function backupLocal(){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.download='PhDSteps-local.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+async function refreshAccount(manual=false){
+ if(!owner||pending||blocked||reading)return
+ if(failed){if(manual)save();return}
+ if(editing){if(manual)statusMsg('请先保存当前表单','Save this form first');return}
+ reading=true
+ const old=rev
+ try{
+ const d=await remoteState()
+ if(rev!==old||pending||editing||failed)return
+ if(d.rev>rev){rev=d.rev;s=d.state;baseline=cloneState(s);queued=cloneState(s);lastVisible=cloneState(s);render()}
+ statusMsg('已同步 · 版本 '+rev,'Synced · Revision '+rev)
+ }catch(e){if(e.message==='account')handleSyncError(e);else statusMsg('暂时无法刷新，请重试','Refresh unavailable. Retry later.')}
+ finally{reading=false}
+}
+addEventListener('input',e=>{if(e.target.form)editing=true})
+addEventListener('focus',()=>refreshAccount())
+addEventListener('online',()=>refreshAccount())
+setInterval(()=>{if(!document.hidden)refreshAccount()},60000)
 function save(){
+ editing=false
  if(owner&&!blocked){
-  const state=JSON.stringify(s);pending++
-  statusMsg('同步中…','Saving…')
-  queue=queue.then(async()=>{
-   if(blocked)return
-   const r=await fetch(endpoint,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({owner,rev,state:JSON.parse(state)})})
-   if(!r.ok)throw Error()
-   rev=(await r.json()).rev
-  }).catch(()=>{blocked=true;statusMsg('未同步。请复制本页修改，再刷新核对账号及其他设备的记录。','Not saved. Copy edits before reloading to check account and changes on other devices.')}).finally(()=>{if(!--pending&&!blocked)statusMsg('已同步到个人账号','Saved to account')})
+ const desired=cloneState(s),previous=queued
+ queued=desired;pending++
+ statusMsg('同步中…','Saving…')
+ queue=queue.then(async()=>{
+ if(blocked)return
+ let target=reconcile(previous,desired,baseline)
+ for(let n=0;n<3;n++){
+ const r=await fetch(endpoint,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({owner,rev,state:target}),signal:AbortSignal.timeout(15000)})
+ if(r.status===409){
+ const d=await remoteState()
+ target=reconcile(baseline,target,d.state)
+ rev=d.rev;baseline=cloneState(d.state)
+ continue
+ }
+ if(!r.ok)throw Error(r.status===413?'size':r.status===401?'account':'network')
+ const next=(await r.json()).rev
+ if(next!==rev+1)throw Error('network')
+ rev=next;lastVisible=cloneState(desired);baseline=target;failed=false
+ if(pending===1){
+ const merged=!sameState(desired,target)
+ s=cloneState(target);queued=cloneState(target);lastVisible=cloneState(target)
+ if(merged&&!editing)render()
+ }
+ return
+ }
+ throw Error('collision')
+ }).catch(e=>{blocked=true;handleSyncError(e)}).finally(()=>{
+ if(--pending===0){
+ if(!failed)statusMsg('已同步到个人账号 · '+rev,'Saved to account · '+rev)
+ else if(!sessionChanged){blocked=false;queued=cloneState(lastVisible)}
+ }
+ })
  }else if(!blocked)try{localStorage.setItem(key,JSON.stringify(s))}catch{temp=true;statusMsg('仅本页有效','Session only')}
  render()
 }
-addEventListener('beforeunload',e=>{if(pending||blocked&&owner){e.preventDefault();e.returnValue=true}})
+
+
+
+
+
+
+
+
+
+
+
+
+
+addEventListener('beforeunload',e=>{if(pending||failed||blocked&&owner){e.preventDefault();e.returnValue=true}})
 addEventListener('pageshow',e=>{if(cloud&&e.persisted)location.reload()})
+addEventListener('hashchange',()=>{editing=false})
 function set(k,v){s[k]=v;save()}
 function toggle(k,x){let a=s[k]||[];set(k,a.includes(x)?a.filter(v=>v!==x):[...a,x])}
 const strip=(names,idx,fn='go')=>'<div class="strip">'+names.map((v,i)=>btn(v,fn+'('+i+')',i===idx)).join('')+'</div>'
@@ -197,7 +288,11 @@ const tracks=[
  [33,'工商管理学院|School of Business and Management','管理学|Management','商学院,business school,sbm','管理,mgmt'],
  [10,'计算机学院|School of Computing','信息系统|Information Systems','计算学院,soc,computing','is,信息系统学'],
  ...['管理学|Management','会计学|Accounting','金融学|Finance'].map(x=>[null,'管理学院|School of Management',x,'som,管理学学院',x.split('|')[0].slice(0,-1)]),
- [null,'商学研究生院|Graduate School of Business','商业研究|Business','gsb,商学研究院,商学研究所','商学,business research']
+ [null,'商学研究生院|Graduate School of Business','商业研究|Business','gsb,商学研究院,商学研究所','商学,business research'],
+ [33,'理学院|School of Science','化学|Chemistry','化学系,Department of Chemistry,SSCI','chem'],
+ [33,'理学院|School of Science','物理学|Physics','物理系,Department of Physics,SSCI','phys,物理'],
+ [33,'工商管理学院|School of Business and Management','经济学|Economics','经济学系,Department of Economics,SBM','econ,经济'],
+ [33,'理学院|School of Science','数学|Mathematics','数学系,Department of Mathematics,SSCI','math,maths']
 ]
 const norm=v=>String(v??'').normalize('NFKC').toLowerCase().replace(/[.\s·-]/g,'')
 const choices=i=>i<0?[]:tracks.map((x,j)=>j).filter(j=>tracks[j][0]===null?i===2:schoolData[i][0]===tracks[j][0]&&/Hong Kong University of Science|National University of Singapore/.test(schoolData[i][1]))
@@ -225,23 +320,28 @@ function previewRules(f){
 }
 function matchRules(i,d){
  const j=identify(i,d),y=+d.year,mode=+d.mode||0
- const yearOK=Number.isInteger(y)&&y>=1900&&y<=new Date().getFullYear()
+ const yearOK=Number.isInteger(y)&&y>=1900&&y<=new Date().getFullYear()&&(!d.admission||[y,y+1].includes(+String(d.admission).slice(0,4)))
  const start=d.admission||'',sy=+start.slice(0,4)
  let url='',items=[],status=0,months=0
  if(j!==undefined&&yearOK){
  const viva='完成博士论文陈述与口头答辩|Present and orally defend the doctoral thesis'
- if(j<=1&&[2024,2025,2026].includes(y)){
+ if(j>=7&&j<=10&&[2024,2025,2026].includes(y)){
+ const code=['CHEM','PHYS','ECON','MATH'][j-7]
+ url='https://prog-crs.hkust.edu.hk/pgprog/'+y+'-'+String(y+1).slice(-2)+'/mphil-phd-'+code.toLowerCase()
+ status=2
+ items=[['修满最低学分，学分转移及豁免以校方批准为准|Minimum credits including approved transfers or exemptions',j<9?12:36],j===8?'入学后两年内通过系资格考试|Pass the departmental qualifying exam within two years':'按院系规定通过资格考试|Pass the departmental qualifying examination',(j===8?'资格考试通过后注册 PHYS 7990|Register for PHYS 7990 after passing the qualifying exam':'注册 '+code+' 7990|Register for '+code+' 7990'),viva]
+ }else if(j<=1&&[2024,2025,2026].includes(y)){
  url='https://prog-crs.hkust.edu.hk/pgprog/'+y+'-'+String(y+1).slice(-2)+'/mphil-phd-'+(j?'mgmt':'cse')
  status=2
  if(j===0){
  months=y<2026?22:mode===1?18:mode===2?36:0
  items=[['修满课程学分（含获批认定）|Meet coursework credits including approved recognition',16],'两个学期内完成 COMP 6911 与 6912|Complete COMP 6911 and 6912 in two terms',months?t('入学后 '+months+' 个月内通过资格考试，最多两次','Pass QE within '+months+' months, at most two attempts'): '资格考试 · 全日制 18 个月，非全日制 36 个月，最多两次|QE within 18 months full-time or 36 months part-time, two attempts maximum',...(y<2026?['提交开题报告并公开口试|Submit and publicly defend the proposal']:[]),viva]
  }else items=[['达到最低课程学分，另核对导师增修要求|Meet minimum credits and check additional supervisor requirements',36],'通过资格考试，按入学路径核对时限|Pass QE and check timing by admission route',viva]
- }else if(j===2&&mode!==2&&y>=2018&&(y>2018||start>='2018-08-01')){
+ }else if(j===2&&mode!==2&&y>=2018&&(start?start>='2018-08-01':y>2018)){
  status=mode===1?2:1;months=18;url='https://www.comp.nus.edu.sg/programmes/pg/phdis/'
  items=[['基础课五选四，累计学分|Foundation units across four of five courses',16],['选修学分|Elective units',24],['其中 6000 级选修学分|Of those, level 6000 elective units',16],['其中计算机学院选修学分|Of those, Computing elective units',8],'入学后 18 个月内通过资格考试，最多两次|Pass QE within 18 months, two attempts maximum','完成开题|Complete the thesis proposal','提交前报告|Give the pre-submission presentation',viva]
  }else if(j>=3&&j<=5){
- status=1;url=guides[2][1]
+ status=1;url='https://som.usm.my/index.php/academic-2/2015-06-15-08-08-37/phd'
  items=['参加研究生研讨会并报告进度|Attend the colloquium and report progress',mode===1?'最低修读期内全程驻校|Reside throughout the minimum candidature period':mode===2?'每年满足 15 天驻校要求|Complete 15 days of residence per year':'核对就读方式与驻校要求|Check residence requirements by mode','提交研究计划并通过学院开题答辩|Submit and defend the proposal before the school committee','完成并提交学位论文，参加最终口试|Submit the thesis and attend the final viva']
  }else if(j===6&&y===2026){
  url='https://gsb.usm.my/wp-content/uploads/2026/04/PhD-Handbook-13-April-2026.pdf';status=1
@@ -283,7 +383,7 @@ let hits=rules.filter(v=>re.test(v))
 return fold('<small>0'+(k+1)+'</small>　'+L(n)+' · '+(hits.length||t('待核实','Check')),hits.map(v=>'<p>'+v+' '+doc+'</p>').join('')+'<p>'+t('建议核对材料 · ','Evidence to check · ')+L(proof)+'</p>')
 }).join('')
 const note=t('以下为核对框架。条目为校方资料摘要，未收录的要求及先后关系请向学院核实。','Verification framework. Check missing terms and sequencing with the faculty.')
-const versions=j<=1?[2024,2025,2026].map(year=>{
+const versions=(j<=1||j>=7)?[2024,2025,2026].map(year=>{
 let r=matchRules(i,{...d,year,admission:''});return r.url?fold(year+' / '+(year+1)+' '+(year===y?t('当前届别','Selected cohort'):''),r.items.map(x=>'<p>'+L(Array.isArray(x)?x[0]:x)+'</p>').join('')+ref(r.url)):''}).join(''):t('暂无其他已收录版本','No other editions indexed')
 const guide=card(t('培养制度与考核','Programme rules'),lane(['注册|Registration','修课|Study','考核|Review','研究|Research'])+note+refs+fold(t('届别版本对照','Compare editions'),versions)+doc)
 const grad=card(t('毕业条件与审核路径','Award and examination'),lane(['学业与成果核验|Eligibility','提交与评审|Examination','答辩与修改|Defence','归档与授位|Award'])+note+
@@ -375,8 +475,13 @@ function own(u){
 return `<form class="row" onsubmit="event.preventDefault();if(this.goal.value.trim()){bucket='all';set('${u}own',[...(s['${u}own']||[]),{key:Date.now(),name:this.goal.value.trim()}])}"><label>${t('个人目标','Personal goal')}<input name=goal required maxlength=120></label>${btn('新增目标|Add goal','',true)}</form>`}
 function hubView(i,d,nav,form){
  let m=matchRules(i,d),{j,y,status,items,url}=m
- const identity=[i,j??[d.faculty,d.field,d.degree].map(norm),y,d.mode||0]
- const uid='p2_'+encodeURIComponent(JSON.stringify(identity)).replaceAll("'",'%27')
+ const raw=[d.faculty,d.field,d.degree].map(norm)
+ const makeKey=parts=>'p2_'+encodeURIComponent(JSON.stringify(parts)).replaceAll("'",'%27')
+ const active=j??raw
+ const prefix=makeKey([i,active,y,d.mode||0])
+ const previousKeys=[...new Set([i,String(i)])].flatMap(idx=>[d.mode||0,String(d.mode||0),Number(d.mode||0)].flatMap(mode=>[active,raw].map(id=>makeKey([idx,id,y,mode]))))
+ const uid=[prefix,...previousKeys].find(k=>Object.keys(s).some(x=>x.startsWith(k)))||prefix
+
  const stage=s[uid+'phase']??0
  const approved=status===2||status===1&&s[uid+'ok']
  const today=new Date(),now=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000
@@ -451,7 +556,7 @@ function personal(i,d){
  const points=[
  [[0,1],[2],[3],[4]],[[0],[1],[],[2]],[[0,1,2,3],[4,5],[6],[7]],...Array(3).fill([[1],[2],[0],[3]]),[[0,1],[2,3],[4,5],[]]
  ]
- const track=j===0&&m.y>=2026?[[0,1],[2],[],[3]]:points[j]
+ const track=j>=7?[[0],[1],[2],[3]]:j===0&&m.y>=2026?[[0,1],[2],[],[3]]:points[j]
  const field=norm(p.field)
  const lens=/金融|finance/.test(field)?'说明风险度量、时间窗口与识别假设|Justify risk measures, windows and identification':/会计|accounting/.test(field)?'核对会计口径变化与样本可比性|Check reporting changes and comparability':/管理|management|business|商业/.test(field)?'区分个人与组织层面的机制，说明替代解释与适用情境|Distinguish individual and organisational mechanisms and test alternatives':/计算机|computer|信息系统|information systems/.test(field)?'明确对照基线、评价指标和可复现条件|Specify baselines, evaluation metrics and reproducibility':/教育|education/.test(field)?'区分教师与学校层级，说明证据适用的教育情境|Separate teacher and school levels and define context':'说明本学科的证据标准与原创贡献|Clarify disciplinary evidence and original contribution'
  const tips=['核对学分认定和注册要求，整理成绩单。|Check credit recognition and keep a transcript.','准备研究计划和考核证明，与导师核对评审时间。|Prepare the proposal and confirm review dates.','保留研究日志、阶段报告与成果证明。|Keep a research log, progress reports and output evidence.','核对送审资格，准备论文版本与答辩修改记录。|Check submission eligibility and record corrections.']
@@ -460,7 +565,7 @@ function personal(i,d){
 }
 
 function development(){
- let i=s.school??(s.progress0?0:-1),d=s['profile'+i],k='progress'+i
+ let i=Number(s.school??(s.progress0?0:-1)),d=s['profile'+i],k='progress'+i
  const landing=false;if(!location.hash&&!owner)tab=2
  const nav='<div class="modules">'+[2,0,1,3].map((v,j)=>{const [z,e]=['全球博士培养方案库|Global Doctoral Programme Database','个人博士培养指南|Personal PhD Development Guide','博士进度管理|PhD Progress Management','博士成长工作台|PhD Development Dashboard'][j].split('|');return `<button aria-current="${!landing&&tab===v}" onclick="go(${v})"><b>0${j+1}</b>${en()?e:z+'<small>'+e+'</small>'}</button>`}).join('')+'</div>'+(en()?'':'<p style="letter-spacing:1px;font-weight:600;color:#946b28">'+['Personal PhD Development Guide','PhD Progress Management','Global Doctoral Programme Database','PhD Development Dashboard'][tab]+'</p>')
  if(tab===0)return nav+personal(i,d)
@@ -525,7 +630,7 @@ function downloadCV(){let a=document.createElement('a');a.download='CV.txt';a.hr
 function render(){
 let kind=screenName,txt={career:'从真实履历中认识不同职业，选择下一步行动。|Explore real career moves and decide what to do next.',development:'了解培养要求，找到本阶段的任务和学术标准。|Find your milestones, academic expectations and next steps.',compare:'对照项目公开摘要。缺失字段须回到校方原文核实。|Compare published summaries. Verify missing details at the source.',calendar:'牛津教育学博士试点 · 时间以英国校方通知为准。|Oxford Education pilot · check official deadlines.',materials:'逐项准备材料，按意向项目保存进度。|Track documents separately for each shortlisted program.',resources:'课程、评阅和研究工具|Courses, reviews and research tools'}
 let app=['compare','calendar','materials'].includes(kind)
-root.innerHTML='<div class="banner"><small>PHDSTEPS　 /　 '+(app?'APPLICATIONS':kind.toUpperCase())+'</small><h1>'+heading[+en()]+'</h1><p>'+L(txt[kind])+'</p></div><p>'+'<span id="syncLabel">'+statusLine()+'</span> '+(!cloud?link('进入账号同步版|Open synced version','https://phdsteps.phdguide.workers.dev/'+screenName+'.html'+location.search):'')+'</p>'+(app?link('博士项目库|PhD Programs','/apply.html')+link('意向学校对比|PhD University Comparison','/compare.html')+link('申请时间表|Global PhD Application Timeline','/calendar.html')+link('材料中心|PhD Application Materials Center','/materials.html'):'')+({development,career,compare,materials,calendar:()=>strip(['全部日期|All dates','个人日历|My calendar'],tab)+search('dates','国家、学校或学科|Country, institution or field','cal(this.value)'),resources:()=>link('文献综述学习中心|Literature Review Learning Center','/academy.html')+link('学术评阅|Academic review','/academy.html#review')+link('科研工具|Research tools','/#plan:tools')}[kind])()
+root.innerHTML='<div class="banner"><small>PHDSTEPS　 /　 '+(app?'APPLICATIONS':kind.toUpperCase())+'</small><h1>'+heading[+en()]+'</h1><p>'+L(txt[kind])+'</p></div><p>'+'<span id="syncLabel">'+statusLine()+'</span> '+(owner?btn('同步 / 重试|Sync / Retry','refreshAccount(true)')+btn('备份本页记录|Back up records','backupLocal()'):!cloud?link('进入账号同步版|Open synced version','https://phdsteps.phdguide.workers.dev/'+screenName+'.html'+location.search+location.hash):'')+'</p>'+(app?link('博士项目库|PhD Programs','/apply.html')+link('意向学校对比|PhD University Comparison','/compare.html')+link('申请时间表|Global PhD Application Timeline','/calendar.html')+link('材料中心|PhD Application Materials Center','/materials.html'):'')+({development,career,compare,materials,calendar:()=>strip(['全部日期|All dates','个人日历|My calendar'],tab)+search('dates','国家、学校或学科|Country, institution or field','cal(this.value)'),resources:()=>link('文献综述学习中心|Literature Review Learning Center','/academy.html')+link('学术评阅|Academic review','/academy.html#review')+link('科研工具|Research tools','/#plan:tools')}[kind])()
 if(kind==='compare')findP('')
 if(kind==='calendar')cal()
 if(kind==='career'&&tab===1)jobList('')
@@ -576,7 +681,7 @@ function narrowSchool(v){
  let box=document.querySelector('#schoolList'),words=v.toLowerCase().trim().split(/\s+/),n=0
  for(const opt of box.options){const i=+opt.value
  opt.hidden=!words.every(w=>JSON.stringify([guides[i][0],scope[i],schoolData[i]]).toLowerCase().includes(w))
- if(!opt.hidden)n++}
+ if(!opt.hidden&&opt.value!=='')n++}
  document.querySelector('#schoolCount').textContent=n+' / 200'
 }
 function schoolPicker(){
