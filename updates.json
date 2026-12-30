@@ -4108,6 +4108,14 @@
    ]
   ]
  },
+ "computing.smu.edu.sg/phd/online-application": {
+  "checked": "2026-12-30",
+  "excerpt": null,
+  "hash": "fe0157906278eba6cef24d1b07c8fea855c8146df7d1e798f31743ebc38f8b62",
+  "manual_review": true,
+  "ok": true,
+  "review": []
+ },
  "crawford.anu.edu.au/pogo/phd-policy-and-governance": {
   "checked": "2026-12-26",
   "excerpt": null,
@@ -4253,7 +4261,7 @@
  },
  "cscience.skku.edu/eng_cscience/faculty_math.do?mode=download&sqProfessor=&sqProfessorAttach=2985": {
   "attempt": "2026-12-30",
-  "error": "robots_TimeoutError",
+  "error": "robots_HTTP_503",
   "ok": false
  },
  "datasciences.utoronto.ca/search-ds-programs/": {
@@ -4976,6 +4984,14 @@
   "ok": true,
   "review": []
  },
+ "econ.utah.edu/phd-program/phd-admissions.php": {
+  "checked": "2026-12-30",
+  "excerpt": "the application deadline of January 15, 2027.",
+  "hash": "5281570ae6a022db7f46502e01d96b0e4965c95bb3163a7e36218f83c378eda7",
+  "manual_review": true,
+  "ok": true,
+  "review": []
+ },
  "ed.psu.edu/academics/departments/department-education-policy-studies/education-policy-and-leadership": {
   "checked": "2026-12-26",
   "excerpt": null,
@@ -5207,6 +5223,14 @@
    ]
   ]
  },
+ "education.uoregon.edu/csse/apply": {
+  "checked": "2026-12-30",
+  "excerpt": "Application opens: September 15, 2026, and close January 15, 2027.",
+  "hash": "7733f53249d2db68b5a19c6ab71b2a2b738f297a6be8f3e34c90a179a18b8090",
+  "manual_review": true,
+  "ok": true,
+  "review": []
+ },
  "ehe.osu.edu/educational-research-policy-and-practice-phd": {
   "checked": "2026-12-26",
   "excerpt": null,
@@ -5272,6 +5296,14 @@
   "checked": "2026-12-26",
   "excerpt": null,
   "hash": "f4a5d2dd1338513d47e433162cf2baa5b23aed5cf6367613414e3ac0803da35c",
+  "ok": true,
+  "review": []
+ },
+ "english.ucas.ac.cn/index.php/admission/international-students/financial-aid/6825-cas-anso-scholarship-2027-call-for-applications-to-study-at-ucas": {
+  "checked": "2026-12-30",
+  "excerpt": "Deadline for Applicants and Referees: 28th February 2027 (Beijing Time)",
+  "hash": "77a1add02fae617aa43a22aeb3c0ead9ca70c716a1e99f9b6a8f36bc93ece846",
+  "manual_review": true,
   "ok": true,
   "review": []
  },
@@ -5672,6 +5704,14 @@
     "grad.uchicago.edu/faculty-award-for-excellence-in-graduate-teaching-and-mentoring/"
    ]
   ]
+ },
+ "gradsch.hku.hk/prospective_students/application/application_period": {
+  "checked": "2026-12-30",
+  "excerpt": null,
+  "hash": "3d7bdce27e5b21371cb61463d6ec777f95062b19585ccd2d3df6912c174c4768",
+  "manual_review": true,
+  "ok": true,
+  "review": []
  },
  "gradsch.hku.hk/prospective_students/fees_scholarships_and_financial_support/hong_kong_phd_fellowship_scheme": {
   "checked": "2026-12-30",
@@ -6596,7 +6636,7 @@
  },
  "ice.skku.edu/eng_enc/systems_intro.do": {
   "attempt": "2026-12-30",
-  "error": "robots_TimeoutError",
+  "error": "robots_HTTP_503",
   "ok": false
  },
  "iczu.zju.edu.cn/_upload/article/files/2b/3b/e20929be480ba21faedb2a0198ed/8d00a6ca-b5f1-49de-8317-5e44cb7a2f73.pdf": {
@@ -6951,6 +6991,11 @@
   "hash": "59684abd1880cd9ee31782fc958d6983d7fb79fbc3599aa752fb9955ab994f0b",
   "ok": true,
   "review": []
+ },
+ "le.ac.uk/study/research-degrees/funded-opportunities/china-scholarship-council": {
+  "attempt": "2026-12-30",
+  "error": "robots_HTTP_403",
+  "ok": false
  },
  "lifesciencesphd.unige.ch/?trk=public_post_main-feed-card_reshare-text": {
   "attempt": "2026-12-30",
@@ -7440,6 +7485,14 @@
    ]
   ]
  },
+ "pa.fiu.edu/programs/graduate-programs/phd-in-public-affairs/index.html": {
+  "checked": "2026-12-30",
+  "excerpt": "Fall 2027 Application Deadlines:",
+  "hash": "53b294e66c523648fe1023b506d53f78cc8789e3d51bf3fb3b1067c89cdff97b",
+  "manual_review": true,
+  "ok": true,
+  "review": []
+ },
  "pa.win.tue.nl/dsc-e-nwo-graduate-program/": {
   "checked": "2026-12-26",
   "excerpt": null,
@@ -7638,6 +7691,22 @@
     "ph.ucsd.edu/phd/public-health/index.html"
    ]
   ]
+ },
+ "phd.leeds.ac.uk/funding/472-china-scholarship-council-university-of-leeds-scholarships-2027": {
+  "checked": "2026-12-30",
+  "excerpt": null,
+  "hash": "3bb1e95300c9cbc66bb3f2cc44d812b87b0bdd0c411cb7b9fb8234bcd67b9165",
+  "manual_review": true,
+  "ok": true,
+  "review": []
+ },
+ "phd.pages.ista.ac.at/phd-application-admission/": {
+  "checked": "2026-12-30",
+  "excerpt": "Application deadline: January 8, 2027",
+  "hash": "4b8d1e0efac969e8f9f4c17c2d013333a9d282a2ee0bea76d0ca522d75afc770",
+  "manual_review": true,
+  "ok": true,
+  "review": []
  },
  "phd.tech.au.dk/for-applicants/apply-here/saeropslag/phd-in-physical-ai-for-adaptive-robot-manipulation": {
   "checked": "2026-12-26",
@@ -8666,6 +8735,11 @@
    ]
   ]
  },
+ "rotman.utoronto.ca/programs/phd-program/": {
+  "attempt": "2026-12-30",
+  "error": "robots_disallow",
+  "ok": false
+ },
  "rsidea.whu.edu.cn/e-enroll.html": {
   "attempt": "2026-12-30",
   "error": "robots_HTTP_444",
@@ -8674,6 +8748,11 @@
  "sap-dev.mit.edu/overview": {
   "attempt": "2026-12-30",
   "error": "robots_disallow",
+  "ok": false
+ },
+ "scholarships.unimelb.edu.au/awards/china-scholarship-council-university-of-melbourne-phd-scholarship": {
+  "attempt": "2026-12-30",
+  "error": "robots_HTTP_403",
   "ok": false
  },
  "scholarships.unimelb.edu.au/awards/graduate-research-scholarships": {
@@ -8691,6 +8770,14 @@
   "excerpt": null,
   "hash": "066baa860d42c7a7d176bfbbe637250e4b8d4be27c366d819ecaab20723f1827",
   "ok": false
+ },
+ "scholarships.uq.edu.au/csc": {
+  "checked": "2026-12-30",
+  "excerpt": null,
+  "hash": "29e5345f1429e85b5d7d9aa43083b46e226ef3e26328bff3f0893e88ddd43690",
+  "manual_review": true,
+  "ok": true,
+  "review": []
  },
  "scholarships.uq.edu.au/scholarship/graduate-school-scholarships-uqgss-%E2%80%93-includes-rtp": {
   "checked": "2026-12-30",
@@ -9182,6 +9269,14 @@
    ]
   ]
  },
+ "sspb.rice.edu/phd-program/apply": {
+  "checked": "2026-12-30",
+  "excerpt": null,
+  "hash": "93060a2db020788c91a90c75a34c2af7b1d4331d3b864845898a02fced865e65",
+  "manual_review": true,
+  "ok": true,
+  "review": []
+ },
  "steinhardt.nyu.edu/degree/phd-communicative-sciences-and-disorders/how-apply": {
   "checked": "2026-12-26",
   "excerpt": null,
@@ -9247,6 +9342,11 @@
     "steinhardt.nyu.edu/admissions/paying-your-education/doctoral/funding-packages-full-time-phd-students"
    ]
   ]
+ },
+ "stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf": {
+  "attempt": "2026-12-30",
+  "error": "HTTP_404",
+  "ok": false
  },
  "stt.natsci.msu.edu/graduate-programs/prospective-students/phd-in-statistics.aspx": {
   "checked": "2026-12-26",
@@ -14264,6 +14364,14 @@
   "ok": true,
   "review": []
  },
+ "www.campusfrance.org/en/france-excellence-eiffel-scholarship-program": {
+  "checked": "2026-12-30",
+  "excerpt": "Deadline for the reception of applications by Campus France: January 6, 2027 included .",
+  "hash": "3ddf9aafe4fb4edf8ebde526995446194923ae4689f705af2485ab75fcb9a51f",
+  "manual_review": true,
+  "ok": true,
+  "review": []
+ },
  "www.cardiff.ac.uk/study/postgraduate/subjects/business-full-time-programmes": {
   "attempt": "2026-12-30",
   "error": "robots_HTTP_403",
@@ -14527,6 +14635,14 @@
    ]
   ]
  },
+ "www.comp.nus.edu.sg/programmes/pg/phdis/application/": {
+  "checked": "2026-12-30",
+  "excerpt": null,
+  "hash": "8264756a56138f243306a52b2b1e26ebc4baa0997bb0d345aa401b0946d4fc5d",
+  "manual_review": true,
+  "ok": true,
+  "review": []
+ },
  "www.compute.dtu.dk/education/phd-school": {
   "checked": "2026-12-26",
   "excerpt": null,
@@ -14624,6 +14740,14 @@
   "manual_review": true,
   "ok": true,
   "previous_error": "HTTP_404",
+  "review": []
+ },
+ "www.cse.cuhk.edu.hk/admission/mphil-phd/regular-admission/": {
+  "checked": "2026-12-30",
+  "excerpt": null,
+  "hash": "cb37bd4136559a4a1214394d97cf3e8d8ad705c3964452634dbf444eb15b96b9",
+  "manual_review": true,
+  "ok": true,
   "review": []
  },
  "www.csie.ntu.edu.tw/en/Admission/admiss5": {
@@ -15195,6 +15319,14 @@
    ]
   ]
  },
+ "www.epfl.ch/education/phd/edic-computer-and-communication-sciences/": {
+  "checked": "2026-12-30",
+  "excerpt": null,
+  "hash": "ce84af2dd6533eb70ecf4dccefb256c3e23ce8ce1725aece59ef6aafd833408b",
+  "manual_review": true,
+  "ok": true,
+  "review": []
+ },
  "www.epfl.ch/education/phd/edic-computer-and-communication-sciences/en/edic-computer-and-communication-sciences/": {
   "checked": "2026-12-26",
   "excerpt": null,
@@ -15604,6 +15736,14 @@
     "www.epfl.ch/education/phd/edrs-robotics-control-and-intelligent-systems/edrs-robotics-control-and-intelligent-systems/edrs-phd-student-representatives/"
    ]
   ]
+ },
+ "www.eui.eu/en/services/academic-service/doctoral-programme": {
+  "checked": "2026-12-30",
+  "excerpt": null,
+  "hash": "79e151592df890bb4b0e8567b0c796e5d01b133b22bba4190fba40083feec33d",
+  "manual_review": true,
+  "ok": true,
+  "review": []
  },
  "www.eur.nl/en/erim/phd-education": {
   "checked": "2026-12-26",
@@ -30708,6 +30848,14 @@
    ]
   ]
  },
+ "www.kcl.ac.uk/study/funding/funding-opportunities/london-interdisciplinary-social-science-doctoral-training-partnership-liss-dtp": {
+  "checked": "2026-12-30",
+  "excerpt": "Annual tax-free stipend of approximately £23,805 (2026/27 rate)",
+  "hash": "9b7c09a825b79ecfedf1e5f139e471046483eb101ee4a67c2a84a7b991516f76",
+  "manual_review": true,
+  "ok": true,
+  "review": []
+ },
  "www.kcl.ac.uk/study/postgraduate-research/areas/computer-science-research-mphil-phd/how-to-apply": {
   "checked": "2026-12-26",
   "excerpt": null,
@@ -31306,6 +31454,15 @@
   "ok": true,
   "review": []
  },
+ "www.ln.edu.hk/rpg/f/upload/116981/MPhil_PhD%20Poster.pdf": {
+  "changed": "2026-12-30",
+  "checked": "2026-12-30",
+  "format": "PDF",
+  "hash": "9146ab82a2eef7a5242030bf5e19cfeeea933c130c47c99d1fbe25287ff8890c",
+  "manual_review": true,
+  "ok": true,
+  "review": []
+ },
  "www.lse.ac.uk/media-and-communications/study/secure/phd-programmes": {
   "checked": "2026-12-26",
   "excerpt": null,
@@ -31835,6 +31992,11 @@
   "hash": "ab2fe4a8fe3b069088ee51a91a756718982c06a25b2173e2788c29354a940c1c",
   "ok": true,
   "review": []
+ },
+ "www.monash.edu/graduate-research/study/apply": {
+  "attempt": "2026-12-30",
+  "error": "robots_HTTP_403",
+  "ok": false
  },
  "www.monash.edu/study/courses/find-a-course/education-0079": {
   "attempt": "2026-12-30",
@@ -32735,6 +32897,14 @@
    ]
   ]
  },
+ "www.postgraduate.study.cam.ac.uk/funding?ucam-ref=global-header": {
+  "checked": "2026-12-30",
+  "excerpt": "For 2027/28 entry, the main University funding deadlines are:",
+  "hash": "5f4a1e40d4d7465f7ab6463c595af9538381530a711e1e0c5566019c4559763a",
+  "manual_review": true,
+  "ok": true,
+  "review": []
+ },
  "www.purdue.edu/treasurer/finance/bursar-office/tuition/purdue-online-tuition-and-fees-2026-2027/college-of-education/": {
   "checked": "2026-12-26",
   "excerpt": null,
@@ -33472,6 +33642,14 @@
   "ok": true,
   "review": []
  },
+ "www.sgpp.arizona.edu/phd-government-public-policy/apply": {
+  "checked": "2026-12-30",
+  "excerpt": "Application Deadline: January 5, 2027",
+  "hash": "5716f9766d415f855be314abbab37ab1169788d46aa4bf13a0b15456822b7d9a",
+  "manual_review": true,
+  "ok": true,
+  "review": []
+ },
  "www.sgs.utoronto.ca/programs/english/": {
   "checked": "2026-12-26",
   "excerpt": null,
@@ -33691,6 +33869,14 @@
     "www.su.se/english/divisions/department-of-computer-and-systems-sciences/news/articles/2026-02-18-a-strong-phd-community-benefits-everyone"
    ]
   ]
+ },
+ "www.sutd.edu.sg/programme-listing/sutd-phd-programme/application": {
+  "checked": "2026-12-30",
+  "excerpt": null,
+  "hash": "2c8e3cc7e9b424e81f8f03aaba3516aaa742d6882e5087b340eb9569aca5d965",
+  "manual_review": true,
+  "ok": true,
+  "review": []
  },
  "www.sydney.edu.au/courses/courses/pr/doctor-of-philosophy-business0.html": {
   "checked": "2026-12-26",
@@ -35194,6 +35380,14 @@
    ]
   ]
  },
+ "www.umass.edu/education/academics/international-education-phd/admissions": {
+  "checked": "2026-12-30",
+  "excerpt": null,
+  "hash": "d4f6a0b37845e1536595d71b5cb24a8e976a581a8d6db4297e452318de78535f",
+  "manual_review": true,
+  "ok": true,
+  "review": []
+ },
  "www.unibo.it/en/study/phd-professional-masters-specialisation-schools-and-other-programmes/phd/2026-2027/computer-science-and-engineering-1": {
   "checked": "2026-12-26",
   "excerpt": "Application deadline: Oct 08, 2026 at 11:59 PM (Expired)",
@@ -35955,6 +36149,14 @@
    ]
   ]
  },
+ "www.unsw.edu.au/research/hdr/application/hdr-calendar-and-deadlines": {
+  "checked": "2026-12-30",
+  "excerpt": null,
+  "hash": "3ceecfc53aa6df7547a0f2c8362983f880ec9e4d454edf0eea49215c459984e4",
+  "manual_review": true,
+  "ok": true,
+  "review": []
+ },
  "www.unsw.edu.au/research/hdr/scholarships/main-funding-schemes": {
   "checked": "2026-12-30",
   "excerpt": null,
@@ -36168,6 +36370,11 @@
   "hash": "068aa41604e41d3522bb5fb1c00383862a55ea200407fd83d434962fe51869cd",
   "ok": true,
   "review": []
+ },
+ "www.wgtn.ac.nz/scholarships/current/wellington-doctoral-scholarships": {
+  "attempt": "2026-12-30",
+  "error": "robots_HTTP_403",
+  "ok": false
  },
  "www.wur.nl/en/show/virtual-open-day-huji.htm": {
   "attempt": "2026-12-30",
