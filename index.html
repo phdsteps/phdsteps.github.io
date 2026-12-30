@@ -255,6 +255,46 @@ const root=document.querySelector('#insights'),board=root.querySelector('#daily'
 <h3>Where Can a PhD Take You? <small>一个博士学位，可以通往怎样的人生？</small></h3><div class="paths"><a href="/career.html"><i class="art"></i><b>学术与研究 · Academia & Research ↗</b><small><span class="zh">高校教职、博士后、研究机构</span><span class="eng">Faculty, postdocs and research institutes</span></small></a><a href="/career.html"><i class="art"></i><b>企业与咨询 · Industry & Consulting ↗</b><small><span class="zh">企业研发、管理咨询、数据分析</span><span class="eng">R&D, consulting and analytics</span></small></a><a href="/career.html"><i class="art"></i><b>公共与国际组织 · Public & International ↗</b><small><span class="zh">公共政策、政府部门、国际组织</span><span class="eng">Policy, government and international organisations</span></small></a></div><div class="letter"><h2><span class="zh">写给每一位博士生的一封信</span><span class="eng">A Letter to Every PhD Student</span></h2><p><span class="zh">如果你正在读这封信，也许你正走在一段并不容易的旅程中。</span><span class="eng">Perhaps you have spent weeks on a single question or revised a paper countless times.</span></p><details><summary><span class="zh">阅读与收起全文</span><span class="eng">Toggle full letter</span> ↓</summary><small>02　/　A LETTER TO EVERY PHD STUDENT</small><div class="zh"><h2>写给每一位博士生的一封信</h2><p>亲爱的博士生：</p><p>如果你正在读这封信，也许你正走在一段并不容易的旅程中。</p><p>你可能曾经为一个研究问题反复思考，为一篇论文修改无数次，也可能在漫长的研究过程中怀疑过自己的能力，甚至不止一次地问自己：这样的坚持究竟有没有意义？</p><p>博士研究从来不只是知识的积累。它也是一段学习独立思考、面对不确定性、接受失败并重新出发的过程。</p><p>我们知道，学术道路并不总是顺利。你可能缺少资源、缺少指导，也可能在某些时刻感到孤独。</p><p>PhDSteps 希望成为这段旅程中的一个支持者。在这里，你可以寻找机会、获得研究资源、学习学术方法，也可以与来自不同地方的研究者交流经验。</p><p>我们无法替你完成研究，也无法保证每一段努力都会得到预期的结果。但我们希望，让你在需要的时候，能够找到有价值的信息、工具和同行者。</p><p>请不要因为暂时没有成果，就否定自己走过的路。</p></div>
 <div class="eng"><h2>A Letter to Every PhD Student</h2><p>Dear doctoral student,</p><p>Perhaps you have spent weeks on a single question, revised a paper countless times or wondered whether the work is worth it.</p><p>As you learn to think independently, you also learn to live with uncertainty, accept setbacks and begin again. At times you may lack guidance, resources or simply someone who understands.</p><p>We hope PhDSteps helps you find opportunities, study research methods and exchange ideas with people around the world. We cannot do your research for you or promise a particular outcome. We can help you find information, tools and company along the way.</p><p>Please do not let a stretch without visible results erase the value of the work you have done.</p></div>
 <p><em>Your journey matters. Your research matters. And so do you.</em></p><p class="zh">愿你始终保有好奇心，也保有继续探索的勇气。</p><p class="eng">May you keep your curiosity and the courage to explore.</p><p>PhDSteps Team</p></details></div></section></main>
+<div id="psBusiness"></div>
+<script>
+;(()=>{
+const host=document.getElementById('psBusiness'),root=host.attachShadow({mode:'open'}),mail='phdpaper@outlook.com'
+root.innerHTML=`<style>
+:host{display:block;background:#102941;color:#fff;border-top:3px solid #cfac68;text-align:left;font:16px/1.65 system-ui}
+*{box-sizing:border-box}section{max-width:1160px;margin:auto;display:grid;grid-template-columns:3fr 2fr;padding:52px 5%;gap:6%;align-items:center}
+small{color:#e0c183;letter-spacing:3px;font-weight:bold}h2{font:normal 36px/1.25 Georgia,serif;margin:12px 0}p{margin:8px 0;color:#e2e9ee;max-width:48ch}
+aside{border-left:1px solid #b69d68;padding-left:10%}a{color:#ffe0a3;overflow-wrap:anywhere}button,input,select,textarea{font:inherit;border:1px solid #bec8ce;border-radius:6px;padding:9px 14px;color:#102941;background:white}
+button{cursor:pointer;background:#e7ca90;border-color:#e7ca90;font-weight:600;margin:8px 5px 0 0}button:hover{filter:brightness(.94)}aside button+button{background:transparent;color:white}dialog{width:min(92vw,550px);max-height:88dvh;padding:24px;border:none;border-radius:12px;color:#102941}dialog::backdrop{background:#051426bc}
+input,select,textarea{display:block;width:100%;margin:3px 0 10px}output{display:block;color:#754210}form small{letter-spacing:0;color:#475d6d}dialog h2{font-size:25px}
+@media(max-width:720px){section{display:block;padding:32px 6%}aside{margin-top:18px;padding:16px 0 0;border:0;border-top:1px solid #b69d68}}
+</style><section><div><small>PHDSTEPS　/　CONTACT</small><h2 data-t="商务合作|Business enquiries"></h2><p data-t="欢迎高校、研究团队、企业和个人联系我们，一起探讨招生、招聘、内容共创或品牌合作。|We welcome enquiries from universities, researchers, businesses and individuals about recruitment, editorial projects and brand partnerships."></p></div>
+<aside><strong>Ms Yan</strong><br><a href="mailto:${mail}">${mail} ↗</a><br><button data-t="在线留言|Send an enquiry"></button><button data-t="复制邮箱|Copy email"></button></aside></section>
+<dialog aria-labelledby="title"><button style="float:right;margin:0" aria-label="关闭 Close" type=button>×</button><h2 id=title data-t="商务留言|Business enquiry"></h2><form>
+<label><span data-t="姓名 *|Name *"></span><input required name=name maxlength=90></label>
+<label><span data-t="机构|Organisation"></span><input name=org maxlength=160></label>
+<label><span data-t="邮箱 *|Email *"></span><input required type=email name=email maxlength=254></label>
+<label><span data-t="电话、微信或 WhatsApp|Phone, WeChat or WhatsApp"></span><input name=contact maxlength=120></label>
+<label><span data-t="合作类型 *|Partnership type *"></span><select required name=kind><option value="" data-t="请选择|Select"></option>${['高校科研 · Academic','企业招聘 · Hiring','品牌推广 · Advertising','学术资源 · Resources','媒体内容 · Media','投资战略 · Strategic','其他 · Other'].map(k=>'<option>'+k+'</option>').join('')}</select></label>
+<input name=website hidden tabindex=-1 autocomplete=off style="display:none">
+<label><span data-t="留言 *|Message *"></span><textarea rows=4 required name=message maxlength=3000></textarea></label>
+<small data-t="信息将保存并通过邮件通知负责跟进的团队，仅用于处理合作咨询。请勿提交敏感信息。|Your details will be stored and emailed to our team to handle this enquiry. Please omit sensitive information."></small><br>
+<button data-t="提交留言|Submit enquiry"></button></form><output role=status></output></dialog>`
+const $=s=>root.querySelector(s),t=s=>s.split('|')[document.documentElement.lang.startsWith('en')?1:0],sync=()=>root.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t))
+sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+const d=$('dialog'),f=$('form'),out=$('output'),b=$('form button')
+$('aside button').onclick=()=>{f.hidden=false;out.textContent='';d.showModal()}
+$('dialog button').onclick=()=>d.close()
+$('aside button+button').onclick=async e=>{const el=e.currentTarget;try{await navigator.clipboard.writeText(mail);el.textContent=t('已复制|Copied');setTimeout(sync,2000)}catch{prompt(t('复制邮箱|Copy email'),mail)}}
+f.onsubmit=async e=>{
+e.preventDefault();if(b.disabled)return;b.disabled=true;out.textContent=t('发送中…|Sending…')
+try{const r=await fetch('https://phdsteps.phdguide.workers.dev/api/business',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f))),signal:AbortSignal.timeout(20000)})
+if(r.status===201&&(await r.json()).id){f.reset();f.hidden=true;out.textContent=t('感谢您的留言，我们已收到您的合作咨询。|Thank you. We’ve received your enquiry.')}
+else if(r.status===429)out.textContent=t('提交过于频繁，请稍后重试。|Too many requests. Please try later.')
+else throw Error()
+}catch{out.textContent=t('未确认提交，请检查内容或直接发邮件至 |Submission unconfirmed. Check your details or email ')+mail}finally{b.disabled=false}
+}
+})()
+</script>
 <footer>© PhDSteps · <a style="color:inherit" href="https://phdsteps.phdguide.workers.dev/legacy">原站与旧版个人记录 / Legacy records</a></footer>
 <style>#space{position:fixed;inset:0;z-index:999;background:white;height:100vh;height:100dvh;display:flex;flex-direction:column}#space[hidden]{display:none}#space iframe{flex:1;min-height:0;width:100%;border:none}#space div{padding:8px 4%;background:#f1f5f7}#wait{padding:10px 4%}#space a{color:#21576a;font-size:14px}</style>
 <style>
