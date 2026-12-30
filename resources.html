@@ -113,36 +113,265 @@ const cloud=location.hostname==='phdsteps.phdguide.workers.dev',endpoint='/api/w
 let owner,rev,pending=0,blocked=false,queue=Promise.resolve(),notice=''
 function statusLine(){return notice||t('仅保存在此浏览器 · 登录后可同步新记录','Local only · sign in to sync new records')}
 function statusMsg(z,e){notice=t(z,e);let el=document.getElementById('syncLabel');if(el)el.textContent=notice}
+let psPort,psWindow
+const centralOrigin='https://phdsteps.phdguide.workers.dev'
+function psRelay(){
+ const home='https://phdsteps.github.io'
+ if(!opener||top!==self)return
+ const parentWindow=opener
+ const note=document.createElement('p'),button=document.createElement('button')
+ document.body.replaceChildren(note,button)
+ note.textContent='允许国内站在当前页面读取和保存你的个人工作区？请保持此窗口打开。 Allow the domestic site to read and save this workspace? Keep this window open.'
+ button.textContent='允许连接 / Allow connection'
+ button.onclick=async()=>{
+  button.disabled=true
+  try{
+   const res=await fetch(endpoint,{cache:'no-store'})
+   if(res.status===401){note.textContent='请在国际站登录后重试。 Sign in first.';const a=document.createElement('a');a.href='/#account';a.target='_blank';a.rel='noopener';a.textContent='登录 / Sign in';note.append(a);button.disabled=false;return}
+   if(!res.ok)throw Error()
+   const first=await res.json()
+   if(!first.owner)throw Error()
+   const c=new MessageChannel()
+   c.port1.onmessage=async e=>{
+    const {id,body}=e.data
+    try{
+     if(body&&JSON.parse(body).owner!==first.owner)throw Error()
+     const r=await fetch(endpoint,body?{method:'PUT',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(12000)}:{cache:'no-store',signal:AbortSignal.timeout(12000)})
+     const data=await r.json()
+     if(!body&&data.owner!==first.owner){c.port1.postMessage({id,status:401});return}
+     c.port1.postMessage({id,status:r.status,data})
+    }catch{c.port1.postMessage({id,status:503})}
+   }
+   parentWindow.postMessage('phdsteps-connect-v3',home,[c.port2])
+   note.textContent='已连接，请返回国内站。 Connected. Return to the domestic tab.'
+   button.textContent='断开 / Disconnect';button.disabled=false;button.onclick=()=>{c.port1.postMessage({end:true});c.port1.close();window.close()}
+  }catch{button.disabled=false;note.textContent='请重试 / Retry'}
+ }
+}
+function psRequest(path,opts){
+ if(cloud)return fetch(path,opts)
+ return new Promise((resolve,reject)=>{
+  if(!psPort||psWindow.closed)return reject(Error('account'))
+  const id=crypto.randomUUID()
+  const finish=()=>{clearTimeout(timer);psPort.removeEventListener('message',receive)}
+  const receive=e=>{if(e.data.id===id){finish();resolve(Response.json(e.data.data||{},{status:e.data.status}))}}
+  const timer=setTimeout(()=>{finish();reject(Error('network'))},15000)
+  psPort.addEventListener('message',receive)
+  psPort.postMessage({id,body:opts.body})
+ })
+}
+function psHistory(bar,action){
+ action(t('合并本机历史','Merge local history'),async()=>{
+  if(pending||blocked||editing||psSyncFailed||reading)return alert(t('请先完成编辑和同步','Finish editing and syncing first'))
+  try{
+   const local=JSON.parse(localStorage.getItem(key)||'{}')
+   if(!local||typeof local!=='object'||Array.isArray(local))throw Error()
+   const next=cloneState(s)
+   let count=0,skip=0
+   for(const [k,v] of Object.entries(local)){
+    if(k in Object.prototype||k==='prototype')continue
+    if(!Object.hasOwn(next,k)){next[k]=v;count++}
+    else if(!sameState(v,next[k]))skip++
+   }
+   if(!count)return alert(t('无新增记录。保留本机冲突项 ','Nothing new. Local conflicts retained: ')+skip)
+   if(new TextEncoder().encode(JSON.stringify({owner,rev,state:next})).length>400000)throw Error()
+   if(confirm(t('仅导入属于你自己的记录。新增分组 ','Import only your own records. New groups: ')+count+t('，冲突跳过 ','; conflicts skipped: ')+skip+t('。保留本机原件。继续？','; local originals retained. Continue?'))){s=next;save()}
+  }catch{alert(t('无法合并，请检查数据和大小','Check local data and size'))}
+ })
+}
+
 async function start(){
+ if(cloud&&location.hash==='#ps-relay-v3'){psRelay();return}
+ const url=new URL(location.href)
+ const domestic=url.hostname==='phdsteps.github.io'
+ const bar=document.createElement('div')
+ bar.style.cssText='padding:10px 5%;background:#f9f5ec;color:#10243a;font-size:14px;overflow-wrap:anywhere'
+ const anchor=document.querySelector('.ps')
+ if(anchor)anchor.after(bar);else document.body.prepend(bar)
+ function action(label,fn){const el=document.createElement('button');el.type='button';el.textContent=label;el.onclick=fn;bar.append(' ',el)}
+ if(domestic){
+  bar.textContent=t('本机模式。连接后可选择合并历史。','Local mode. Connect to optionally merge history.')
+  action(t('使用账号同步','Use account sync'),()=>{
+   if(editing)return alert(t('请先保存表单','Save the form first'))
+   psWindow=window.open(centralOrigin+'/career.html#ps-relay-v3','_blank','popup,width=520,height=450')
+   if(!psWindow)alert(t('请允许弹窗','Allow popups'))
+  })
+  addEventListener('message',async e=>{
+   if(psPort||!psWindow||e.origin!==centralOrigin||e.source!==psWindow||e.data!=='phdsteps-connect-v3'||!e.ports[0])return
+   psPort=e.ports[0]
+   psPort.onmessage=ev=>{if(ev.data.end&&owner)handleSyncError(Error('account'))}
+   try{
+    const res=await psRequest(endpoint,{})
+    if(!res.ok||editing)throw Error()
+    const d=await res.json()
+    if(!d.owner||!Number.isSafeInteger(d.rev)||!d.state||typeof d.state!=='object'||Array.isArray(d.state))throw Error()
+    owner=d.owner;rev=d.rev;s=d.state;baseline=cloneState(s);queued=cloneState(s);lastVisible=cloneState(s)
+    bar.textContent=t('已连接账号，保持授权窗口打开','Connected. Keep the authorization window open.')
+    action(t('刷新同步','Refresh sync'),()=>refreshAccount(true))
+    psHistory(bar,action)
+    statusMsg('已连接个人账号','Account connected');render()
+    const watch=setInterval(()=>{if(psWindow.closed||sessionChanged){clearInterval(watch);if(!sessionChanged)handleSyncError(Error('account'))}},1000)
+   }catch{psPort.close();psPort=null;alert(t('未连接，请保存编辑后重试','Not connected. Save edits and retry'))}
+  })
+  action(t('备份本机记录','Export local records'),()=>backupLocal())
+ }
+
  if(cloud){
   try{
    const r=await fetch(endpoint,{cache:'no-store'})
    if(r.ok){
     let d=await r.json()
     if(!d.owner||!Number.isSafeInteger(d.rev)||d.rev<0||!d.state||typeof d.state!=='object'||Array.isArray(d.state))throw Error()
-    owner=d.owner;rev=d.rev;s=d.state;statusMsg('已连接个人账号','Account connected')
+    owner=d.owner;rev=d.rev;s=d.state;baseline=cloneState(s);queued=cloneState(s);lastVisible=cloneState(s);statusMsg('已连接个人账号','Account connected')
    }else if(r.status!==401)throw Error()
   }catch{blocked=true;statusMsg('无法读取账号，修改仅在本页有效。请重新加载。','Account unavailable. Changes are temporary. Reload to retry.')}
  }
  if(!owner&&!blocked)try{const local=JSON.parse(localStorage.getItem(key)||'{}');if(!local||typeof local!=='object'||Array.isArray(local))throw Error();s=local}catch{temp=true;blocked=true;statusMsg('旧记录格式异常，已暂停覆盖','Unrecognized local data. Writes paused.')}
+ if(cloud){
+  bar.textContent=blocked?notice:owner?t('已连接账号','Account connected'):t('访客模式','Guest mode')
+  if(!owner)action(t('登录后返回并刷新','Sign in, then return and refresh'),()=>window.open('/#account','_blank','noopener'))
+  else {action(t('刷新同步','Refresh sync'),()=>refreshAccount(true));psHistory(bar,action)}
+  action(t('国内站本机模式','Local mode on domestic site'),()=>{const u=new URL(url.pathname+url.search+url.hash,'https://phdsteps.github.io');u.searchParams.set('psLocal','1');location.assign(u.href)})
+  for(const el of document.querySelectorAll('a[href="/#account"]'))if(owner)el.textContent=t('个人中心','My account')
+ }
  if(screenName==='compare'&&q.has('add')){cmpAdd(+q.get('add'));history.replaceState(null,'',location.pathname)}
  render()
 }
+let lastVisible={},sessionChanged=false
+let baseline={},queued={},editing=false,reading=false,psSyncFailed=false
+const cloneState=x=>JSON.parse(JSON.stringify(x))
+const sameState=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+function reconcile(base,mine,theirs){
+ const out=cloneState(theirs)
+ for(const k of new Set([...Object.keys(base),...Object.keys(mine)])){
+  if(sameState(base[k],mine[k])||sameState(mine[k],theirs[k]))continue
+  if(!sameState(base[k],theirs[k])){
+   const old=base[k]??[],a=mine[k],b=theirs[k]
+   if(!/^(p2_.*(log|trend|own|feedback|grad|papers|exams))$/.test(k)||![old,a,b].every(Array.isArray)||![a,b].every(v=>sameState(v.slice(0,old.length),old)))throw Error('collision')
+   const add=a.slice(old.length).filter(v=>!b.slice(old.length).some(z=>sameState(z,v)))
+   if(k.endsWith('own')&&add.some(v=>b.some(z=>v.key===z.key)))throw Error('collision')
+   out[k]=b.concat(add)
+  }else if(Object.hasOwn(mine,k))Object.defineProperty(out,k,{value:mine[k],enumerable:true,writable:true,configurable:true})
+  else delete out[k]
+ }
+ return out
+}
+async function remoteState(){
+ const r=await psRequest(endpoint,{cache:'no-store',signal:AbortSignal.timeout(15000)})
+ if(!r.ok)throw Error(r.status===401?'account':'network')
+ const v=await r.json()
+ if(v.owner!==owner||!Number.isSafeInteger(v.rev)||v.rev<rev||!v.state||typeof v.state!=='object'||Array.isArray(v.state))throw Error('account')
+ return v
+}
+function handleSyncError(e){
+ psSyncFailed=true
+ if(e.message==='account'){
+ blocked=true;sessionChanged=true
+ document.body.replaceChildren()
+ const warn=document.createElement('p')
+ warn.textContent=t('登录已失效或账号已切换，已隐藏个人内容。请重新打开页面。','Your session changed. Personal content is hidden. Reopen this page.')
+ const reset=document.createElement('button')
+ reset.textContent=t('重新加载','Reload')
+ reset.onclick=()=>{if(!confirm(t("重新加载会丢弃尚未同步的修改，继续吗？","Reload and discard unsynced edits?")))return;pending=0;psSyncFailed=false;owner=null;location.reload()}
+ const login=document.createElement('button')
+ login.textContent=t('在新窗口登录原账号','Sign in to original account')
+ login.onclick=()=>window.open('/#account','_blank','noopener')
+ const recover=document.createElement('button')
+ recover.textContent=t('核对原账号并导出工作区','Verify original account and export workspace')
+ recover.onclick=async()=>{
+  recover.disabled=true
+  try{
+   const current=await remoteState()
+   if(!owner||current.owner!==owner)throw Error('account')
+   backupLocal()
+   warn.textContent=t('已请求下载。请确认文件保存后再刷新。','Check your download before reloading.')
+  }catch{
+   warn.textContent=t('不能确认原账号，未导出。请登录原账号后重试。','Original account not verified. No export. Sign in again.')
+  }finally{recover.disabled=false}
+ }
+ document.body.append(warn,login,recover,reset)
+}
+ statusMsg(e.message==='account'?'账号已切换或失效，请先备份并重新登录':e.message==='collision'?'同一记录有不同修改，已暂停写入。请备份本页后刷新核对。':e.message==='size'?'超出同步容量，请备份并精简记录':'未同步，联网后点击重试',e.message==='collision'?'Conflicting edits. Back up and reload to compare.':e.message==='account'?'Session changed. Back up and sign in again.':'Not synced. Back up or retry.')
+}
+function backupLocal(){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.download='PhDSteps-local.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+async function refreshAccount(manual=false){
+ if(!owner||blocked||reading)return
+ if(pending||editing||psSyncFailed){
+  if(!manual){try{await remoteState()}catch(e){if(e.message==='account')handleSyncError(e)}return}
+  if(pending)return
+ }
+ if(psSyncFailed){if(manual)save();return}
+ if(editing){if(manual)statusMsg('请先保存当前表单','Save this form first');return}
+ reading=true
+ const old=rev
+ try{
+ const d=await remoteState()
+ if(rev!==old||pending||editing||psSyncFailed)return
+ if(d.rev>rev){rev=d.rev;s=d.state;baseline=cloneState(s);queued=cloneState(s);lastVisible=cloneState(s);render()}
+ statusMsg('已同步 · 版本 '+rev,'Synced · Revision '+rev)
+ }catch(e){if(e.message==='account')handleSyncError(e);else statusMsg('暂时无法刷新，请重试','Refresh unavailable. Retry later.')}
+ finally{reading=false}
+}
+addEventListener('input',e=>{if(e.target.form)editing=true})
+addEventListener('focus',()=>refreshAccount())
+addEventListener('online',()=>refreshAccount())
+setInterval(()=>{if(!document.hidden)refreshAccount()},60000)
 function save(){
+ editing=false
  if(owner&&!blocked){
-  const state=JSON.stringify(s);pending++
-  statusMsg('同步中…','Saving…')
-  queue=queue.then(async()=>{
-   if(blocked)return
-   const r=await fetch(endpoint,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({owner,rev,state:JSON.parse(state)})})
-   if(!r.ok)throw Error()
-   rev=(await r.json()).rev
-  }).catch(()=>{blocked=true;statusMsg('未同步。请复制本页修改，再刷新核对账号及其他设备的记录。','Not saved. Copy edits before reloading to check account and changes on other devices.')}).finally(()=>{if(!--pending&&!blocked)statusMsg('已同步到个人账号','Saved to account')})
+ const desired=cloneState(s),previous=queued
+ queued=desired;pending++
+ statusMsg('同步中…','Saving…')
+ queue=queue.then(async()=>{
+ if(blocked)return
+ let target=reconcile(previous,desired,baseline)
+ for(let n=0;n<3;n++){
+ const r=await psRequest(endpoint,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({owner,rev,state:target}),signal:AbortSignal.timeout(15000)})
+ if(r.status===409){
+ const d=await remoteState()
+ target=reconcile(baseline,target,d.state)
+ rev=d.rev;baseline=cloneState(d.state)
+ continue
+ }
+ if(!r.ok)throw Error(r.status===413?'size':r.status===401?'account':'network')
+ const next=(await r.json()).rev
+ if(next!==rev+1)throw Error('network')
+ rev=next;lastVisible=cloneState(desired);baseline=target;psSyncFailed=false
+ if(pending===1){
+ const merged=!sameState(desired,target)
+ s=cloneState(target);queued=cloneState(target);lastVisible=cloneState(target)
+ if(merged&&!editing)render()
+ }
+ return
+ }
+ throw Error('collision')
+ }).catch(e=>{blocked=true;handleSyncError(e)}).finally(()=>{
+ if(--pending===0){
+ if(!psSyncFailed)statusMsg('已同步到个人账号 · '+rev,'Saved to account · '+rev)
+ else if(!sessionChanged){blocked=false;queued=cloneState(lastVisible)}
+ }
+ })
  }else if(!blocked)try{localStorage.setItem(key,JSON.stringify(s))}catch{temp=true;statusMsg('仅本页有效','Session only')}
  render()
 }
-addEventListener('beforeunload',e=>{if(pending||blocked&&owner){e.preventDefault();e.returnValue=true}})
-addEventListener('pageshow',e=>{if(cloud&&e.persisted)location.reload()})
+
+
+
+
+
+
+
+
+
+
+
+
+
+addEventListener('beforeunload',e=>{if(pending||psSyncFailed||blocked&&owner){e.preventDefault();e.returnValue=true}})
+addEventListener('pageshow',e=>{if((cloud||psPort)&&e.persisted)location.reload()})
+addEventListener('hashchange',()=>{editing=false})
 function set(k,v){s[k]=v;save()}
 function toggle(k,x){let a=s[k]||[];set(k,a.includes(x)?a.filter(v=>v!==x):[...a,x])}
 function render(){window.refreshLibrary?.()}
