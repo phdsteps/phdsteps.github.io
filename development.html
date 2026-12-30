@@ -877,4 +877,47 @@ for(const [record,label,tasks,links] of [[[34,"Université PSL","Paris,France"],
 }
 start()
 
-</script></body></html>
+</script>
+<script id="ps-source-check">
+;(()=>{
+ const sources=new Map(Object.entries({"https://www.ncl.ac.uk/mediav8/university-regulations/files/Handbook_for_Examiners_of_Research_Degrees_2526.pdf": "https://www.ncl.ac.uk/", "https://www.exeter.ac.uk/media/universityofexeter/doctoralcollege/researcherdevelopment/documents/HUMs_Booklet.pdf": "https://www.exeter.ac.uk/", "https://www.qmul.ac.uk/doctoralcollege/media/doctoral-college/documents/doctoral-college-induction-/dc-induction-october-2024/07.10.24---13.40---HSS-The-PhD-Process---Caroline-Morris.pdf": "https://www.qmul.ac.uk/", "https://www.bath.ac.uk/publications/guidelines-for-research-examiners/attachments/guidelines-for-examiners-of-doctoral-degrees-july-2021-plus-covid-note.pdf": "https://www.bath.ac.uk/", "https://www.st-andrews.ac.uk/media/registry/postgraduate/Research_degree_examinations.pdf": "https://www.st-andrews.ac.uk/", "https://www.uu.nl/sites/default/files/aanwijzingen_en_2.pdf": "https://www.uu.nl/", "https://www.gla.ac.uk/media/Media_1116360_smxx.pdf": "https://www.gla.ac.uk/", "https://www.qmul.ac.uk/doctoralcollege/media/doctoral-college/documents/doctoral-college-induction-/dc-induction-october-2024/07.10.24---13.40---SandE-The-PhD-Process---Akram.pdf": "https://www.qmul.ac.uk/", "https://www.wur.nl/upload_mm/a/b/c/c708744a-5bf8-4040-b916-096856b3894c_2017%20Doctoral%20Degree%20Regulations.pdf": "https://www.wur.nl/", "https://www.bath.ac.uk/publications/confirmation-process-guide-for-staff/attachments/doctoral-college-confirmation-process-guide-staff-july-2019.pdf": "https://www.bath.ac.uk/", "https://www.gla.ac.uk/media/Media_1148856_smxx.pdf": "https://www.gla.ac.uk/", "https://sgs.upm.edu.my/content/final_submission_of_thesis_for_phd_and_master-40751": "https://sgs.upm.edu.my/upload/dokumen/20260408095929Postgraduate_Student_Handbook_2026_-_with_cover_compressed.pdf", "https://intra.kth.se/polopoly_fs/1.814731.1771585456%21/Checklist_defense_Doctoral_thesis_BIO-20260219.pdf": "https://intra.kth.se/", "https://www.ed.ac.uk/files/atoms/files/copsupervisorsresearchstudents.pdf": "https://www.ed.ac.uk/", "https://www.huck.psu.edu/assets/uploads/documents/Neuroscience-Handbook-2025-26-FINAL.pdf": "https://www.huck.psu.edu/", "https://chem.unc.edu/wp-content/uploads/2024/02/Graduate-Handbook-2024.pdf": "https://chem.unc.edu/", "https://writingcenter.tamu.edu/guides/resources/dissertation-defense.html": "https://www.tamu.edu/", "https://gradschool.ustc.edu.cn/static/upload/article/file/1733300056664/1733300056664-654386.pdf": "https://gradschool.ustc.edu.cn/", "https://www.ir.iitb.ac.in/sites/www.ir.iitb.ac.in/files/basicpage/ForeignStudent-Brochure2022_IR-IITB.pdf": "https://www.ir.iitb.ac.in/", "https://www.science.su.se/polopoly_fs/1.490883.1584445532%21/menu/standard/file/General%20syllabus%20for%20doctoral%20studies%20in%20Physical%20chemsitry.pdf": "https://www.science.su.se/", "https://std.design.kyushu-u.ac.jp/media/Dissertation-application-guide-1.pdf": "https://www.kyushu-u.ac.jp/en/", "https://www.kaznu.kz/content/files/pages/folder12871/%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%BA%D0%B0%20PhD.pdf": "https://www.kaznu.kz/"}).map(([s,v])=>[new URL(s).href,v]))
+ const notes=new WeakMap()
+ function check(a){
+  const url=a.href.split('#')[0], en=document.documentElement.lang.startsWith('en')
+  const last=notes.get(a)
+  if(last&&last.url===url&&last.en===en&&last.note.previousElementSibling===a)return
+  last?.note.remove()
+  if(!sources.has(url))return
+  const note=document.createElement('span')
+  note.className='ps-source-warning'
+  note.style.cssText='display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;background:#fff2ce;color:#573700;padding:3px 7px;margin:3px;border-radius:5px;font:500 14px/1.55 system-ui'
+  note.textContent=en?'404 on 2026-12-30. ':'2026-12-30 核查时返回 404。'
+  const home=sources.get(url)
+  if(home){
+   const link=document.createElement('a')
+   link.href=home;link.rel='noopener noreferrer';link.target='_blank'
+   link.style.cssText='display:inline;color:#003f66!important;background:transparent!important;text-decoration:underline;padding:0'
+   link.textContent=home.includes('Postgraduate_Student_Handbook')?(en?'2026 student handbook ↗':'2026 学生手册 ↗'):en?'Browse official site ↗':'到官网查找 ↗'
+   note.append(link)
+  }else note.append(en?'Check with the institution.':'请向发布机构核实。')
+  a.after(note);notes.set(a,{note,url,en})
+ }
+ function scan(n){
+  if(n.nodeType!==1)return
+  if(n.matches('a[href]'))check(n)
+  n.querySelectorAll('a[href]').forEach(check)
+ }
+ new MutationObserver(changes=>{
+  for(const m of changes){
+   if(m.type==='attributes')scan(m.target)
+   else {
+    for(const n of m.removedNodes)notes.get(n)?.note.remove()
+    m.addedNodes.forEach(scan)
+   }
+  }
+ }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href','lang']})
+ scan(document.body)
+})()
+
+</script>
+</body></html>

@@ -275,4 +275,47 @@ cases.push(['Jörg Burzer','2000 年工程博士|Engineering doctorate, 2000','1
 
 start()
 
-</script></body></html>
+</script>
+<script id="ps-source-check">
+;(()=>{
+ const sources=new Map(Object.entries({"https://stipendiumhungaricum.hu/wp-content/uploads/2026/12/PhD_Call_for_Applications_2027_28.pdf": "https://stipendiumhungaricum.hu/"}).map(([s,v])=>[new URL(s).href,v]))
+ const notes=new WeakMap()
+ function check(a){
+  const url=a.href.split('#')[0], en=document.documentElement.lang.startsWith('en')
+  const last=notes.get(a)
+  if(last&&last.url===url&&last.en===en&&last.note.previousElementSibling===a)return
+  last?.note.remove()
+  if(!sources.has(url))return
+  const note=document.createElement('span')
+  note.className='ps-source-warning'
+  note.style.cssText='display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;background:#fff2ce;color:#573700;padding:3px 7px;margin:3px;border-radius:5px;font:500 14px/1.55 system-ui'
+  note.textContent=en?'404 on 2026-12-30. ':'2026-12-30 核查时返回 404。'
+  const home=sources.get(url)
+  if(home){
+   const link=document.createElement('a')
+   link.href=home;link.rel='noopener noreferrer';link.target='_blank'
+   link.style.cssText='display:inline;color:#003f66!important;background:transparent!important;text-decoration:underline;padding:0'
+   link.textContent=home.includes('Postgraduate_Student_Handbook')?(en?'2026 student handbook ↗':'2026 学生手册 ↗'):en?'Browse official site ↗':'到官网查找 ↗'
+   note.append(link)
+  }else note.append(en?'Check with the institution.':'请向发布机构核实。')
+  a.after(note);notes.set(a,{note,url,en})
+ }
+ function scan(n){
+  if(n.nodeType!==1)return
+  if(n.matches('a[href]'))check(n)
+  n.querySelectorAll('a[href]').forEach(check)
+ }
+ new MutationObserver(changes=>{
+  for(const m of changes){
+   if(m.type==='attributes')scan(m.target)
+   else {
+    for(const n of m.removedNodes)notes.get(n)?.note.remove()
+    m.addedNodes.forEach(scan)
+   }
+  }
+ }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href','lang']})
+ scan(document.body)
+})()
+
+</script>
+</body></html>

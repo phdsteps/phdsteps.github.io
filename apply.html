@@ -495,3 +495,45 @@ paint()
 }})()
 })()
 </script><p style="text-align:center"><a href="https://phdsteps.phdguide.workers.dev/api/verified">已审核更新 · Verified updates</a></p><details style="text-align:center;padding:20px"><summary style="cursor:pointer">旧版申请工具与记录 · Previous application records</summary><p>请使用原来的浏览器查看本地记录。 / Use your original browser.</p><a class="go" href="https://phdsteps.phdguide.workers.dev/apply.html#compare">学校对比 · Comparison</a><a class="go" href="https://phdsteps.phdguide.workers.dev/apply.html#calendar">时间表 · Timeline</a><a class="go" href="/materials.html">材料 · Materials</a></details></html>
+<script id="ps-source-check">
+;(()=>{
+ const sources=new Map(Object.entries({"https://www.liverpool.ac.uk/courses/british-heart-foundation-multidisciplinary-phd-programme-2": "https://www.liverpool.ac.uk/", "https://www.wur.nl/nl/personen/o-lena-uvarova-phd": "https://www.wur.nl/", "https://cals.snu.ac.kr/board/notice?bbsidx=12167&bm=down&fileidx=9185": "https://cals.snu.ac.kr/", "https://nursing.snu.ac.kr/board/notice?bbsidx=144253&bm=down&fileidx=48536": "https://nursing.snu.ac.kr/", "https://biosci.snu.ac.kr/board/notice?bbsidx=25605&bm=v&page=1v": "https://biosci.snu.ac.kr/", "https://www.econ.lmu.de/en/faculty/mgse/our-ph.d.-students/interview-manuel-pannier.html": "https://www.econ.lmu.de/", "https://afaba.df.uba.ar/tag/phd/": "https://afaba.df.uba.ar/", "https://www.aim.qmul.ac.uk/apply/": "https://www.qmul.ac.uk/", "https://theory.eecs.qmul.ac.uk/phd-information/": "https://www.qmul.ac.uk/", "https://www.diag.uniroma1.it/en/phd-courses": "https://www.diag.uniroma1.it/", "https://backend.univie.ac.at/index.php?L=0%27A%3D0http&id=81653": "https://www.univie.ac.at/en/", "https://ssc-kaththeologie.univie.ac.at/en/our-programmes/religious-studies/doctoral-study-of-philosophy-in-religious-studies/": "https://www.univie.ac.at/en/", "https://dh.univie.ac.at/en/phds/": "https://dh.univie.ac.at/", "https://www.organisatiegids.universiteitleiden.nl/binaries/content/assets/ul2staff/reglementen/promotiereglementen/phd-regulations-2024-en.pdf": "https://www.universiteitleiden.nl/", "https://grad.tamu.edu/programs/computer-science-phd.html": "https://www.tamu.edu/", "https://intra.kth.se/en/forskning/doktorand/lokalt-stod-for-doktorander-1.1244653": "https://intra.kth.se/", "https://grad.tamu.edu.prod.sites-marcom.cloud.tamu.edu/programs/medical-sciences-phd.html": "https://www.tamu.edu/", "https://grad.tamu.edu/programs/computer-engineering-phd-online.html": "https://www.tamu.edu/", "https://grad.tamu.edu/programs/computer-engineering-phd.html": "https://www.tamu.edu/", "https://grad.tamu.edu/programs/educational-administration-phd.html": "https://www.tamu.edu/", "https://welcome.kaznu.kz/en/24466/": "https://welcome.kaznu.kz/", "https://grad.tamu.edu/programs/educational-psychology-phd.html": "https://www.tamu.edu/", "https://www.imperial.ac.uk/business-school/study/phd/": "", "https://grad.tamu.edu/programs/educational-human-resource-development-phd.html": "https://www.tamu.edu/", "https://grad.tamu.edu/programs/philosophy-phd.html": "https://www.tamu.edu/", "https://grad.tamu.edu.prod.sites-marcom.cloud.tamu.edu/programs/biochemistry-and-molecular-biophysics-phd.html": "https://www.tamu.edu/", "https://oskar-morgenstern-doctoral-school.univie.ac.at/phd-programs-process/": "https://oskar-morgenstern-doctoral-school.univie.ac.at/", "https://sph.tamu.edu/departments/phd-phs.html": "https://www.tamu.edu/", "https://sph.tamu.edu/departments/hb/doctoral/phd.html": "https://www.tamu.edu/", "https://welcome.kaznu.kz/en/education_programs/foreign/speciality/1356": "https://welcome.kaznu.kz/", "https://www.universiteitleiden.nl/binaries/content/assets/science/liacs-phd-positions.pdf": "https://www.universiteitleiden.nl/", "https://www.wur.nl/en/show/virtual-open-day-huji.htm": "https://www.wur.nl/"}).map(([s,v])=>[new URL(s).href,v]))
+ const notes=new WeakMap()
+ function check(a){
+  const url=a.href.split('#')[0], en=document.documentElement.lang.startsWith('en')
+  const last=notes.get(a)
+  if(last&&last.url===url&&last.en===en&&last.note.previousElementSibling===a)return
+  last?.note.remove()
+  if(!sources.has(url))return
+  const note=document.createElement('span')
+  note.className='ps-source-warning'
+  note.style.cssText='display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;background:#fff2ce;color:#573700;padding:3px 7px;margin:3px;border-radius:5px;font:500 14px/1.55 system-ui'
+  note.textContent=en?'404 on 2026-12-30. ':'2026-12-30 核查时返回 404。'
+  const home=sources.get(url)
+  if(home){
+   const link=document.createElement('a')
+   link.href=home;link.rel='noopener noreferrer';link.target='_blank'
+   link.style.cssText='display:inline;color:#003f66!important;background:transparent!important;text-decoration:underline;padding:0'
+   link.textContent=home.includes('Postgraduate_Student_Handbook')?(en?'2026 student handbook ↗':'2026 学生手册 ↗'):en?'Browse official site ↗':'到官网查找 ↗'
+   note.append(link)
+  }else note.append(en?'Check with the institution.':'请向发布机构核实。')
+  a.after(note);notes.set(a,{note,url,en})
+ }
+ function scan(n){
+  if(n.nodeType!==1)return
+  if(n.matches('a[href]'))check(n)
+  n.querySelectorAll('a[href]').forEach(check)
+ }
+ new MutationObserver(changes=>{
+  for(const m of changes){
+   if(m.type==='attributes')scan(m.target)
+   else {
+    for(const n of m.removedNodes)notes.get(n)?.note.remove()
+    m.addedNodes.forEach(scan)
+   }
+  }
+ }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href','lang']})
+ scan(document.body)
+})()
+
+</script>
