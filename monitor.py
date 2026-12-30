@@ -7,6 +7,15 @@ from pathlib import Path
 from html import unescape
 today=datetime.datetime.now(datetime.timezone.utc).date()
 REPLACEMENTS={"www.ai.hku.hk/programmes/research-based":"ai.hku.hk/index.php/programmes/research-based","handbook.uts.edu.au/courses/c02093.html":"www.uts.edu.au/courses/doctor-of-philosophy-phd-thesis-artificial-intelligence","handbook.uts.edu.au/courses/c02094.html":"www.uts.edu.au/courses/doctor-of-philosophy-phd-thesis-software-engineering","handbook.uts.edu.au/courses/c02095.html":"www.uts.edu.au/courses/doctor-of-philosophy-phd-thesis-engineering","handbook.uts.edu.au/courses/c02096.html":"www.uts.edu.au/courses/doctor-of-philosophy-phd-thesis-computer-science","www.educ.cam.ac.uk/about-us/our-people/wegerif":"faculty.educ.cam.ac.uk/about-us/our-people/wegerif","www.cs.cmu.edu/degree-type/doctoral":"www.cs.cmu.edu/education/phd/","ppgsi.each.usp.br/overview/?lang=en":"www5.each.usp.br/mestrado-e-doutorado-academico-em-sistemas-de-informacao/","www.isct.ac.jp/plugins/cms/component_download_file.php?contentsDataId=&contentsId=&fileName=School+of+Computing+Brochure&key=b8c842e4b04a3cbb8c2f2223576a1f01.pdf&pageId=3328&prevId=&type=1":"www.isct.ac.jp/en/001/about/organizations/school-of-computing"}
+
+def calendar_sources():
+ rows=json.JSONDecoder().raw_decode(Path('calendar.html').read_text().split('const datesData=',1)[1])[0]
+ if not rows:raise ValueError('Empty calendar')
+ for key,c,date,kind,title,note,url in rows:
+  parsed=urlsplit(url)
+  if parsed.scheme!='https' or not parsed.hostname or parsed.username or parsed.port:raise ValueError('Invalid calendar URL')
+  yield url[8:].split('#')[0],key,datetime.date.fromisoformat(date[:10])
+
 def sources():
  s=Path('apply.html').read_text()
  cat=json.JSONDecoder().raw_decode(s.split(',catalogue=')[1])[0]
@@ -98,6 +107,10 @@ def run():
  assert test==[['language','IELTS 7.0 overall','a.edu/list'],['programme','Science PhD','a.edu/science']]
  assert not candidates('a.edu/list','<a href="/science">Science PhD</a>',{'a.edu/science'})
  d=sources();path=Path('updates.json');data=json.loads(path.read_text()) if path.exists() else {}
+ calendar=list(calendar_sources())
+ original=set(d)
+ for u,key,deadline in calendar:
+  if deadline>=today-datetime.timedelta(days=1):d.setdefault(u,1)
  groups=collections.defaultdict(list)
  # Exercise change detection before any live reads.
  sample='<p>'+('Academic programme details '*32)+'</p><p>Application deadline 2027-01-01</p>'
@@ -135,7 +148,7 @@ def run():
   elif r.get('attempt')==str(today) and r.get('error') not in ('content_review','robots_TimeoutError','robots_ConnectionResetError','robots_RemoteDisconnected','robots_gaierror','robots_OSError','HTTP_500'):continue
   if not re.fullmatch('[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}',host) or host.endswith(('.internal','.local','.localhost')):continue
   if r.get('attempt')==str(today) and r.get('error') in ('HTTP_403','robots_HTTP_403','HTTP_404','robots_disallow','HTTP_429','robots_HTTP_429','robots_SSLCertVerificationError','redirect_review','robots_redirect_review'):continue
-  days=1 if not d[u] or not r.get('ok') else 7
+  days=1 if any(link==u and today<=end<=today+datetime.timedelta(days=30) for link,_,end in calendar) or not d[u] or not r.get('ok') else 7
   if ('/researcher/' in u or 'review' in r) and r.get('ok') and r.get('checked','')>str(today-datetime.timedelta(days=days)):continue
   if '--sample' in sys.argv and sum(map(len,groups.values()))>=5:break
   if pilot and ('/researcher/' in u or len(groups[host])>=3 or sum(map(len,groups.values()))>=80):continue
@@ -179,7 +192,7 @@ def run():
      data[u]=record;continue
     record=update(old,page,d[u],mentor)
     record.pop('manual_review',None);record.pop('format',None)
-    if effective!=u:
+    if effective!=u or u not in original:
      record['review']=[];record['manual_review']=True
     elif not mentor:record['review']=candidates(u,page,known)
     data[u]=record
@@ -189,6 +202,13 @@ def run():
  import os
  if os.getenv('GITHUB_STEP_SUMMARY'):
   with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+   print('## Application calendar · review required before deadline edits',file=out)
+   for url,key,day in calendar:
+    if day<today-datetime.timedelta(days=1):continue
+    row=data.get(url,{})
+    status='pending' if not row else 'failed' if not row.get('ok') else 'changed' if row.get('changed')==str(today) else 'checked'
+    if status!='checked' or day<=today+datetime.timedelta(days=7):
+     print('-',re.sub('[^a-zA-Z0-9_-]','',key),day,status,file=out)
    print('## PhDSteps · Official sources',file=out)
    print('PDF files read, content pending manual verification:',sum(data.get(u,{}).get('format')=='PDF' for u in d),file=out)
    errors=collections.Counter(data[u].get('error','unknown') for u in d if u in data and not data[u].get('ok'))
