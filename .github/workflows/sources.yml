@@ -85,10 +85,21 @@ jobs:
            if len(matches)!=1:raise ValueError('Ambiguous scholarship '+item['target'])
            extra.setdefault(matches[0],[]).append(item['text'])
           print('Scholarship details and unique awards:',len(awards),len(extra))
+          # Freeze only disputed awards. Never infer withdrawal from a partial feed.
+          prior_awards=json.loads(previous_awards.group(1)) if previous_awards else {}
+          disputed=[]
+          for link,notes in prior_awards.items():
+           if not set(notes).issubset(extra.get(link,[])):
+            disputed.append(link)
+            extra[link]=notes
+          if disputed:
+           import os,hashlib
+           print('::warning::Funding evidence missing. Affected awards frozen pending manual review.')
+           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as report:
+            print('### Frozen scholarships pending review:',len(disputed),file=report)
+            for link in disputed:
+             print('-',hashlib.sha256(link.encode()).hexdigest()[:12],re.sub('[^a-zA-Z0-9.-]','',link.split('://')[-1].split('/')[0]),file=report)
           s=re.sub(r'(?s)/\*approved-funds\*/.*?/\*end-approved-funds\*/\n?', '',s)
-          if previous_awards:
-           for link,notes in json.loads(previous_awards.group(1)).items():
-            if not set(notes).issubset(extra.get(link,[])):raise ValueError('Funding evidence missing. Review before removing previously approved data.')
           if extra:
            payload=json.dumps(extra,separators=(',',':')).replace('<',r'\u003c').replace('>',r'\u003e')
            marker='const collections=[progs,mentors,funds,'
@@ -145,7 +156,23 @@ jobs:
           git push origin HEAD:main
       - if: ${{ !cancelled() && (github.event_name != 'push' || contains(github.event.head_commit.message, 'monitor.py')) }}
         id: scan
-        run: python3 monitor.py
+        run: |
+          python3 monitor.py
+          python3 - <<'PYTHON'
+          import json,collections,os,datetime
+          checks=json.load(open('updates.json'))
+          errors=collections.Counter(v['error'] for v in checks.values() if v.get('error'))
+          feed=json.load(open('policy-feed.json'))
+          issues={k:v['status'] for k,v in feed['stats'].items() if v['status']!='ok'}
+          age=datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(feed['checked'])
+          if age>datetime.timedelta(hours=36):print('::warning::Policy feed overdue')
+          if issues:print('::warning::Review policy sources in summary')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+           print('### Source health',len(checks),'records,',sum(errors.values()),'exceptions',file=out)
+           print('Policy snapshot',feed['checked'],file=out)
+           for k,v in sorted(issues.items()):print('-',k,v,file=out)
+           for k,v in errors.most_common():print('-',k,v,file=out)
+          PYTHON
       - if: ${{ !cancelled() && steps.scan.outcome == 'success' }}
         run: |
           git config user.name 'github-actions[bot]'
