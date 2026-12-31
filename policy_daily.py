@@ -34,14 +34,25 @@ ZA https://www.gov.za/news/media-statements
 UK2 https://www.gov.uk/search/news-and-communications.atom?keywords=visa
 """.strip().splitlines())
 names=dict(x.split(':') for x in 'CA:加拿大 NZ:新西兰 UK:英国 NL:荷兰 SG:新加坡 HK:中国香港 EU:欧盟 KR:韩国 FR:法国 TW:中国台湾 MY:马来西亚 IS:冰岛 PL:波兰 CN:中国 ZA:南非 DK:丹麦 IE:爱尔兰 FI:芬兰 US:美国 SE:瑞典'.split())
-def region(k):return 'UK' if k in ('GB','UK2') else k
+extra={'IE2': 'https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/latest-updates/', 'DK2': 'https://uim.dk/nyhedsarkiv/', 'FI2': 'https://infofinland.fi/en/news', 'NZ2': 'https://www.beehive.govt.nz/portfolio/nationalactnew-zealand-first-coalition-government-2023-2026/immigration'}
+feeds.update(extra)
+def region(k):return k[:2] if k in extra else 'UK' if k in ('GB','UK2') else k
 def host(x):return urlsplit(x).hostname
 def valid(x,h):
  u=urlsplit(x)
  return u.scheme=='https' and u.netloc==h and not re.search(r'[\s<>\\]',x)
 def read(url):
+ import time
+ for attempt in range(3):
+  try:return once(url)
+  except requests.HTTPError as e:
+   if e.response is None or e.response.status_code not in (502,503,504) or attempt==2:raise
+  except (requests.Timeout,requests.ConnectionError) as e:
+   if attempt==2 or isinstance(e,requests.exceptions.SSLError):raise
+  time.sleep(2**attempt)
+def once(url):
  for _ in range(4):
-  with requests.get(url,headers={'User-Agent':'PhDStepsNews/1.0 (+https://phdsteps.github.io/)'},timeout=(6,14),allow_redirects=False,stream=True) as r:
+  with requests.get(url,headers={'User-Agent':'PhDStepsNews/1.0 (+https://phdsteps.github.io/)'},timeout=(12,20),allow_redirects=False,stream=True) as r:
    if r.is_redirect:
     nxt=urljoin(url,r.headers['Location'])
     if not valid(nxt,host(url)):raise ValueError('redirect')
@@ -58,7 +69,7 @@ talent=r"high.ly skilled|high.skilled|high potential individual|talent|global ta
 migration=r"express entry|skilled (?:migrant|worker|migration)|post.study work|permanent residen|blue card|long.term residen|green card|H-1B|EB-[12]|critical skills|work permit|job.seeker visa|graduate visa|residence permit for (?:work|stud)|技术移民|永久居留|工作签证|carte bleue|talent passport"
 def classify(t):
  if re.search('cumulative number|monthly data|arrest|convict|fraud|scam|smuggl|deport|tender|webinar|briefing session|speech at|tourist|arrested',t,re.I):return
- if re.search(migration,t,re.I):return 1
+ if re.search(migration+'|employment permits?\\b|arbejdstilladelse|erhvervsordning|positivlisten|beløbsordning|international arbejdskraft|green list|accredited employer work visa',t,re.I):return 1
  if re.search(talent,t,re.I) or re.search(degree,t,re.I) and re.search('visa|immigra|permit|recruit|work|residen|attract|endorse|pathway|fast.track|留学|引进|居留|签证|séjour',t,re.I):return 0
 def stamp(s):
  s=' '.join(s.split())
@@ -66,7 +77,7 @@ def stamp(s):
   s=s.replace(m,dt.date(2020,i,1).strftime('%B'))
  s=s.replace('Publié le ','')
  if not re.search(r'20\d\d',s):raise ValueError('year')
- if re.fullmatch(r'\d\d[.-]\d\d[.-]\d{4}',s):return parse(s,dayfirst=True).date().isoformat()
+ if re.fullmatch(r'\d{1,2}[.-]\d{1,2}[.-]\d{4}',s):return parse(s,dayfirst=True).date().isoformat()
  if not re.fullmatch(r'(?:\d{4}[-.]\d\d[-.]\d\d|\d{1,2}(?:st|nd|rd|th)? [A-Za-z]+ \d{4}|[A-Za-z]+ \d{1,2}(?:st|nd|rd|th)?,? \d{4})',s):raise ValueError('date')
  return parse(s).date().isoformat()
 rules={
@@ -88,7 +99,44 @@ rules={
  'IE':('a[href*="/news-and-updates/"]',3,'time.entry-date'),
  'DK':('a[href*="/News-Front-Page/"]',2,'time')}
 def text(x):return ' '.join(x.stripped_strings) if x else ''
+def supplement(k,b):
+ from urllib.parse import quote
+ soup=BeautifulSoup(b,'html.parser',from_encoding='utf-8')
+ url=extra[k]
+ if k=='IE2':
+  for a in soup.select('h1.page-header ~ h2'):
+   el=a.find_next_sibling()
+   if not el or el.name!='p':continue
+   try:d=stamp(text(el))
+   except (ValueError,OverflowError):continue
+   title=text(a)
+   yield title,url+'#:~:text='+quote(title,safe=''),d
+  return
+ sel={'FI2':'.news-content .news-title a[href]','DK2':'.results-item__text a.results-item__inner-link[href]','NZ2':'a[href*="/release/"]'}[k]
+ for a in soup.select(sel)[:100]:
+  title=text(a)
+  if k=='NZ2':
+   box=a.find_parent(['article','li']) or a.find_parent(class_='views-row')
+   if not box:continue
+   el=box.select_one('time')
+   if not el:
+    m=re.search(r'\b\d{1,2} [A-Za-z]+ 20\d\d\b',text(box))
+    if not m:continue
+    raw=m.group()
+   else:raw=el.get('datetime','')[:10] or text(el)
+  else:
+   el=a.parent.parent.select_one('time' if k=='DK2' else '.news-date')
+   if not el:continue
+   raw=el.get('datetime','')[:10] or text(el)
+  try:d=stamp(raw)
+  except (ValueError,OverflowError):continue
+  link=urljoin(url,a['href'])
+  if valid(link,host(url)) and urlsplit(link).path.startswith({'DK2':'/nyhedsarkiv/','NZ2':'/release/','FI2':'/en/w/'}[k]):yield title,link,d
+
 def extract(k,b):
+ if k in extra:
+  yield from supplement(k,b)
+  return
  if k=='HK':
   for it in ET.fromstring(b).findall('.//item'):
    yield it.findtext('title'),it.findtext('link'),parsedate_to_datetime(it.findtext('pubDate')).date().isoformat()
@@ -140,7 +188,7 @@ def fallback_allowed(url):
   return e.response is not None and e.response.status_code==404
  except Exception:return False
  if len(raw)>1000000 or b'<html' in raw[:4096].lower():return False
- parser=RobotFileParser();parser.parse(raw.decode('utf-8',errors='replace').splitlines())
+ parser=RobotFileParser();parser.parse(raw.decode('utf-8-sig',errors='replace').splitlines())
  return parser.can_fetch('PhDStepsNews',url)
 def extract_home(k,b):
  url,selector,title_selector,date_selector=home_fallbacks[k]
@@ -154,6 +202,7 @@ def extract_home(k,b):
 def scan(k):
  rows=[];count=dated=missing=0;coverage='primary';fallback=None
  try:
+  if k in extra and not fallback_allowed(feeds[k]):return dict(status='robots_unavailable_or_denied',seen=0,dates=0,missing=0),[]
   candidates=list(extract(k,read(feeds[k])))
   # Do not use a fallback to evade a denied primary request. Only a successful
   # primary read with no dated links can try the same-host robots-permitted home page.
@@ -165,16 +214,19 @@ def scan(k):
    if not t or not u or not valid(u,host(feeds[k])):continue
    count+=1;cat=classify(t)
    if d:dated+=1
-   if cat==None:continue
+   if cat==None or (k=='IE2' and 'seasonal' in t.lower()):continue
    if not d:missing+=1;continue
    try:age=(today-dt.date.fromisoformat(d)).days
    except ValueError:continue
    if not 0<=age<=365 or not 12<=len(t)<=350:continue
    rows.append(dict(c=region(k),t=t,u=u,d=d,g=cat))
   status='partial' if count and dated and coverage=='homepage_latest_only' or missing else 'ok' if count and (dated or k in ['UK','UK2','GB','NL']) else 'empty'
- except Exception as e:status=type(e).__name__
+ except Exception as e:
+  status=type(e).__name__
+  if isinstance(e,requests.HTTPError) and e.response is not None:status='HTTP'+str(e.response.status_code)
  print(k,status,count,dated,len(rows),flush=True)
  result=dict(status=status,seen=count,dates=dated,missing=missing)
+ if k in extra:result.update(coverage='supplementary',region=region(k))
  if fallback:result.update(coverage=coverage,fallback=fallback)
  return result,rows
 def run():
