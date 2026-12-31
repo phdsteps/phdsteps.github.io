@@ -338,7 +338,7 @@ else throw Error()
 }
 })()
 </script>
-<footer>© PhDSteps · <a style="color:inherit" href="https://phdsteps.phdguide.workers.dev/legacy">原站与旧版个人记录 / Legacy records</a></footer>
+<footer><a href="https://phdsteps.phdguide.workers.dev/directory">学术目录 · Academic directory</a> · © PhDSteps · <a style="color:inherit" href="https://phdsteps.phdguide.workers.dev/legacy">原站与旧版个人记录 / Legacy records</a></footer>
 <style>#space{position:fixed;inset:0;z-index:999;background:white;height:100vh;height:100dvh;display:flex;flex-direction:column}#space[hidden]{display:none}#space iframe{flex:1;min-height:0;width:100%;border:none}#space div{padding:8px 4%;background:#f1f5f7}#wait{padding:10px 4%}#space a{color:#21576a;font-size:14px}</style>
 <style>
 #psGate{position:fixed;inset:0;z-index:5000;background:radial-gradient(ellipse at 50% 20%,#326265,#0d2539 80%);color:#fff4db;display:grid;place-items:center;text-align:center;overflow:auto;padding:16px}
@@ -382,7 +382,7 @@ body.psForumActive #wait{margin:0;background:#faf6eb}
 <iframe hidden id="psPlay" title="PhDSteps"></iframe>
 <section id="space" hidden><div id="psTools"><button id="back">← 返回首页 / Home</button>　<button id="journeyLink"></button><button id="cardPS"></button><a id="psForumWriting" href="/academy.html#review" hidden></a><a id="psForumInsights" href="/#insights" hidden></a><button id="psToggle"></button> <a id="outside" target="_blank" rel="noopener">在独立窗口打开 / Open separately ↗</a></div><p id="wait" role="status">正在连接… / Connecting…</p><iframe title="博士规划与交流"></iframe></section>
 <script>
-const box=document.getElementById('space'),fr=box.querySelector('iframe'),msg=document.getElementById('wait'),host='https://phdsteps-hub.pages.dev'
+const box=document.getElementById('space'),fr=box.querySelector('iframe'),msg=document.getElementById('wait'),host='https://phdsteps.phdguide.workers.dev'
 let timer
 const elPS=id=>document.getElementById(id),gatePS=elPS('psGate'),playPS=elPS('psPlay'),gameHost='https://phdsteps.github.io'
 function labelsPS(){
@@ -442,20 +442,23 @@ const originalCommunityLanguageHandler=communityLanguageButton?.onclick
 if(communityGlobalHeader&&typeof ResizeObserver==='function')new ResizeObserver(sizeCommunityNav).observe(communityGlobalHeader)
 window.addEventListener('resize',sizeCommunityNav)
 
-function route(){
+/* psUnified31 */function route(){
  const hash=location.hash
+ if(['#account','#news'].includes(hash)){
+ location.replace(host+'/legacy?from='+(location.origin===host?'global':'cn')+'&ui='+(psEnglish()?'en':'zh')+hash);return
+ }
  syncCommunityNav(hash==='#forum')
  earnedPS='0000';closePS()
  for(const id of ['journeyLink','cardPS','psToggle'])elPS(id).hidden=hash!=='#forum'
  if(hash==='#forum'){labelsPS();gatePS.hidden=false;elPS('psCard').focus();sizeCommunityNav()}
- const target=/^#plan:[a-z]+$/.test(hash)?'/plan#'+hash.slice(6):['#account','#forum','#news'].includes(hash)?'/'+hash:''
+ const target=/^#plan:[a-z]+$/.test(hash)?'/plan#'+hash.slice(6):['#account','#forum','#news'].includes(hash)?'/legacy'+hash:''
  box.hidden=!target;document.body.style.overflow=target?'hidden':''
  clearTimeout(timer)
  if(!target)return
  document.getElementById('outside').href=hash==='#forum'?communityURL():host+target
  if(fr.getAttribute('src')===host+target&&msg.hidden)return
  msg.hidden=false;msg.textContent='正在连接… / Connecting…'
- timer=setTimeout(()=>{if(location.hash==='#forum'){msg.textContent=psEnglish()?'Slow connection. ':'连接较慢。';const fallback=document.createElement('a');fallback.href=host+(host===location.origin?'/legacy':'/')+'?ui='+(psEnglish()?'en':'zh')+'#forum';fallback.textContent=psEnglish()?'Open original forum':'打开原论坛';fallback.target='_blank';fallback.rel='noopener';msg.append(fallback);return}msg.textContent='连接较慢，请尝试独立窗口。返回首页仍可查询博士项目。 / Slow connection. Try opening separately or return home to browse programmes.'},15000)
+ timer=setTimeout(()=>{if(location.hash==='#forum'){msg.textContent=psEnglish()?'Slow connection. ':'连接较慢。';const fallback=document.createElement('a');fallback.href=host+('/legacy')+'?ui='+(psEnglish()?'en':'zh')+'#forum';fallback.textContent=psEnglish()?'Open original forum':'打开原论坛';fallback.target='_blank';fallback.rel='noopener';msg.append(fallback);return}msg.textContent='连接较慢，请尝试独立窗口。返回首页仍可查询博士项目。 / Slow connection. Try opening separately or return home to browse programmes.'},15000)
  fr.src=hash==="#forum"?communityURL():host+target.replace('#','?ui='+(psEnglish()?'en':'zh')+'#')
 }
 window.addEventListener('message',e=>{
