@@ -338,7 +338,13 @@ else throw Error()
 }
 })()
 </script>
-<footer><a href="https://phdsteps.phdguide.workers.dev/directory">学术目录 · Academic directory</a> · © PhDSteps · <a style="color:inherit" href="https://phdsteps.phdguide.workers.dev/legacy">原站与旧版个人记录 / Legacy records</a></footer>
+<footer><a href="https://phdsteps.phdguide.workers.dev/directory">学术目录 · Academic directory</a> · © PhDSteps · <a style="color:inherit" href="https://phdsteps.phdguide.workers.dev/legacy">原站与旧版个人记录 / Legacy records</a></footer><script>
+if(location.hostname==='phdsteps.github.io'){
+ const foot=document.currentScript.previousElementSibling
+ const link=foot.querySelector('a[href$="/directory"]')
+ if(link){link.nextSibling.textContent='© PhDSteps · ';const last=document.createElement('footer');last.style.cssText='text-align:center;padding:18px';last.append(link);foot.after(last)}
+}
+</script>
 <style>#space{position:fixed;inset:0;z-index:999;background:white;height:100vh;height:100dvh;display:flex;flex-direction:column}#space[hidden]{display:none}#space iframe{flex:1;min-height:0;width:100%;border:none}#space div{padding:8px 4%;background:#f1f5f7}#wait{padding:10px 4%}#space a{color:#21576a;font-size:14px}</style>
 <style>
 #psGate{position:fixed;inset:0;z-index:5000;background:radial-gradient(ellipse at 50% 20%,#326265,#0d2539 80%);color:#fff4db;display:grid;place-items:center;text-align:center;overflow:auto;padding:16px}

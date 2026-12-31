@@ -25,6 +25,12 @@
 <body>
 <script>function psEnglish(){try{return localStorage.getItem('psLocale')==='en'}catch{return false}}
 function psSet(v){document.documentElement.lang=v?'en':'zh-CN';document.documentElement.classList.toggle('english',v);try{localStorage.setItem('psLocale',v?'en':'zh')}catch{}}
+;(function(){
+ const u=new URL(location.href),l=u.searchParams.get('psLang')
+ if(location.hostname==='phdsteps.phdguide.workers.dev'&&['zh','en'].includes(l)){
+  psSet(l==='en');u.searchParams.delete('psLang');history.replaceState(history.state,'',u.href)
+ }
+})();
 psSet(psEnglish());function psLang(){psSet(!document.documentElement.classList.contains('english'));window.onPS?.();if(parent!==window)parent.postMessage({locale:psEnglish()?"en":"zh"},"https://phdsteps.github.io")}</script>
 <style>
 .eng,.english .zh{display:none!important}.english .eng{display:inline!important}.english .cn{display:none}.ps,.ps *{box-sizing:border-box}.ps{position:relative;z-index:12;display:flex;align-items:center;justify-content:space-between;background:white;padding:0 3.2% 0 4.7%;font:600 clamp(14px,1.05vw,18px)/1.26 Arial,'Microsoft Yahei',sans-serif;gap:1.2vw;color:#082741;border-bottom:1px solid #eee}.ps a,.ps button{font:inherit;text-decoration:none;color:inherit;white-space:nowrap;margin:0;padding:0;background:none;border:0;cursor:pointer;min-height:0}.ps a:hover,.ps button:hover{color:#795313}.ps a.signin:hover{color:#ffe1a0}.ps :is(a,button):focus-visible{outline:3px solid #99681a;outline-offset:2px}.ps svg,.ph svg{display:inline-block;width:1.32em;height:1.32em;vertical-align:middle;position:static}.ps .logo,.ps .lng{display:flex;align-items:center;gap:.65vw}.ps .logo{font-size:1.65em;letter-spacing:-.04em}.ps .logo svg{width:1.72em;height:1.72em;fill:#092b46;stroke:white;stroke-width:.75}.ps small{display:block;font:500 .435em Arial;letter-spacing:0;color:#132d40}.psnav{display:flex;width:51%;justify-content:space-between;min-width:0;margin-right:auto;margin-left:2vw}.psnav a{padding:.6em .96em;min-height:clamp(68px,5vw,94px);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;border-radius:.75em}.gb{display:block;font-weight:400}.psnav .gb{font-size:.93em}.sel{background:#fff3db!important}.sel:after{content:'';position:absolute;bottom:0;width:58%;height:3px;background:#bb9348;border-radius:4px}.ps .signin{color:white;background:#092c49;border-radius:30px;padding:.74em 1.52em;font-size:.9em}.ps .lng{box-shadow:0 2px 12px #1528360b;padding:.5em .75em;border-radius:25px;font-size:.93em}.english .psnav .gb{font-weight:bold}
@@ -150,6 +156,23 @@ function psHistory(bar,action){
 }
 
 async function start(){
+ // Shared workspace v4. Never move cookies or guest records between origins.
+ if(location.origin==='https://phdsteps.github.io'&&window===top&&new URLSearchParams(location.search).get('psLocal')!=='1'){
+  const dest=new URL(centralOrigin+location.pathname+location.search+location.hash)
+  dest.searchParams.set('psLang',psEnglish()?'en':'zh')
+  const status=document.createElement('p')
+  status.style.cssText='margin:1rem 5%;color:#153550;background:#fff;padding:12px'
+  status.textContent=t('正在连接个人工作区…','Connecting to your workspace…')
+  document.body.prepend(status)
+  try{
+   await fetch(centralOrigin+'/robots.txt',{mode:'no-cors',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(4200)})
+   location.replace(dest.href);return
+  }catch{
+   status.textContent=t('账号服务暂不可用，本页仅保存在本机。','Account service unavailable. This page saves locally. ')
+   const retry=document.createElement('a');retry.href=dest.href;retry.textContent=t('重试','Retry');status.append(retry)
+  }
+ }
+
  if(cloud&&location.hash==='#ps-relay-v3'){psRelay();return}
  const url=new URL(location.href)
  const domestic=url.hostname==='phdsteps.github.io'
@@ -159,7 +182,8 @@ async function start(){
  if(anchor)anchor.after(bar);else document.body.prepend(bar)
  function action(label,fn){const el=document.createElement('button');el.type='button';el.textContent=label;el.onclick=fn;bar.append(' ',el)}
  if(domestic){
-  bar.textContent=t('本机模式。连接后可选择合并历史。','Local mode. Connect to optionally merge history.')
+  action(t('进入统一工作区','Open shared workspace'),()=>{if(editing)return alert(t('请先保存表单','Save the form first'));const u=new URL(centralOrigin+location.pathname+location.search+location.hash);u.searchParams.delete('psLocal');location.assign(u.href)})
+  bar.append(' ',document.createTextNode(t('本机模式。连接后可选择合并历史。','Local mode. Connect to optionally merge history.')) )
   action(t('使用账号同步','Use account sync'),()=>{
    if(editing)return alert(t('请先保存表单','Save the form first'))
    psWindow=window.open(centralOrigin+'/career.html#ps-relay-v3','_blank','popup,width=520,height=450')
@@ -200,10 +224,10 @@ async function start(){
   bar.textContent=blocked?notice:owner?t('已连接账号','Account connected'):t('访客模式','Guest mode')
   if(!owner)action(t('登录后返回并刷新','Sign in, then return and refresh'),()=>window.open('/#account','_blank','noopener'))
   else {action(t('刷新同步','Refresh sync'),()=>refreshAccount(true));psHistory(bar,action)}
-  action(t('国内站本机模式','Local mode on domestic site'),()=>{const u=new URL(url.pathname+url.search+url.hash,'https://phdsteps.github.io');u.searchParams.set('psLocal','1');location.assign(u.href)})
+  action(t('国内站历史与本机模式','Domestic history & local mode'),()=>{const u=new URL(url.pathname+url.search+url.hash,'https://phdsteps.github.io');u.searchParams.set('psLocal','1');location.assign(u.href)})
   for(const el of document.querySelectorAll('a[href="/#account"]'))if(owner)el.textContent=t('个人中心','My account')
  }
- if(screenName==='compare'&&q.has('add')){cmpAdd(+q.get('add'));history.replaceState(null,'',location.pathname)}
+ if(screenName==='compare'&&q.has('add')&&!blocked){cmpAdd(+q.get('add'));history.replaceState(null,'',location.pathname)}
  render()
 }
 let lastVisible={},sessionChanged=false
