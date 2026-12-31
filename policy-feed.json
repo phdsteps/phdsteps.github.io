@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30T22:21+00:00",
+ "checked": "2026-12-31T00:08+00:00",
  "stats": {
   "CA": {
    "status": "ok",
@@ -8,10 +8,12 @@
    "missing": 0
   },
   "NZ": {
-   "status": "empty",
-   "seen": 0,
-   "dates": 0,
-   "missing": 0
+   "status": "partial",
+   "seen": 3,
+   "dates": 3,
+   "missing": 0,
+   "coverage": "homepage_latest_only",
+   "fallback": "https://www.immigration.govt.nz/"
   },
   "UK": {
    "status": "ok",
@@ -44,7 +46,7 @@
    "missing": 0
   },
   "DK": {
-   "status": "empty",
+   "status": "ConnectTimeout",
    "seen": 0,
    "dates": 0,
    "missing": 0
@@ -68,9 +70,9 @@
    "missing": 0
   },
   "KR": {
-   "status": "ok",
-   "seen": 10,
-   "dates": 10,
+   "status": "ConnectTimeout",
+   "seen": 0,
+   "dates": 0,
    "missing": 0
   },
   "FR": {
