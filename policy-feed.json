@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T00:08+00:00",
+ "checked": "2026-12-31T00:29+00:00",
  "stats": {
   "CA": {
    "status": "ok",
@@ -28,7 +28,7 @@
    "missing": 0
   },
   "IE": {
-   "status": "HTTPError",
+   "status": "HTTP403",
    "seen": 0,
    "dates": 0,
    "missing": 0
@@ -40,16 +40,18 @@
    "missing": 0
   },
   "FI": {
-   "status": "HTTPError",
+   "status": "HTTP403",
    "seen": 0,
    "dates": 0,
    "missing": 0
   },
   "DK": {
-   "status": "ConnectTimeout",
-   "seen": 0,
-   "dates": 0,
-   "missing": 0
+   "status": "partial",
+   "seen": 6,
+   "dates": 6,
+   "missing": 0,
+   "coverage": "homepage_latest_only",
+   "fallback": "https://www.nyidanmark.dk/en-gb"
   },
   "US": {
    "status": "ok",
@@ -70,9 +72,9 @@
    "missing": 0
   },
   "KR": {
-   "status": "ConnectTimeout",
-   "seen": 0,
-   "dates": 0,
+   "status": "ok",
+   "seen": 10,
+   "dates": 10,
    "missing": 0
   },
   "FR": {
@@ -128,6 +130,38 @@
    "seen": 15,
    "dates": 0,
    "missing": 0
+  },
+  "IE2": {
+   "status": "ok",
+   "seen": 30,
+   "dates": 30,
+   "missing": 0,
+   "coverage": "supplementary",
+   "region": "IE"
+  },
+  "DK2": {
+   "status": "ok",
+   "seen": 10,
+   "dates": 10,
+   "missing": 0,
+   "coverage": "supplementary",
+   "region": "DK"
+  },
+  "FI2": {
+   "status": "ok",
+   "seen": 10,
+   "dates": 10,
+   "missing": 0,
+   "coverage": "supplementary",
+   "region": "FI"
+  },
+  "NZ2": {
+   "status": "ok",
+   "seen": 23,
+   "dates": 23,
+   "missing": 0,
+   "coverage": "supplementary",
+   "region": "NZ"
   }
  },
  "names": {
@@ -173,7 +207,11 @@
   "PL": "https://www.gov.pl/web/udsc-en/news",
   "CN": "https://www.nia.gov.cn/n741440/n741542/index.html",
   "ZA": "https://www.gov.za/news/media-statements",
-  "UK2": "https://www.gov.uk/search/news-and-communications.atom?keywords=visa"
+  "UK2": "https://www.gov.uk/search/news-and-communications.atom?keywords=visa",
+  "IE2": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/latest-updates/",
+  "DK2": "https://uim.dk/nyhedsarkiv/",
+  "FI2": "https://infofinland.fi/en/news",
+  "NZ2": "https://www.beehive.govt.nz/portfolio/nationalactnew-zealand-first-coalition-government-2023-2026/immigration"
  },
  "items": [
   {
@@ -230,6 +268,13 @@
    "z": "英国扩大全球人才签证支持机构范围，逾百家创新企业可接收符合条件的研究人员。"
   },
   {
+   "c": "IE",
+   "t": "Notice for Critical Skills Employment Permit (CSEP) holders awaiting Stamp 4 immigration permission from Department of Justice, Home Affairs and Migration",
+   "u": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/latest-updates/#:~:text=Notice%20for%20Critical%20Skills%20Employment%20Permit%20%28CSEP%29%20holders%20awaiting%20Stamp%204%20immigration%20permission%20from%20Department%20of%20Justice%2C%20Home%20Affairs%20and%20Migration",
+   "d": "2026-08-05",
+   "g": 1
+  },
+  {
    "c": "IS",
    "t": "New residence and work permit rules take effect",
    "u": "https://island.is/en/o/directorate-of-immigration/news/new-residence-and-work-permit-rules-take-effect",
@@ -263,6 +308,13 @@
    "t": "Work Permits Move to Immigration",
    "u": "https://island.is/en/o/directorate-of-immigration/news/changes-to-work-permit-processing",
    "d": "2026-06-23",
+   "g": 1
+  },
+  {
+   "c": "IE",
+   "t": "Employment Permits Occupations Lists: Report of the Review 2025",
+   "u": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/latest-updates/#:~:text=Employment%20Permits%20Occupations%20Lists%3A%20Report%20of%20the%20Review%202025",
+   "d": "2026-05-29",
    "g": 1
   },
   {
