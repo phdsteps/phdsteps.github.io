@@ -8,6 +8,23 @@ from html import unescape
 today=datetime.datetime.now(datetime.timezone.utc).date()
 REPLACEMENTS={"www.ai.hku.hk/programmes/research-based":"ai.hku.hk/index.php/programmes/research-based","handbook.uts.edu.au/courses/c02093.html":"www.uts.edu.au/courses/doctor-of-philosophy-phd-thesis-artificial-intelligence","handbook.uts.edu.au/courses/c02094.html":"www.uts.edu.au/courses/doctor-of-philosophy-phd-thesis-software-engineering","handbook.uts.edu.au/courses/c02095.html":"www.uts.edu.au/courses/doctor-of-philosophy-phd-thesis-engineering","handbook.uts.edu.au/courses/c02096.html":"www.uts.edu.au/courses/doctor-of-philosophy-phd-thesis-computer-science","www.educ.cam.ac.uk/about-us/our-people/wegerif":"faculty.educ.cam.ac.uk/about-us/our-people/wegerif","www.cs.cmu.edu/degree-type/doctoral":"www.cs.cmu.edu/education/phd/","ppgsi.each.usp.br/overview/?lang=en":"www5.each.usp.br/mestrado-e-doutorado-academico-em-sistemas-de-informacao/","www.isct.ac.jp/plugins/cms/component_download_file.php?contentsDataId=&contentsId=&fileName=School+of+Computing+Brochure&key=b8c842e4b04a3cbb8c2f2223576a1f01.pdf&pageId=3328&prevId=&type=1":"www.isct.ac.jp/en/001/about/organizations/school-of-computing"}
 
+# Track full verified programme/format sources conservatively in the existing official-source workflow.
+MATERIALS_GUIDE='www.ox.ac.uk/admissions/graduate/application-guide/supporting-documents/supporting-documents-requirements'
+MATERIALS_WATCH={MATERIALS_GUIDE,'www.ox.ac.uk/admissions/graduate/courses/dphil-computer-science','www.ox.ac.uk/admissions/graduate/courses/dphil-mathematics'}
+def materials_observation(old,html,url):
+ # Full readable page digest: a changed hash is evidence for manual review, not a confirmed rule change.
+ s=re.sub(r'(?is)<!--.*?-->|<(script|style|nav|footer|noscript|svg|template)\b.*?</\1>',' ',html)
+ plain=' '.join(unescape(re.sub('<[^>]+>',' ',s)).split())
+ terms=('file format','file size','pdf') if url==MATERIALS_GUIDE else ('completing your application','referees','official transcript','application deadlines')
+ if len(plain)<600 or not all(term in plain.lower() for term in terms):raise ValueError('content_review')
+ digest=hashlib.sha256(plain.encode()).hexdigest()
+ prev=old.get('materials_hash')
+ v=dict(materials_hash=digest,materials_observed=str(today),materials_pending=old.get('materials_review_ack')!=digest)
+ history=old.get('materials_history',[])
+ if prev!=digest:history=(history+[dict(date=str(today),before=prev,after=digest)])[-5:]
+ v['materials_history']=history
+ return v
+
 def calendar_sources():
  rows=json.JSONDecoder().raw_decode(Path('calendar.html').read_text().split('const datesData=',1)[1])[0]
  if not rows:raise ValueError('Empty calendar')
@@ -27,6 +44,7 @@ def sources():
  for rows,col in ((faculty,2),(extras,3)):
   for row in rows:
    d.setdefault(row[col].split('#')[0],2)
+ d.setdefault(MATERIALS_GUIDE,1)
  if not cat or not funds or not faculty:raise ValueError('Empty catalogue')
  print('Records:',len(cat),'catalogue,',len(funds),'funding,',len(faculty)+len(extras),'supervisors;',len(d),'unique monitored sources')
  return d
@@ -192,7 +210,8 @@ def run():
      data[u]=record;continue
     record=update(old,page,d[u],mentor)
     record.pop('manual_review',None);record.pop('format',None)
-    if effective!=u or u not in original:
+    if u in MATERIALS_WATCH:record.update(materials_observation(old,page,u))
+    if u==MATERIALS_GUIDE or effective!=u or u not in original:
      record['review']=[];record['manual_review']=True
     elif not mentor:record['review']=candidates(u,page,known)
     data[u]=record
@@ -209,6 +228,11 @@ def run():
     status='pending' if not row else 'failed' if not row.get('ok') else 'changed' if row.get('changed')==str(today) else 'checked'
     if status!='checked' or day<=today+datetime.timedelta(days=7):
      print('-',re.sub('[^a-zA-Z0-9_-]','',key),day,status,file=out)
+   print('## Application materials evidence · manual review only',file=out)
+   for u in sorted(MATERIALS_WATCH):
+    r=data.get(u,{})
+    status='not checked' if not r else 'failed' if not r.get('ok') else 'manual review pending' if r.get('materials_pending') else 'observed'
+    print('-',u,status,r.get('materials_observed',''),r.get('materials_hash','')[:12],file=out)
    print('## PhDSteps · Official sources',file=out)
    print('PDF files read, content pending manual verification:',sum(data.get(u,{}).get('format')=='PDF' for u in d),file=out)
    errors=collections.Counter(data[u].get('error','unknown') for u in d if u in data and not data[u].get('ok'))

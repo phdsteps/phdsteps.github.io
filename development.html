@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10243a">
-<title>博士成长中心 · PhD Development Center | PhDSteps</title><style>#hub .banner{padding:24px 32px}#hub .banner h1{font-size:32px;margin:6px 0}#hub .banner p{margin:0}
+<title>博士成长中心 | PhD Development Center · PhDSteps</title>
+<meta name="description" content="查看博士培养指南、个人进度、毕业要求与成长工作台；记录任务并识别下一步行动。 Doctoral training guidance, milestones, progress and development planning.">
+<link rel="canonical" href="/development.html">
+<style>#hub .banner{padding:24px 32px}#hub .banner h1{font-size:32px;margin:6px 0}#hub .banner p{margin:0}
 #hub .strip:first-of-type{display:flex}
 #hub .strip button{flex:1;min-width:135px}
 .phead,.line,.metrics{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -648,7 +651,7 @@ function growthActionList({rows,log,approved,ruleStatus,now,ruleURL}){
   if(!r.done){
    // Do not fill the card with untouched, future-stage generic plans.
    if(!r.isReview&&!r.official&&!r.custom&&r.priority!==0&&!d.date&&!priority&&r.a?.state!=='1')continue
-   const fallback=r.isReview?0:r.official&&approved?3:priority===2?3:r.custom||r.a?.state==='1'?5:6
+   const fallback=r.isReview?0:r.a?.state==='1'?2.5:r.official&&approved?3:priority===2?3:r.custom?5:6
    add({kind:r.isReview?'check':'task',name:r.name,task:r.id,source,url,...d,estimated:!d.date&&!!r.estimate,rank:r.isReview?-1:rankDate(d,fallback),priority,key:r.id,
     credit:r.num>0,amount:r.a?.amount,goal:r.num,active:r.a?.state==='1'})
   }else if(r.official&&approved){
@@ -708,7 +711,7 @@ function growthActionCard(list,approved){
   const evidence=v.kind==='evidence'&&v.record==null?growthActionButton('关联证明记录|Link evidence record','linkGrowthTaskEvidence('+JSON.stringify(v.task)+')'):''
   return '<div class="line"><div><small>'+String(i+1).padStart(2,'0')+' · '+L(src[v.source])+'</small><br><b>'+v.name+'</b>'+credit+'<p>'+why+'</p><p>'+date+(v.recordTitle?' · '+v.recordTitle:'')+(v.url?' · '+ref(v.url):'')+'</p>'+task+record+evidence+'</div></div>'
  }).join('')
- return '<article id="growth-actions"><h3>'+t('现在最值得做的行动（最多三项）','Top next actions (up to three)')+'</h3><p>'+t('依据现有规则、个人任务、日期和档案按优先级排序；不是 AI 猜测，不自动生成新任务。无日期或未核实规则保持未知。','Prioritised from your existing rules, tasks, dates and records; not AI guesses or new tasks. Unconfirmed rules and absent dates remain unknown.')+'</p>'+(!approved?'<p>'+t('当前没有已确认的完整专业规则；只显示个人规划和规则核实事项。','Applicable programme rules are unconfirmed; personal planning and verification only.')+'</p>':'')+(cards||'<p>'+t('暂无可推荐的未完成行动；请按需要更新个人计划或档案。','No remaining action identified. Update your plan or records as needed.')+'</p>')+'</article>'
+ return '<article id="growth-actions"><h3>'+t('本周优先行动（最多三项）','This week’s priority actions (up to three)')+'</h3><p>'+t('供本周复盘：依据原规则、任务、日期和档案排序，不是七天内必须完成的清单；不推断未知日期或规则，也不自动新增任务。','For weekly review: ranked by existing rules, tasks, dates and records, not a seven-day deadline list. Unknown dates or rules stay unknown; no automatic tasks.')+'</p>'+(!approved?'<p>'+t('当前没有已确认的完整专业规则；只显示个人规划和规则核实事项。','Applicable programme rules are unconfirmed; personal planning and verification only.')+'</p>':'')+(cards||'<p>'+t('暂无可推荐的未完成行动；请按需要更新个人计划或档案。','No remaining action identified. Update your plan or records as needed.')+'</p>')+'</article>'
 }
 
 function taskView(tasks,forms,line){
@@ -773,6 +776,88 @@ function more(u){
 return card(t('旧版自评（不计入证据图） · 1 需指导，3 可独立完成，5 可指导他人','Legacy ratings (excluded from evidence chart) · 1 needs guidance, 3 independent, 5 can mentor'),`<form class="row" onsubmit="event.preventDefault();rate('${u}',new FormData(this).getAll('rating'))">${axes.map((v,i)=>'<label>'+L(v)+'<select name=rating>'+['',1,2,3,4,5].map(n=>'<option value="'+n+'" '+(s[u+'ratings']?.[i]==n?'selected':'')+'>'+(n||'—')+'</option>').join('')+'</select></label>').join('')}${btn('保存自评|Save ratings','',true)}</form>`)}
 function own(u){
 return `<form class="row" onsubmit="event.preventDefault();if(this.goal.value.trim()){bucket='all';set('${u}own',[...(s['${u}own']||[]),{key:Date.now(),name:this.goal.value.trim()}])}"><label>${t('个人目标','Personal goal')}<input name=goal required maxlength=120></label>${btn('新增目标|Add goal','',true)}</form>`}
+// Quick-start and current work use the existing programme profile, stage, task IDs and records.
+let growthFocusContext=null
+function growthStartCard(profileForm){
+ return '<article id="growth-first"><h2>'+t('三步开始我的博士计划','Start your PhD plan in three steps')+'</h2><p>'+t('约3分钟目标：填写培养档案 → 选择当前研究阶段及手头任务 → 保存进度。先建档，不会自动认定毕业要求。','Aim for about three minutes: save your programme, choose your current stage and task, then record progress. Saving a profile does not certify graduation requirements.')+'</p><p><b>1 · '+t('我的学校、学院、项目和届别','My university, faculty, programme and cohort')+'</b></p>'+profileForm+'<p>'+t('先使用此处原有培养档案表单；没有匹配的届别或模式仍是未知，可继续个人计划。','Use the existing programme form. An unmatched cohort or mode remains unknown; personal planning is still available.')+'</p></article>'
+}
+function growthFocusCard(u,rows,stage){
+ growthFocusContext={u,rows}
+ const remaining=rows.filter(r=>!r.done),active=remaining.filter(r=>r.a.state==='1'),first=!rows.some(r=>r.done||r.a.state==='1')&&!s[u+'own']?.length
+ const options=remaining.map(r=>'<option value="'+esc(r.id)+'">'+r.name+'</option>').join('')
+ return '<details id="growth-focus" '+(first?'open':'')+'><summary>'+t('2 · 选择当前研究阶段与任务','2 · Choose your current stage and task')+'</summary><p>'+t('选取03中已有任务，或添加一个尚未记录的个人目标。不改变其他任务，不重复建立工作台。','Choose an existing 03 task or add a personal goal not already recorded. Other tasks stay unchanged.')+'</p>'+
+ (active.length?'<p>'+t('进行中：','In progress: ')+active.slice(0,3).map(r=>r.name).join(' · ')+'</p>':'')+
+ '<form onsubmit="event.preventDefault();startGrowthFocus(this)"><label>'+t('当前研究阶段','Current research stage')+'<select name="phase" required>'+stageList.map((v,i)=>'<option value="'+i+'" '+(i===stage?'selected':'')+'>'+L(v[0])+'</option>').join('')+'</select></label>'+
+ '<label>'+t('当前任务','Current task')+'<select name="target" required><option value="">'+t('请选择','Select one')+'</option>'+options+'<option value="__new__">'+t('新增个人目标','Add a personal goal')+'</option></select></label>'+
+ '<label>'+t('个人目标（仅选择新增时填写）','Personal goal (only for Add new)')+'<input name="goal" maxlength="120" placeholder="'+t('例如：完成二手数据清理与记录','e.g. Finish secondary data cleaning and log')+'"></label><button type="submit">'+t('保存并打开原任务','Save and open task')+'</button><small role="status" aria-live="polite"></small></form></details>'
+}
+function startGrowthFocus(f){
+ const ctx=growthFocusContext,msg=f.querySelector('[role=status]')
+ if(tab!==3||!ctx)return
+ const {u,rows}=ctx,phase=Number(f.elements.phase.value),target=f.elements.target.value,goal=f.elements.goal.value.trim()
+ if(!Number.isInteger(phase)||phase<0||phase>=stageList.length||!target)return
+ if(target!=='__new__'&&goal){msg.textContent=t('要添加目标，请选择新增个人目标。','To add the goal, select Add a personal goal.');return}
+ let id=target,r=rows.find(v=>v.id===id)
+ if(target==='__new__'){
+  if(!goal||goal.length>120){msg.textContent=t('请输入个人目标（最长120字符）。','Enter a personal goal (up to 120 characters).');return}
+  const existing=rows.find(v=>norm(v.custom?(s[v.id]?.title||(s[u+'own']||[]).find(x=>x.key===v.custom)?.name||''):v.name)===norm(goal))
+  if(existing){r=existing;id=r.id}
+  else{
+   let key=Date.now();while((s[u+'own']||[]).some(v=>v.key===key)||s[u+'goal'+key])key++
+   id=u+'goal'+key
+   s[u+'own']=[...(s[u+'own']||[]),{key,name:goal}]
+  }
+ }
+ if((target!=='__new__'&&!r)||r?.done||s[id]?.state==='2'){msg.textContent=t('任务已完成或不再适用，请核对原任务。','The task is complete or no longer applicable. Review the original record.');return}
+ s[u+'phase']=phase
+ s[id]={...(s[id]||{}),state:'1'}
+ save()
+ openGrowthTask(id)
+}
+function growthCreditSummary(r){
+ if(!r.num)return ''
+ const a=r.a.amount
+ if(a===undefined||a===null||String(a).trim()===''||!Number.isFinite(+a)||+a<0)return ' · '+t('学分未填报 / ','Credits not recorded / ')+r.num
+ return ' · '+esc(a)+' / '+r.num+' '+t('学分','units')+(r.done?'':' · '+t('还差 ','Remaining ')+Math.max(0,r.num-(+a)))
+}
+function recentGrowthCard(log,now,stage){
+ const output=log.map((v,i)=>({v,i,d:actionDate(v.date)})).filter(x=>[0,1,2,3,6].includes(+x.v.kind)&&String(x.v.title||'').trim()&&x.d&&dayNo(x.d)<=now).sort((a,b)=>b.d.localeCompare(a.d)||b.i-a.i).slice(0,3)
+ const recent=output.map(({v,i,d})=>'<div class="line"><div><small>'+esc(d)+' · '+L(types[v.kind])+'</small><br><b>'+esc(v.title)+'</b>'+ (v.result?'<p>'+esc(v.result)+'</p>':'')+growthActionButton('查看原成果记录|Open original output','openGrowthRecord('+i+','+JSON.stringify(v.kind)+')')+'</div></div>').join('')
+ const links=stage<=2?[['文献综述与学术写作|Literature review and writing','/academy.html'],['科研资源与二手数据|Research tools and datasets','/resources.html']]:stage===3?[['科研资源与二手数据|Research tools and datasets','/resources.html'],['文献综述与学术写作|Literature review and writing','/academy.html']]:stage===4?[['论文写作与学术评阅|Writing and manuscript review','/academy.html#review'],['科研资源|Research tools','/resources.html']]:[['毕业规划与要求|Graduation planning and requirements','/development.html#schedule'],['博士职业发展|PhD careers','/career.html']]
+ return card(t('近期科研成果','Recent research outputs'),'<p>'+t('按已填报日期展示最近三项原档案，不推断缺失日期或成果。','Up to three most recent dated records; no inferred dates or outputs.')+'</p>'+(recent||t('尚无已记录日期的科研成果。','No dated research output recorded.'))+growthActionButton('打开成果档案|Open research portfolio','go(1);section(2)'))+card(t('当前阶段相关资源与资讯','Resources and news for your current stage'),links.map(([label,url])=>link(label,url)).join(' ')+' '+link('全球研究生资讯|Global postgraduate insights','/#insights'),t('直接进入现有功能，不重复储存资源','Existing resources, not duplicate records'))
+}
+// Additional, source-grounded reading notes in 02 only; no new task IDs or deadlines.
+function growthRuleNotes(m){
+ if(!m.status||!m.url)return ''
+ const h2026={
+  0:'2026/27：15个研究生课程学分中需有三个不同核心领域的9学分，三门核心课均至少B；第一年完成其中两门、第二年末前完成三门。另外核对工学院的跨领域5000级学分规定。|2026/27: Check the 15 postgraduate-credit component, three core areas (9 credits, grades B or higher), two core courses in year one and all three by year two. Also check the School of Engineering cross-area 5000-level credit rule.',
+  1:'2026/27：如果此前在其他院校修读相关 MPhil，最多24学分的转移须个案审批；另外查阅导师增修及一般管理课程要求。|2026/27: External equivalent MPhil study may receive up to 24 transferred credits only by individual approval. Check additional supervisor and general-management course requirements.',
+  7:'2026/27：资格考试之外，原始研究计划需要在院系委员会前答辩；另核对研讨课及指定专业发展课程。|2026/27: Alongside the qualifying exam, defend an original research proposal before the department committee; check required seminars and professional development courses.',
+  8:'2026/27：全日制学生通常在前两个正常教学学期完成课程要求；资格考试通过后才注册 PHYS 7990。|2026/27: Full-time students are expected to complete coursework in the first two regular terms. PHYS 7990 registration follows the qualifying exam.',
+  9:'2026/27：经济学资格考试有两次机会，通常为同一年6月和8月；不同录取途径的安排须核实。此处不是个人考试日期。|2026/27: The Economics qualifying exam has two attempts in June and August of the same year. Verify the arrangement for your admission route; these are not personal exam dates.',
+  10:'2026/27：36学分中至少24学分属于研究生级数学课程，外校硕士最高18转移学分需院系审批；资格考试随纯数学、应用数学及统计方向而异。|2026/27: Of 36 credits, at least 24 are postgraduate Mathematics; up to 18 external master’s credits require departmental approval. Exam details differ by mathematical field.'
+ }
+ let note=m.y===2026&&m.status===2?h2026[m.j]:''
+ if(m.j===2&&m.status===2)note='NUS IS 全日制（2018年8月起）：建议第五学期尝试开题，最迟第三年末通过，最多两次；个人日期请由学院确认，且另核对最长修读期限。|NUS IS full-time (August 2018 onwards): the proposal should be attempted around semester five and passed by the end of year three, with at most two attempts. Confirm your own dates and maximum candidature with the school.'
+ if(m.j>=3&&m.j<=5&&m.status===1)note='USM SOM 当前学院网页：通常第三学期准备开题答辩，论文80,000词为一般指引；网页未明确本届适用性，仍需个人向学院核实。|USM SOM current faculty page: proposal defence is expected in the third semester and 80,000 words is general thesis guidance. The page does not establish your cohort; confirm with the school.'
+ return note?card(t('官方原文补充核对','Additional reading from the official source'),'<p>'+L(note)+'</p>'+ref(m.url)+'<p>'+t('仅作培养指南核对说明，不自动设日期、不重复创建任务，不等于全套毕业规定。','Guide note only: no automatic dates or duplicate tasks, and not a complete graduation rulebook.')+'</p>'):''
+}
+// Read-only matching coverage matrix; distinguishes exact partial excerpts, conditional and missing.
+function growthRuleCoverage(){
+ const rows=[]
+ for(let i=0;i<schoolData.length;i++)for(const j of choices(i)){
+  const d={faculty:tracks[j][1].split('|')[1],field:tracks[j][2].split('|')[1],degree:j===11?'DPhil':'PhD',admission:''}
+  const cells=[2024,2025,2026].map(year=>{
+   const ft=matchRules(i,{...d,year,mode:1}),pt=matchRules(i,{...d,year,mode:2})
+   const label=r=>r.status===2?t('匹配节选','Partial match'):r.status===1?t('需核对','Verify'):t('未知','Unknown')
+   return t('全日制：','FT: ')+label(ft)+'<br>'+t('非全日制：','PT: ')+label(pt)+((ft.url||pt.url)?'<br>'+ref(ft.url||pt.url):'')
+  })
+  rows.push([esc(schoolData[i][1])+'<br>'+L(tracks[j][1])+' · '+L(tracks[j][2]),...cells])
+ }
+ const tableRows=[ [t('项目','Programme'),'2024/25','2025/26','2026/27'],...rows]
+ return fold(t('结构化培养规则覆盖审计','Structured programme rule coverage'),'<p>'+t('下表按当前系统匹配器逐届、逐方式计算，为已收录节选的实际覆盖，不是所有学校全部毕业要求或官网实时在线核验。未匹配为未知，需核对项必须向学校确认。','Computed from the current matcher by cohort and mode. This is actual indexed excerpt coverage, not complete graduation rules or a live source-access audit. Unknown remains unknown; conditional matches require faculty confirmation.')+'</p>'+table(tableRows))
+}
+
 function hubView(i,d,nav,form){
  let m=matchRules(i,d),{j,y,status,items,url}=m
  const raw=[d.faculty,d.field,d.degree].map(norm)
@@ -806,7 +891,7 @@ function hubView(i,d,nav,form){
  const profile='<div class="phead"><div><b>'+meta+'</b><br><span>'+m.message+'</span> '+(url?ref(url):'')+'</div>'+(tab===1?btn('编辑档案|Edit profile',"document.querySelector('#editP').open=true;document.querySelector('#editP').scrollIntoView()")+'</div><details id=editP><summary>'+t('切换项目或入学学年','Change programme or intake')+'</summary>'+form()+'</details>':btn('管理档案|Manage profile','go(1)')+'</div>')
  const rail='<div class="rail">'+stageList.map((v,b)=>btn('0'+(b+1)+' · '+L(v[0]),"set('"+uid+"phase',"+b+")",stage===b)).join('')+'</div>'
  const label=x=>x.done?t('已完成','Done'):x.days<0?t('已过目标日期','Past target'):x.days===0?t('今天','Today'):x.days<=90?t('剩 '+x.days+' 天',x.days+' days left'):x.a.state==='1'?t('进行中','Active'):t('待完成','Open')
- const line=x=>'<div class="line"><div><small>'+ (x.custom?t('个人目标','Personal goal'):x.official?(approved?t('项目条目','Programme'):t('个人核实','Self-verified')):t('平台建议','Guidance'))+'</small><br><b>'+x.name+'</b>'+(x.num?' · '+esc(x.a.amount||0)+' / '+x.num+' '+t('学分','units')+(x.done?'':' · '+t('还差 ','Remaining ')+Math.max(0,x.num-(+x.a.amount||0))):'')+'</div><span class="tag '+(x.done?'green':x.days<0?'red':'')+'">'+label(x)+' '+esc(x.date)+(x.date&&!x.a.date?t(' 估算',' est.'):'')+'</span></div>'
+ const line=x=>'<div class="line"><div><small>'+ (x.custom?t('个人目标','Personal goal'):x.official?(approved?t('项目条目','Programme'):t('个人核实','Self-verified')):t('平台建议','Guidance'))+'</small><br><b>'+x.name+'</b>'+growthCreditSummary(x)+'</div><span class="tag '+(x.done?'green':x.days<0?'red':'')+'">'+label(x)+' '+esc(x.date)+(x.date&&!x.a.date?t(' 估算',' est.'):'')+'</span></div>'
  const manual=status?'':card(t('逐条核对学校资料','Review individual extracts'),esc(schoolName(i))+' · '+evidence(i)+'<p>'+t('仅勾选已从本届手册确认适用的条目。它们将独立列为个人核实项，取消勾选会隐藏对应任务并保留记录。','Only select items confirmed in your handbook. Deselecting hides a task without deleting its history.')+'</p>'+guides[i][2].map((v,b)=>'<label><input type=checkbox '+(selected.includes(b)?'checked':'')+' onchange="set(&quot;'+uid+'ref'+b+'&quot;,this.checked)">'+L(v)+'</label>').join(''))
  const audit='<div><small>'+t('根据个人填报','Self-reported')+'</small>'+(approved?'<p>'+t('项目条目尚余 ','Outstanding programme items · ')+gap.length+' / '+real.length+'</p>'+real.map(x=>line(x)+'<small>'+(x.done?(s[uid+'log']||[]).some(v=>v.task===x.id&&v.source)?t('已关联证明，待审核','Evidence linked, pending review'):t('自报完成，待补证明','Self-reported, evidence needed'):x.days<0?t('逾期，请核对学院期限','Overdue. Check faculty deadline'):t('待完成','Open'))+'</small>').join(''):t('适用规则尚未确认，无法判断毕业差距。','No applicable rules confirmed. Degree gaps remain unknown.')+gap.map(line).join(''))+'<p>'+t('仅计算已收录条目。未录入的发表、学分及其他条件需另查手册，完成清单不代表毕业审核通过。','Only listed items are assessed. Verify other rules separately. Completion does not certify eligibility.')+'</p>'+'</div>'
  const acceptance=status===1?'<label><input type=checkbox '+(approved?'checked':'')+' onchange="set(\''+uid+'ok\',this.checked)">'+t('我已向学院核实下列条目适用于本届，纳入个人自查','I verified these requirements with my faculty for this intake')+'</label>':''
@@ -814,7 +899,7 @@ function hubView(i,d,nav,form){
  const baseUI=nav+profile
  const action=btn('更新任务|Update tasks',"bucket='all';go(1)",true)
  const log=s[uid+'log']||[],openFollowups=log.filter(actionFollowup)
- if(tab===3)return baseUI+digest(uid,real,stage)+board({total:records.length,done:count,ratings:s[uid+'ratings']||[],skillsLog:log,recommendations:growthActionCard(growthActionList({rows:records,log,approved,ruleStatus:status,now,ruleURL:url}),approved),gaps:approved?gap.length:null,dates:unresolved.map(x=>x.days).concat(openFollowups.filter(v=>actionDate(v.next)).map(v=>dayNo(v.next)-now)),detail:audit,attention:'<div class="phead"><div><b>'+L(stageList[stage][0])+' · '+t('当前阶段','Current stage')+'</b></div>'+action+'</div>',notice:[...late,...soon,...openFollowups.filter(v=>actionDate(v.next)&&dayNo(v.next)-now<=90).map(v=>({name:esc(v.action||v.title),date:v.next,days:dayNo(v.next)-now,a:{},custom:true}))].sort((a,b)=>a.days-b.days).slice(0,6).map(line).join('')||t('暂无近期日期。在任务中设置个人目标日期。','Set target dates in Progress.'),filters:'<div class="metrics">'+[['open','待完成|Open',unresolved.length],['soon','90 天内|90 days',soon.length],['late','逾期|Overdue',late.length]].map(([b,n,v])=>btn(v+' · '+L(n),"bucket='"+b+"';go(1)")).join('')+'</div>'})
+ if(tab===3)return baseUI+growthFocusCard(uid,records,stage)+digest(uid,real,stage)+board({total:records.length,done:count,ratings:s[uid+'ratings']||[],skillsLog:log,recommendations:growthActionCard(growthActionList({rows:records,log,approved,ruleStatus:status,now,ruleURL:url}),approved),gaps:approved?gap.length:null,dates:unresolved.map(x=>x.days).concat(openFollowups.filter(v=>actionDate(v.next)).map(v=>dayNo(v.next)-now)),detail:audit,attention:'<div class="phead"><div><b>'+L(stageList[stage][0])+' · '+t('当前阶段','Current stage')+'</b></div>'+action+'</div>',notice:[...late,...soon,...openFollowups.filter(v=>actionDate(v.next)&&dayNo(v.next)-now<=90).map(v=>({name:esc(v.action||v.title),date:v.next,days:dayNo(v.next)-now,a:{},custom:true}))].sort((a,b)=>a.days-b.days).slice(0,6).map(line).join('')||t('暂无近期日期。在任务中设置个人目标日期。','Set target dates in Progress.'),filters:'<div class="metrics">'+[['open','待完成|Open',unresolved.length],['soon','90 天内|90 days',soon.length],['late','逾期|Overdue',late.length]].map(([b,n,v])=>btn(v+' · '+L(n),"bucket='"+b+"';go(1)")).join('')+'</div>'})+recentGrowthCard(log,now,stage)
  if(tab===0)return baseUI+handbook(m,d,i)
  const tasks=({all:records,open:unresolved,soon,late,done:records.filter(x=>x.done),rules:real})[bucket]
  const controls=['all','open','soon','late','done','rules'].map((b,j)=>btn(['全部|All','待完成|Open','90 天内|90 days','逾期|Overdue','已完成|Complete','项目条目|Programme'][j],"bucket='"+b+"';render()",bucket===b)).join('')
@@ -830,7 +915,7 @@ function welcomeView(form){
  const intro=card(L(st[0]),L(st[1])+'<p><b>'+t('阶段成果 · ','Deliverable · ')+L(st[2])+'</b></p>',t('阶段预览 · 平台建议','Preview · Guidance'))
  if(tab===0)return handbook()
  if(tab===1)return workspaceView([],[],card(t('关联项目后开启工作区','Link your programme'),L(['自动汇集适用的培养任务，可切换列表、看板和日历。|Manage tasks in list, board and calendar views.','按时间整理目标与成果。|Review dates and milestones.','归档论文、会议与项目。|Track research outputs.','整理反馈与下次会议。|Record feedback and meetings.','关联考核结果与证明。|Link reviews and evidence.','管理档案并导出记录。|Manage and export records.'][desk])+btn('从培养指南选择项目|Find programme in guide','go(0)'))+form())
- return board()
+ return growthStartCard(setup(-1))+board()
 }
 
 let trial=null
@@ -862,18 +947,23 @@ function personal(i,d){
  const lens=/金融|finance/.test(field)?'说明风险度量、时间窗口与识别假设|Justify risk measures, windows and identification':/会计|accounting/.test(field)?'核对会计口径变化与样本可比性|Check reporting changes and comparability':/管理|management|business|商业/.test(field)?'区分个人与组织层面的机制，说明替代解释与适用情境|Distinguish individual and organisational mechanisms and test alternatives':/计算机|computer|信息系统|information systems/.test(field)?'明确对照基线、评价指标和可复现条件|Specify baselines, evaluation metrics and reproducibility':/教育|education/.test(field)?'区分教师与学校层级，说明证据适用的教育情境|Separate teacher and school levels and define context':'说明本学科的证据标准与原创贡献|Clarify disciplinary evidence and original contribution'
  const tips=['核对学分认定和注册要求，整理成绩单。|Check credit recognition and keep a transcript.','准备研究计划和考核证明，与导师核对评审时间。|Prepare the proposal and confirm review dates.','保留研究日志、阶段报告与成果证明。|Keep a research log, progress reports and output evidence.','核对送审资格，准备论文版本与答辩修改记录。|Check submission eligibility and record corrections.']
  const route=status?'<div class="charts">'+track.map((ids,b)=>card(L(['基础与注册|Foundation','资格与开题|Candidacy','研究与成果|Research','论文与答辩|Thesis'][b]),'<p><b>'+t('建议 · ','Suggested · ')+'</b>'+L(tips[b])+'</p>'+ (ids.map(n=>items[n]?'<p>'+ (Array.isArray(items[n])?L(items[n][0])+' · '+items[n][1]:L(items[n]))+'</p>':'').join('')||t('本阶段暂无已收录条款，请查阅手册。','Check the handbook for this stage.')),'0'+(b+1)+' · '+t('阶段建议','Suggested grouping'))).join('')+'</div>':card(t('尚未匹配本专业和届别','Programme and cohort unconfirmed'),t('请向学院索取本届培养手册。下方仅为通用参考，其他专业的规定不会套用到你的档案。','Request your cohort handbook. The following guidance is general.')+evidence(k))+roadmap()
- return box+top+handbook(m,p,k).replace('<!--personal-->',route).replace('<!--lens-->',card(t('专业研究建议 · ','Research guidance · ')+esc(p.field),L(lens)))+card(t('官方资料与制度版本','Sources and editions'),(url?ref(url):t('专业手册待核实','Programme handbook unconfirmed'))+(j===11&&status?'<p>'+t('历史资料入口（PDF 如迁移请按届别查找教育学 DPhil）：','Cohort archive (if PDF moved, find DPhil in Education): ')+ref('https://www.ox.ac.uk/students/new/contract/graduate-course-information-sheets/'+m.y+'-'+String(m.y+1).slice(-2)+'-entry')+'</p>':'')+fold(t('院校资料节选','University extracts'),evidence(k)))
+ return box+top+growthRuleNotes(m)+handbook(m,p,k).replace('<!--personal-->',route).replace('<!--lens-->',card(t('专业研究建议 · ','Research guidance · ')+esc(p.field),L(lens)))+card(t('官方资料与制度版本','Sources and editions'),(url?ref(url):t('专业手册待核实','Programme handbook unconfirmed'))+(j===11&&status?'<p>'+t('历史资料入口（PDF 如迁移请按届别查找教育学 DPhil）：','Cohort archive (if PDF moved, find DPhil in Education): ')+ref('https://www.ox.ac.uk/students/new/contract/graduate-course-information-sheets/'+m.y+'-'+String(m.y+1).slice(-2)+'-entry')+'</p>':'')+fold(t('院校资料节选','University extracts'),evidence(k)))
 }
 
+
+function growthCommunityHelp(){
+ const p=new URLSearchParams({ui:en()?'en':'zh',help:'growth',site:location.hostname==='phdsteps.github.io'?'cn':'intl'})
+ return '<p><a class="link" href="https://phdsteps.phdguide.workers.dev/community?'+esc(p.toString())+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+t('到学术社区讨论阶段任务','Discuss milestones with peers')+' ↗</a> '+t('仅打开公开主题，不传递个人记录。','Opens a public topic without transferring your private records.')+'</p>'
+}
 function development(){
  let i=Number(s.school??(s.progress0?0:-1)),d=s['profile'+i],k='progress'+i
  const landing=false;if(!location.hash&&!owner)tab=2
  const nav='<div class="modules">'+[2,0,1,3].map((v,j)=>{const [z,e]=['全球博士培养方案库|Global Doctoral Programme Database','个人博士培养指南|Personal PhD Development Guide','博士进度管理|PhD Progress Management','博士成长工作台|PhD Development Dashboard'][j].split('|');return `<button aria-current="${!landing&&tab===v}" onclick="go(${v})"><b>0${j+1}</b>${en()?e:z+'<small>'+e+'</small>'}</button>`}).join('')+'</div>'+(en()?'':'<p style="letter-spacing:1px;font-weight:600;color:#946b28">'+['Personal PhD Development Guide','PhD Progress Management','Global Doctoral Programme Database','PhD Development Dashboard'][tab]+'</p>')
  if(tab===0)return nav+personal(i,d)
  if(landing)return nav+card(t('从哪里开始？','Where to start?'),t('先了解培养阶段，查阅院校规定，再建立档案。工作台将根据已保存的任务提示下一步。','Explore stages and school rules, then create a profile for personalised next steps.')+'<p>'+btn('预览成长路线|Preview roadmap','go(0)')+btn('进入我的工作台|Open dashboard','go(3)',true)+'</p>')
- if(tab===2)return nav+'<p>'+t('按学校、专业或考核检索，选择最多四所学校对照。查看其他方案不会改变个人档案。','Search by university, field or assessment. Compare up to four without changing your profile.')+'</p>'+'<div class="row"><select aria-label="地区 Region" onchange="region=this.value;findG(term)"><option value="">'+t('全部地区','All regions')+'</option>'+[...new Set(schoolData.map(x=>x[2].split(',').pop().trim()).filter(Boolean))].sort().map(v=>'<option '+(region===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select><label><input type=checkbox '+(limitRules?'checked':'')+' onchange="limitRules=this.checked;findG(term)">'+t('有院系规则的项目','Curated programme rules')+'</label></div>'+search('guides','检索学校、学科或考核|Find schools or milestones','findG(this.value)')
+ if(tab===2)return nav+growthRuleCoverage()+'<p>'+t('按学校、专业或考核检索，选择最多四所学校对照。查看其他方案不会改变个人档案。','Search by university, field or assessment. Compare up to four without changing your profile.')+'</p>'+'<div class="row"><select aria-label="地区 Region" onchange="region=this.value;findG(term)"><option value="">'+t('全部地区','All regions')+'</option>'+[...new Set(schoolData.map(x=>x[2].split(',').pop().trim()).filter(Boolean))].sort().map(v=>'<option '+(region===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select><label><input type=checkbox '+(limitRules?'checked':'')+' onchange="limitRules=this.checked;findG(term)">'+t('有院系规则的项目','Curated programme rules')+'</label></div>'+search('guides','检索学校、学科或考核|Find schools or milestones','findG(this.value)')
  const form=()=>card(t('个人培养档案','Your doctoral profile'),setup(i))
- if(!d)return nav+welcomeView(form)+(tab===1&&i>=0?legacy(i):'');return hubView(i,d,nav,form)+(tab===1&&desk===5?legacy(i):'')}
+ if(!d)return nav+growthCommunityHelp()+welcomeView(form)+(tab===1&&i>=0?legacy(i):'');return hubView(i,d,nav+growthCommunityHelp(),form)+(tab===1&&desk===5?legacy(i):'')}
 function legacy(i){let k='progress'+i,p=schoolName(i),r=guides[i][2];return '<details><summary>'+t('原版院校记录与笔记 · 不计入诊断','Legacy records and notes · excluded from diagnosis')+'</summary>'+
 
 

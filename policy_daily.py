@@ -2,6 +2,7 @@
 import datetime as dt, re, json, os, gzip, sys, concurrent.futures as cf
 from pathlib import Path
 from urllib.parse import urljoin,urlsplit
+from urllib.robotparser import RobotFileParser
 from email.utils import parsedate_to_datetime
 import requests
 from bs4 import BeautifulSoup
@@ -126,10 +127,41 @@ def extract(k,b):
      d=page.select_one('meta[property="article:published_time"],meta[name="dcterms.issued"]')['content'][:10]
     except Exception:pass
    yield title,urljoin(feeds[k],a['href']),d
+# The two public homepages expose dated recent notices server-side. They are
+# limited fallback lists, not substitutes for complete regional news archives.
+home_fallbacks={
+ 'NZ':('https://www.immigration.govt.nz/','.news-announcements-block__list-item a.tile--news-announcements[href^="/about-us/news-centre/"]','.tile__title','.tile__date'),
+ 'DK':('https://www.nyidanmark.dk/en-gb','.news-wrapper a[href^="/en-GB/News-Front-Page/"]',None,'p.date')
+}
+def fallback_allowed(url):
+ u=urlsplit(url);robots=u.scheme+'://'+u.netloc+'/robots.txt'
+ try:raw=read(robots)
+ except requests.HTTPError as e:
+  return e.response is not None and e.response.status_code==404
+ except Exception:return False
+ if len(raw)>1000000 or b'<html' in raw[:4096].lower():return False
+ parser=RobotFileParser();parser.parse(raw.decode('utf-8',errors='replace').splitlines())
+ return parser.can_fetch('PhDStepsNews',url)
+def extract_home(k,b):
+ url,selector,title_selector,date_selector=home_fallbacks[k]
+ soup=BeautifulSoup(b,'html.parser',from_encoding='utf-8')
+ for a in soup.select(selector)[:20]:
+  t=text(a.select_one(title_selector)) if title_selector else text(a)
+  d=None; el=(a if k=='NZ' else a.parent).select_one(date_selector)
+  try:d=stamp(text(el))
+  except (ValueError,OverflowError):pass
+  yield t,urljoin(url,a['href']),d
 def scan(k):
- rows=[];count=dated=missing=0
+ rows=[];count=dated=missing=0;coverage='primary';fallback=None
  try:
-  for t,u,d in extract(k,read(feeds[k])):
+  candidates=list(extract(k,read(feeds[k])))
+  # Do not use a fallback to evade a denied primary request. Only a successful
+  # primary read with no dated links can try the same-host robots-permitted home page.
+  if k in home_fallbacks and not any(t and u and d and valid(u,host(feeds[k])) for t,u,d in candidates):
+   url=home_fallbacks[k][0]
+   if fallback_allowed(url):
+    candidates=list(extract_home(k,read(url)));coverage='homepage_latest_only';fallback=url
+  for t,u,d in candidates:
    if not t or not u or not valid(u,host(feeds[k])):continue
    count+=1;cat=classify(t)
    if d:dated+=1
@@ -139,10 +171,12 @@ def scan(k):
    except ValueError:continue
    if not 0<=age<=365 or not 12<=len(t)<=350:continue
    rows.append(dict(c=region(k),t=t,u=u,d=d,g=cat))
-  status='partial' if missing else 'ok' if count and (dated or k in ['UK','UK2','GB','NL']) else 'empty'
+  status='partial' if count and dated and coverage=='homepage_latest_only' or missing else 'ok' if count and (dated or k in ['UK','UK2','GB','NL']) else 'empty'
  except Exception as e:status=type(e).__name__
  print(k,status,count,dated,len(rows),flush=True)
- return dict(status=status,seen=count,dates=dated,missing=missing),rows
+ result=dict(status=status,seen=count,dates=dated,missing=missing)
+ if fallback:result.update(coverage=coverage,fallback=fallback)
+ return result,rows
 def run():
  p=Path('policy-feed.json')
  old=json.loads(p.read_text()) if p.exists() else {'items':[]}

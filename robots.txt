@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /legacy
+Sitemap: https://phdsteps.github.io/sitemap.xml
