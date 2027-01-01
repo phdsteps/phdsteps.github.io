@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T22:19+00:00",
+ "checked": "2027-01-01T22:16+00:00",
  "stats": {
   "CA": {
    "status": "ok",
@@ -79,8 +79,8 @@
   },
   "FR": {
    "status": "ok",
-   "seen": 24,
-   "dates": 24,
+   "seen": 25,
+   "dates": 25,
    "missing": 0
   },
   "TW": {
